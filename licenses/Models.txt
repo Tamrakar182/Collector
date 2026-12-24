@@ -1,0 +1,9 @@
+Models bundled with the Android app (fetched at build time, not checked in)
+
+segment.task    MediaPipe Magic Touch v2, INT8 (Google)
+                https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch
+detect.tflite   EfficientDet-Lite2, FP16 (Google)
+                https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite2
+
+Both model cards state Apache License 2.0 (read 2026-12-24): https://www.apache.org/licenses/LICENSE-2.0
+MediaPipe Tasks itself is Apache License 2.0. Show these notices in the app before a public release.

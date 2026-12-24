@@ -1,0 +1,34 @@
+CREATE TABLE event (
+    seq INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    timestamp INTEGER NOT NULL,
+    session_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    level INTEGER NOT NULL,
+    duration_ms REAL,
+    document_id TEXT,
+    operation_id TEXT,
+    attributes TEXT NOT NULL,
+    stack TEXT
+);
+
+insert:
+INSERT INTO event(timestamp, session_id, name, level, duration_ms, document_id, operation_id, attributes, stack)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+recent:
+SELECT * FROM event WHERE level >= :minLevel ORDER BY seq DESC LIMIT :limit;
+
+page:
+SELECT * FROM event WHERE seq > :after ORDER BY seq LIMIT :limit;
+
+count:
+SELECT count(*) FROM event;
+
+trimAge:
+DELETE FROM event WHERE timestamp < ?;
+
+trimCount:
+DELETE FROM event WHERE seq <= (SELECT seq FROM event ORDER BY seq DESC LIMIT 1 OFFSET :keep);
+
+clear:
+DELETE FROM event;

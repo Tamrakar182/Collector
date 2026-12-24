@@ -1,0 +1,178 @@
+-- Library row and current state of a document. Everything here except the library flags and the
+-- viewport is a projection of `operation`, kept in step inside the same transaction.
+CREATE TABLE document (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    appearance TEXT NOT NULL,
+    lamport INTEGER NOT NULL DEFAULT 0,
+    element_count INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL,
+    modified_at INTEGER NOT NULL,
+    favorite INTEGER NOT NULL DEFAULT 0,
+    archived_at INTEGER,
+    trashed_at INTEGER,
+    camera_x REAL,
+    camera_y REAL,
+    camera_zoom REAL,
+    preview_version INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE element (
+    document_id TEXT NOT NULL REFERENCES document(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    json TEXT NOT NULL,
+    PRIMARY KEY (document_id, id)
+) WITHOUT ROWID;
+
+-- The source of truth. Rows are only ever inserted, or deleted with their whole document.
+CREATE TABLE operation (
+    seq INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    id TEXT NOT NULL UNIQUE,
+    document_id TEXT NOT NULL REFERENCES document(id) ON DELETE CASCADE,
+    actor_id TEXT NOT NULL,
+    lamport INTEGER NOT NULL,
+    timestamp INTEGER NOT NULL,
+    version INTEGER NOT NULL,
+    role TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    target_id TEXT
+);
+CREATE INDEX operation_document ON operation(document_id, seq);
+
+-- Large text is split because Android cannot read a row bigger than its 2 MB cursor window.
+CREATE TABLE operation_part (
+    seq INTEGER NOT NULL REFERENCES operation(seq) ON DELETE CASCADE,
+    part INTEGER NOT NULL,
+    data TEXT NOT NULL,
+    PRIMARY KEY (seq, part)
+) WITHOUT ROWID;
+
+-- Every asset any retained operation mentions. An asset with no row here is safe to delete.
+CREATE TABLE operation_asset (
+    seq INTEGER NOT NULL REFERENCES operation(seq) ON DELETE CASCADE,
+    asset_id TEXT NOT NULL,
+    PRIMARY KEY (seq, asset_id)
+) WITHOUT ROWID;
+CREATE INDEX operation_asset_asset ON operation_asset(asset_id);
+
+CREATE TABLE checkpoint (
+    document_id TEXT NOT NULL REFERENCES document(id) ON DELETE CASCADE,
+    seq INTEGER NOT NULL,
+    part INTEGER NOT NULL,
+    data TEXT NOT NULL,
+    PRIMARY KEY (document_id, seq, part)
+) WITHOUT ROWID;
+
+CREATE TABLE asset (
+    id TEXT NOT NULL PRIMARY KEY,
+    mime TEXT NOT NULL,
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    bytes INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE setting (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+documents:
+SELECT * FROM document ORDER BY modified_at DESC;
+
+document:
+SELECT * FROM document WHERE id = ?;
+
+insertDocument:
+INSERT INTO document(id, title, appearance, created_at, modified_at) VALUES (?, ?, ?, ?, ?);
+
+updateProjection:
+UPDATE document SET title = ?, appearance = ?, lamport = ?, element_count = ?, modified_at = ? WHERE id = ?;
+
+setCamera:
+UPDATE document SET camera_x = ?, camera_y = ?, camera_zoom = ? WHERE id = ?;
+
+setFavorite:
+UPDATE document SET favorite = ? WHERE id = ?;
+
+setArchived:
+UPDATE document SET archived_at = ? WHERE id = ?;
+
+setTrashed:
+UPDATE document SET trashed_at = ? WHERE id = ?;
+
+bumpPreview:
+UPDATE document SET preview_version = preview_version + 1 WHERE id = ?;
+
+deleteDocument:
+DELETE FROM document WHERE id = ?;
+
+elements:
+SELECT json FROM element WHERE document_id = ?;
+
+upsertElement:
+INSERT OR REPLACE INTO element(document_id, id, json) VALUES (?, ?, ?);
+
+deleteElement:
+DELETE FROM element WHERE document_id = ? AND id = ?;
+
+insertOperation:
+INSERT INTO operation(id, document_id, actor_id, lamport, timestamp, version, role, kind, target_id)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+lastRowId:
+SELECT last_insert_rowid();
+
+insertOperationPart:
+INSERT INTO operation_part(seq, part, data) VALUES (?, ?, ?);
+
+insertOperationAsset:
+INSERT OR IGNORE INTO operation_asset(seq, asset_id) VALUES (?, ?);
+
+operationExists:
+SELECT count(*) FROM operation WHERE id = ?;
+
+operationParts:
+SELECT operation.seq, part, data FROM operation
+JOIN operation_part ON operation_part.seq = operation.seq
+WHERE document_id = :document AND operation.seq > :after
+ORDER BY operation.seq, part;
+
+recentStart:
+SELECT coalesce(min(seq), 0) FROM (
+    SELECT seq FROM operation WHERE document_id = ? ORDER BY seq DESC LIMIT ?
+);
+
+operationCount:
+SELECT count(*) FROM operation WHERE document_id = ? AND seq > ?;
+
+insertCheckpoint:
+INSERT OR REPLACE INTO checkpoint(document_id, seq, part, data) VALUES (?, ?, ?, ?);
+
+latestCheckpointSeq:
+SELECT max(seq) FROM checkpoint WHERE document_id = ? AND seq <= ?;
+
+checkpointParts:
+SELECT data FROM checkpoint WHERE document_id = ? AND seq = ? ORDER BY part;
+
+insertAsset:
+INSERT OR IGNORE INTO asset(id, mime, width, height, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?);
+
+asset:
+SELECT * FROM asset WHERE id = ?;
+
+orphanAssets:
+SELECT id FROM asset
+WHERE created_at < ? AND id NOT IN (SELECT asset_id FROM operation_asset);
+
+deleteAsset:
+DELETE FROM asset WHERE id = ?;
+
+assetBytes:
+SELECT coalesce(sum(bytes), 0) FROM asset;
+
+setting:
+SELECT value FROM setting WHERE key = ?;
+
+putSetting:
+INSERT OR REPLACE INTO setting(key, value) VALUES (?, ?);

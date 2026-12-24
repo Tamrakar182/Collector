@@ -1,0 +1,39 @@
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+xcuserdata/
+.dev.vars
+.env
+node_modules/
+.wrangler/
+
+# Signing
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.p8
+*.mobileprovision
+
+# Native / Xcode output
+.cxx/
+.externalNativeBuild/
+DerivedData/
+*.xcresult
+*.ipa
+*.dSYM/
+
+# Crash and heap dumps
+*.hprof
+hs_err_pid*.log
+
+# Tool state
+.hotswan/
+.claude/settings.local.json

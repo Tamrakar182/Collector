@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tangerine">#FF5C35</color>
+    <color name="cream">#FFF1E8</color>
+    <style name="Theme.Collector" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Collector.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tangerine</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.Collector</item>
+    </style>
+</resources>
