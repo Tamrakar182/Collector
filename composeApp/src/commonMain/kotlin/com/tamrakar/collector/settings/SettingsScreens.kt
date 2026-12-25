@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material3.Icon
@@ -42,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -65,7 +67,7 @@ import okio.use
 import kotlin.time.Clock
 
 @Composable
-private fun Page(title: String, onBack: () -> Unit, actions: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
+internal fun Page(title: String, onBack: () -> Unit, actions: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
     PlatformBackHandler(onBack = onBack)
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -77,6 +79,8 @@ private fun Page(title: String, onBack: () -> Unit, actions: @Composable () -> U
         content()
     }
 }
+
+private const val REPOSITORY = "https://github.com/Tamrakar182/Collector"
 
 @Composable
 fun SettingsScreen() {
@@ -90,7 +94,7 @@ fun SettingsScreen() {
             Choice(Brightness.entries, settings.brightness, { if (it == Brightness.AMOLED) "AMOLED" else it.name.lowercase().replaceFirstChar(Char::uppercase) }, { b -> update { it.copy(brightness = b) } })
             SectionLabel("Colour")
             ThemePicker(settings.theme, { t -> update { it.copy(theme = t) } })
-            Column(Modifier.padding(top = 24.dp), Arrangement.spacedBy(4.dp)) {
+            Group(Modifier.padding(top = 24.dp)) {
                 if (wallpaperScheme(false) != null) {
                     Toggle("Match my wallpaper", "Collections keep their own colours", settings.theme == AppSettings.WALLPAPER) { on ->
                         update { it.copy(theme = if (on) AppSettings.WALLPAPER else "tangerine") }
@@ -100,7 +104,7 @@ fun SettingsScreen() {
                 Toggle("Show performance", "Live numbers over the canvas", settings.inspector) { on -> update { it.copy(inspector = on) } }
             }
             SectionLabel("Diagnostics")
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Group {
                 Toggle("Keep a diagnostic log", "Timings, actions and errors, stored only on this device. Never names, text or photos.", settings.diagnostics) { on ->
                     // Leave a mark on whichever side of the change is still recording.
                     if (!on) graph.analytics.track("diagnostics.enabled") { "on" to false }
@@ -114,22 +118,47 @@ fun SettingsScreen() {
                 }
             }
             SectionLabel("Storage")
-            Tile {
-                Text("Original photos", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                Text(stored?.let(::size) ?: "…", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+            Group {
+                Tile {
+                    Text("Original photos", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    Text(stored?.let(::size) ?: "…", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                }
             }
             Text(
                 "Photos you delete from a canvas stay in its history, so undo and replay keep working. They go when the collection is deleted forever.",
                 Modifier.padding(4.dp, 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            SectionLabel("About")
+            Group {
+                val links = LocalUriHandler.current
+                Tile {
+                    Text("Version", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    Text(graph.services.version, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                }
+                Tile({ graph.state.show(Screen.Licences) }) {
+                    Text("Open-source licences", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
+                }
+                for ((label, page) in listOf("Source code" to "", "Privacy policy" to "/blob/main/PRIVACY.md")) {
+                    Tile({ links.open(REPOSITORY + page, graph.state) }) {
+                        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, null)
+                    }
+                }
+            }
         }
     }
 }
 
+/** Rows joined into one rounded card, with a thin gap between them. */
+@Composable
+private fun Group(modifier: Modifier = Modifier, content: @Composable () -> Unit) =
+    Column(modifier.clip(RoundedCornerShape(24.dp)), Arrangement.spacedBy(2.dp)) { content() }
+
 @Composable
 private fun Tile(onClick: (() -> Unit)? = null, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) =
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(20.dp, 16.dp),
         verticalAlignment = Alignment.CenterVertically, content = content,
     )
@@ -137,7 +166,7 @@ private fun Tile(onClick: (() -> Unit)? = null, content: @Composable androidx.co
 @Composable
 private fun Toggle(title: String, detail: String, on: Boolean, onChange: (Boolean) -> Unit) =
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .toggleable(on, role = Role.Switch, onValueChange = onChange).padding(20.dp, 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

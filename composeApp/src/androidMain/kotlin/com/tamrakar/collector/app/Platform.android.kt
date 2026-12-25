@@ -53,7 +53,7 @@ import java.io.File
 import java.io.IOException
 import kotlin.math.max
 
-fun androidServices(context: Context, segmenter: ((Analytics) -> SubjectSegmenter)? = null): PlatformServices {
+fun androidServices(context: Context, engineNotice: (() -> String)? = null, segmenter: ((Analytics) -> SubjectSegmenter)? = null): PlatformServices {
     val app = context.applicationContext
     val memory = (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).memoryClass
     return PlatformServices(
@@ -64,7 +64,9 @@ fun androidServices(context: Context, segmenter: ((Analytics) -> SubjectSegmente
         // Bitmaps live outside the Java heap, but the memory class still says how big a phone this is.
         imageCacheBytes = (memory * 1024L * 1024 / 2).coerceIn(48L shl 20, 256L shl 20),
         debug = app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0,
+        version = app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: "?",
         segmenter = segmenter,
+        engineNotice = engineNotice,
         shareFile = { path, mime ->
             val uri = FileProvider.getUriForFile(app, app.packageName + ".files", path.toFile())
             val send = Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri)

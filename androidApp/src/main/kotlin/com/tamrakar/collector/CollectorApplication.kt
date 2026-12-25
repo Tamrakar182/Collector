@@ -6,9 +6,10 @@ import com.tamrakar.collector.app.AppGraph
 import com.tamrakar.collector.app.androidServices
 import com.tamrakar.collector.app.installAndroidDiagnostics
 import com.tamrakar.collector.segmentation.MagicTouchSegmenter
+import com.tamrakar.collector.segmentation.magicTouchNotice
 
 class CollectorApplication : Application() {
-    val graph by lazy { AppGraph(androidServices(this) { MagicTouchSegmenter(this, it) }) }
+    val graph by lazy { AppGraph(androidServices(this, { magicTouchNotice(this) }) { MagicTouchSegmenter(this, it) }) }
 
     override fun onCreate() {
         super.onCreate()

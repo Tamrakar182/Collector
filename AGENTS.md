@@ -8,11 +8,11 @@ Android first, iOS second. Read `PROGRESS.md` for what works and what is next.
 ```bash
 ./gradlew jvmTest                       # all unit tests; fast, no device
 ./gradlew :androidApp:assembleDebug     # debug app
-./gradlew :androidApp:assembleRelease   # minified, signed with the debug key for now
+./gradlew :androidApp:assembleRelease   # minified; debug key unless keystore.properties exists
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme Collector -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 
-Needs JDK 21 and Android platform 37.1. `local.properties` points at the SDK and is not checked in.
+Needs JDK 21 or later and Android platform 37.1. `local.properties` points at the SDK and is not checked in.
 
 ## Modules
 
@@ -65,4 +65,6 @@ New database column: add a numbered `.sqm` migration beside `schemas/1.db`; the 
 
 - `PROGRESS.md`: update when a feature lands. Keep "Verified" and "Not verified" honest; an emulator is not a phone.
 - `docs/ANALYTICS.md`: add new events. `docs/ARCHITECTURE.md` and `docs/SEGMENTATION.md`: update when the design changes.
-- `licenses/`: add a notice for any new bundled font, model or asset.
+- `licenses/`: after changing a dependency, run `./gradlew updateLicences` and keep the result; CI checks it. For a new
+  bundled font, model or asset, add its licence text here and an entry in `gradle/licences.gradle.kts`.
+- `CHANGELOG.md`: add what users will notice. `PRIVACY.md` must stay true. Releases: `docs/RELEASING.md`.

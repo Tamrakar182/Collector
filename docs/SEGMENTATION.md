@@ -14,7 +14,7 @@ after the last one, or when memory runs low. If an engine fails, the brushes sti
 | iOS | `VisionSegmenter`: Apple Vision, iOS 17 | A tap chooses among the objects Vision found; it cannot cut an arbitrary part. Does not run in the simulator. |
 
 Models are downloaded at build time (or copied from `../CutOut` if it is there) and checked by SHA-256.
-Licences: `licenses/Models.txt`.
+Licences: `licenses/Models.txt`. MediaPipe's notice for its native code is copied into the app by `extractNotice`.
 
 ## What a sticker stores
 

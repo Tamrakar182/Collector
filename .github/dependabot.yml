@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      # These have to move together.
+      kotlin-and-compose:
+        patterns: ['org.jetbrains.*', 'com.android.*', 'androidx.*', 'app.cash.sqldelight*']
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/setup]
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ['*'] }

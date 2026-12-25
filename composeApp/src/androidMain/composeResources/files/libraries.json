@@ -1,0 +1,1078 @@
+{
+    "libraries": [
+        {
+            "id": "app:collector",
+            "name": "Collector",
+            "version": "",
+            "by": "Tamrakar182",
+            "url": "https://github.com/Tamrakar182/Collector",
+            "licence": "LICENSE"
+        },
+        {
+            "id": "bundled:google-sans-flex",
+            "name": "Google Sans Flex (font)",
+            "version": "",
+            "by": "The Google Sans Flex Authors",
+            "url": "https://github.com/googlefonts/googlesans-flex",
+            "licence": "licenses/GoogleSansFlex-OFL.txt"
+        },
+        {
+            "id": "bundled:magic-touch",
+            "name": "Magic Touch v2 (model)",
+            "version": "",
+            "by": "Google",
+            "url": "https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "bundled:efficientdet-lite2",
+            "name": "EfficientDet-Lite2 (model)",
+            "version": "",
+            "by": "Google",
+            "url": "https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite2",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.activity:activity",
+            "name": "Activity",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.activity:activity-compose",
+            "name": "Activity Compose",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.activity:activity-ktx",
+            "name": "Activity Kotlin Extensions",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.annotation:annotation",
+            "name": "Annotation",
+            "version": "1.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/annotation#1.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.annotation:annotation-experimental",
+            "name": "Experimental annotation",
+            "version": "1.4.1",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/annotation#1.4.1",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.appcompat:appcompat-resources",
+            "name": "AppCompat Resources",
+            "version": "1.7.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/appcompat#1.7.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.arch.core:core-common",
+            "name": "Android Arch-Common",
+            "version": "2.2.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.arch.core:core-runtime",
+            "name": "Android Arch-Runtime",
+            "version": "2.2.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.autofill:autofill",
+            "name": "AndroidX Autofill",
+            "version": "1.0.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.collection:collection",
+            "name": "collections",
+            "version": "1.6.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/collection#1.6.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.collection:collection-ktx",
+            "name": "Collections Kotlin Extensions",
+            "version": "1.6.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/collection#1.6.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.animation:animation",
+            "name": "Compose Animation",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-animation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.animation:animation-core",
+            "name": "Compose Animation Core",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-animation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.foundation:foundation",
+            "name": "Compose Foundation",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.foundation:foundation-layout",
+            "name": "Compose Layouts",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material3:material3",
+            "name": "Compose Material3 Components",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material3:material3-ripple",
+            "name": "Compose Material3 Ripple",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material:material-icons-core",
+            "name": "Compose Material Icons Core",
+            "version": "1.7.6",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material#1.7.6",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material:material-icons-extended",
+            "name": "Compose Material Icons Extended",
+            "version": "1.7.6",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material#1.7.6",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material:material-ripple",
+            "name": "Compose Material Ripple",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime",
+            "name": "Compose Runtime",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime-annotation",
+            "name": "Compose Runtime Annotation",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime-retain",
+            "name": "Compose Runtime Retain",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime-saveable",
+            "name": "Compose Saveable",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui",
+            "name": "Compose UI",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-geometry",
+            "name": "Compose Geometry",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-graphics",
+            "name": "Compose Graphics",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-text",
+            "name": "Compose UI Text",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-unit",
+            "name": "Compose Unit",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-util",
+            "name": "Compose Util",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.concurrent:concurrent-futures",
+            "name": "AndroidX Futures",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/topic/libraries/architecture/index.html",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.core:core",
+            "name": "Core",
+            "version": "1.19.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/core#1.19.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.core:core-ktx",
+            "name": "Core Kotlin Extensions",
+            "version": "1.19.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/core#1.19.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.core:core-splashscreen",
+            "name": "SplashScreen",
+            "version": "1.2.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/core#1.2.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.core:core-viewtree",
+            "name": "androidx.core:core-viewtree",
+            "version": "1.0.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/core#1.0.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.customview:customview-poolingcontainer",
+            "name": "androidx.customview:poolingcontainer",
+            "version": "1.0.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/customview#1.0.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.emoji2:emoji2",
+            "name": "Emoji2",
+            "version": "1.7.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/emoji2#1.7.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.graphics:graphics-path",
+            "name": "Android Graphics Path",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/graphics#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.graphics:graphics-shapes",
+            "name": "Graphics Shapes",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/graphics#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.interpolator:interpolator",
+            "name": "Support Interpolators",
+            "version": "1.0.0",
+            "by": "The Android Open Source Project",
+            "url": "http://developer.android.com/tools/extras/support-library.html",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-common",
+            "name": "Lifecycle-Common",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-common-java8",
+            "name": "Lifecycle-Common for Java 8",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-livedata-core",
+            "name": "Lifecycle LiveData Core",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-process",
+            "name": "Lifecycle Process",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-runtime",
+            "name": "Lifecycle Runtime",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-runtime-compose",
+            "name": "Lifecycle Runtime Compose",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-runtime-ktx",
+            "name": "Lifecycle Kotlin Extensions",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-viewmodel",
+            "name": "Lifecycle ViewModel",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+            "name": "Lifecycle ViewModel Kotlin Extensions",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+            "name": "Lifecycle ViewModel with SavedState",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.navigationevent:navigationevent",
+            "name": "Navigation Event",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.navigationevent:navigationevent-compose",
+            "name": "NavigationEvent Compose",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.profileinstaller:profileinstaller",
+            "name": "Profile Installer",
+            "version": "1.4.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.4.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.savedstate:savedstate",
+            "name": "Saved State",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.savedstate:savedstate-compose",
+            "name": "Saved State Compose",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.savedstate:savedstate-ktx",
+            "name": "SavedState Kotlin Extensions",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.sqlite:sqlite",
+            "name": "SQLite",
+            "version": "2.7.1",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/sqlite#2.7.1",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.sqlite:sqlite-framework",
+            "name": "SQLite Framework Integration",
+            "version": "2.7.1",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/sqlite#2.7.1",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.startup:startup-runtime",
+            "name": "Android App Startup Runtime",
+            "version": "1.1.1",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/startup#1.1.1",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.tracing:tracing",
+            "name": "Android Tracing",
+            "version": "1.2.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/tracing#1.2.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.vectordrawable:vectordrawable",
+            "name": "Support VectorDrawable",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.vectordrawable:vectordrawable-animated",
+            "name": "Support AnimatedVectorDrawable",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.versionedparcelable:versionedparcelable",
+            "name": "VersionedParcelable",
+            "version": "1.1.1",
+            "by": "The Android Open Source Project",
+            "url": "http://developer.android.com/tools/extras/support-library.html",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.window:window",
+            "name": "WindowManager",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/window#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.window:window-core",
+            "name": "WindowManager Core",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/window#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "app.cash.sqldelight:android-driver",
+            "name": "SQLDelight Android Driver",
+            "version": "2.4.1",
+            "by": "Square, Inc.",
+            "url": "https://github.com/sqldelight/sqldelight/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "app.cash.sqldelight:runtime",
+            "name": "SQLDelight Multiplatform Runtime (Experimental)",
+            "version": "2.4.1",
+            "by": "Square, Inc.",
+            "url": "https://github.com/sqldelight/sqldelight/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.github.ajalt.colormath:colormath",
+            "name": "Colormath",
+            "version": "3.6.1",
+            "by": "AJ Alt",
+            "url": "https://github.com/ajalt/colormath/",
+            "licence": "licenses/colormath-MIT.txt"
+        },
+        {
+            "id": "com.google.android.datatransport:transport-api",
+            "name": "transport-api",
+            "version": "3.0.0",
+            "by": "",
+            "url": "",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.android.datatransport:transport-backend-cct",
+            "name": "transport-backend-cct",
+            "version": "3.1.0",
+            "by": "",
+            "url": "",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.android.datatransport:transport-runtime",
+            "name": "transport-runtime",
+            "version": "3.1.0",
+            "by": "",
+            "url": "",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.code.findbugs:jsr305",
+            "name": "FindBugs-jsr305",
+            "version": "3.0.2",
+            "by": "",
+            "url": "http://findbugs.sourceforge.net/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.errorprone:error_prone_annotations",
+            "name": "error-prone annotations",
+            "version": "2.2.0",
+            "by": "",
+            "url": "http://nexus.sonatype.org/oss-repository-hosting.html/error_prone_parent/error_prone_annotations",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.firebase:firebase-encoders",
+            "name": "firebase-encoders",
+            "version": "17.0.0",
+            "by": "",
+            "url": "",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.firebase:firebase-encoders-json",
+            "name": "firebase-encoders-json",
+            "version": "18.0.0",
+            "by": "",
+            "url": "",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.firebase:firebase-encoders-proto",
+            "name": "firebase-encoders-proto",
+            "version": "16.0.0",
+            "by": "",
+            "url": "",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.flogger:flogger",
+            "name": "Flogger",
+            "version": "0.6",
+            "by": "",
+            "url": "https://github.com/google/flogger",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.flogger:flogger-system-backend",
+            "name": "Flogger System Backend",
+            "version": "0.6",
+            "by": "",
+            "url": "https://github.com/google/flogger",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.guava:failureaccess",
+            "name": "Guava InternalFutureFailureAccess and InternalFutures",
+            "version": "1.0.1",
+            "by": "Kevin Bourrillion",
+            "url": "https://github.com/google/guava/failureaccess",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.guava:guava",
+            "name": "Guava: Google Core Libraries for Java",
+            "version": "27.0.1-android",
+            "by": "Kevin Bourrillion",
+            "url": "https://github.com/google/guava/guava",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.guava:listenablefuture",
+            "name": "Guava ListenableFuture only",
+            "version": "9999.0-empty-to-avoid-conflict-with-guava",
+            "by": "Kevin Bourrillion",
+            "url": "https://github.com/google/guava/listenablefuture",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.j2objc:j2objc-annotations",
+            "name": "J2ObjC Annotations",
+            "version": "1.1",
+            "by": "",
+            "url": "https://github.com/google/j2objc/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.mediapipe:tasks-core",
+            "name": "MediaPipe Tasks Core",
+            "version": "1.4.0",
+            "by": "The MediaPipe Authors",
+            "url": "https://mediapipe.dev/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.mediapipe:tasks-vision",
+            "name": "MediaPipe Tasks Vision",
+            "version": "1.4.0",
+            "by": "The MediaPipe Authors",
+            "url": "https://mediapipe.dev/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.google.protobuf:protobuf-javalite",
+            "name": "Protocol Buffers [Lite]",
+            "version": "4.26.1",
+            "by": "Protocol Buffers",
+            "url": "https://developers.google.com/protocol-buffers/protobuf-javalite/",
+            "licence": "licenses/protobuf-BSD.txt"
+        },
+        {
+            "id": "com.materialkolor:material-color-utilities",
+            "name": "MaterialKolor",
+            "version": "5.0.1",
+            "by": "Jordon de Hoog",
+            "url": "https://github.com/jordond/materialkolor",
+            "licence": "licenses/MaterialKolor-MIT.txt"
+        },
+        {
+            "id": "com.materialkolor:material-kolor",
+            "name": "MaterialKolor",
+            "version": "5.0.1",
+            "by": "Jordon de Hoog",
+            "url": "https://github.com/jordond/materialkolor",
+            "licence": "licenses/MaterialKolor-MIT.txt"
+        },
+        {
+            "id": "com.squareup.okio:okio",
+            "name": "okio",
+            "version": "3.19.0",
+            "by": "Square, Inc.",
+            "url": "https://github.com/lysine-dev/okio/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.drewhamilton.poko:poko-annotations",
+            "name": "Poko Annotations",
+            "version": "0.23.1",
+            "by": "Drew Hamilton",
+            "url": "https://github.com/drewhamilton/Poko",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "javax.inject:javax.inject",
+            "name": "javax.inject",
+            "version": "1",
+            "by": "",
+            "url": "http://code.google.com/p/atinject/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.checkerframework:checker-compat-qual",
+            "name": "Checker Qual",
+            "version": "2.5.3",
+            "by": "Michael Ernst, Suzanne Millstein, Werner M. Dietl",
+            "url": "https://checkerframework.org",
+            "licence": "licenses/checker-qual-MIT.txt"
+        },
+        {
+            "id": "org.codehaus.mojo:animal-sniffer-annotations",
+            "name": "Animal Sniffer Annotations",
+            "version": "1.17",
+            "by": "Kohsuke Kaw, Stephen Connolly",
+            "url": "http://www.mojohaus.org/animal-sniffer/animal-sniffer-annotations",
+            "licence": "licenses/animal-sniffer-MIT.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.graphics:graphics-shapes",
+            "name": "Graphics Shapes",
+            "version": "1.0.0-alpha09",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-common",
+            "name": "Lifecycle-Common",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-runtime",
+            "name": "Lifecycle Runtime",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose",
+            "name": "Lifecycle Runtime Compose",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.savedstate:savedstate",
+            "name": "Saved State",
+            "version": "1.3.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.savedstate:savedstate-compose",
+            "name": "Saved State Compose",
+            "version": "1.3.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.animation:animation",
+            "name": "Compose Animation",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.animation:animation-core",
+            "name": "Compose Animation Core",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.components:components-resources",
+            "name": "Resources for Compose JB",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.foundation:foundation",
+            "name": "Compose Foundation",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.foundation:foundation-layout",
+            "name": "Compose Layouts",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material3:material3",
+            "name": "Compose Material3 Components",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material3:material3-ripple",
+            "name": "Compose Material3 Ripple",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material:material-icons-core",
+            "name": "Compose Material Icons Core",
+            "version": "1.7.3",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material:material-icons-extended",
+            "name": "Compose Material Icons Extended",
+            "version": "1.7.3",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material:material-ripple",
+            "name": "Compose Material Ripple",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.runtime:runtime",
+            "name": "Compose Runtime",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.runtime:runtime-saveable",
+            "name": "Compose Saveable",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui",
+            "name": "Compose UI",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-geometry",
+            "name": "Compose Geometry",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-graphics",
+            "name": "Compose Graphics",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-text",
+            "name": "Compose UI Text",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-unit",
+            "name": "Compose Unit",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-util",
+            "name": "Compose Util",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlin:kotlin-stdlib",
+            "name": "Kotlin Stdlib",
+            "version": "2.4.21",
+            "by": "Kotlin Team",
+            "url": "https://kotlinlang.org/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlin:kotlin-stdlib-common",
+            "name": "Kotlin Stdlib Common",
+            "version": "2.4.21",
+            "by": "Kotlin Team",
+            "url": "https://kotlinlang.org/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+            "name": "kotlinx-coroutines-android",
+            "version": "1.11.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.coroutines",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+            "name": "kotlinx-coroutines-bom",
+            "version": "1.11.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.coroutines",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+            "name": "kotlinx-coroutines-core",
+            "version": "1.11.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.coroutines",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-serialization-bom",
+            "name": "kotlinx-serialization-bom",
+            "version": "1.12.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.serialization",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-serialization-core",
+            "name": "kotlinx-serialization-core",
+            "version": "1.12.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.serialization",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+            "name": "kotlinx-serialization-json",
+            "version": "1.12.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.serialization",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains:annotations",
+            "name": "JetBrains Java Annotations",
+            "version": "23.0.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/JetBrains/java-annotations",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jspecify:jspecify",
+            "name": "JSpecify annotations",
+            "version": "1.0.0",
+            "by": "Kevin Bourrillion",
+            "url": "http://jspecify.org/",
+            "licence": "licenses/Apache-2.0.txt"
+        }
+    ],
+    "licences": {
+        "LICENSE": {
+            "name": "MIT License",
+            "text": "MIT License\n\nCopyright (c) 2026 Tamrakar182\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+        },
+        "licenses/Apache-2.0.txt": {
+            "name": "Apache License 2.0",
+            "text": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License."
+        },
+        "licenses/GoogleSansFlex-OFL.txt": {
+            "name": "SIL Open Font License 1.1",
+            "text": "Copyright 2015 The Google Sans Flex Authors (https://github.com/googlefonts/googlesans-flex)\r\n\r\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\r\nThis license is copied below, and is also available with a FAQ at:\r\nhttps://openfontlicense.org\r\n\r\n\r\n-----------------------------------------------------------\r\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\r\n-----------------------------------------------------------\r\n\r\nPREAMBLE\r\nThe goals of the Open Font License (OFL) are to stimulate worldwide\r\ndevelopment of collaborative font projects, to support the font creation\r\nefforts of academic and linguistic communities, and to provide a free and\r\nopen framework in which fonts may be shared and improved in partnership\r\nwith others.\r\n\r\nThe OFL allows the licensed fonts to be used, studied, modified and\r\nredistributed freely as long as they are not sold by themselves. The\r\nfonts, including any derivative works, can be bundled, embedded, \r\nredistributed and/or sold with any software provided that any reserved\r\nnames are not used by derivative works. The fonts and derivatives,\r\nhowever, cannot be released under any other type of license. The\r\nrequirement for fonts to remain under this license does not apply\r\nto any document created using the fonts or their derivatives.\r\n\r\nDEFINITIONS\r\n\"Font Software\" refers to the set of files released by the Copyright\r\nHolder(s) under this license and clearly marked as such. This may\r\ninclude source files, build scripts and documentation.\r\n\r\n\"Reserved Font Name\" refers to any names specified as such after the\r\ncopyright statement(s).\r\n\r\n\"Original Version\" refers to the collection of Font Software components as\r\ndistributed by the Copyright Holder(s).\r\n\r\n\"Modified Version\" refers to any derivative made by adding to, deleting,\r\nor substituting -- in part or in whole -- any of the components of the\r\nOriginal Version, by changing formats or by porting the Font Software to a\r\nnew environment.\r\n\r\n\"Author\" refers to any designer, engineer, programmer, technical\r\nwriter or other person who contributed to the Font Software.\r\n\r\nPERMISSION & CONDITIONS\r\nPermission is hereby granted, free of charge, to any person obtaining\r\na copy of the Font Software, to use, study, copy, merge, embed, modify,\r\nredistribute, and sell modified and unmodified copies of the Font\r\nSoftware, subject to the following conditions:\r\n\r\n1) Neither the Font Software nor any of its individual components,\r\nin Original or Modified Versions, may be sold by itself.\r\n\r\n2) Original or Modified Versions of the Font Software may be bundled,\r\nredistributed and/or sold with any software, provided that each copy\r\ncontains the above copyright notice and this license. These can be\r\nincluded either as stand-alone text files, human-readable headers or\r\nin the appropriate machine-readable metadata fields within text or\r\nbinary files as long as those fields can be easily viewed by the user.\r\n\r\n3) No Modified Version of the Font Software may use the Reserved Font\r\nName(s) unless explicit written permission is granted by the corresponding\r\nCopyright Holder. This restriction only applies to the primary font name as\r\npresented to the users.\r\n\r\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\r\nSoftware shall not be used to promote, endorse or advertise any\r\nModified Version, except to acknowledge the contribution(s) of the\r\nCopyright Holder(s) and the Author(s) or with their explicit written\r\npermission.\r\n\r\n5) The Font Software, modified or unmodified, in part or in whole,\r\nmust be distributed entirely under this license, and must not be\r\ndistributed under any other license. The requirement for fonts to\r\nremain under this license does not apply to any document created\r\nusing the Font Software.\r\n\r\nTERMINATION\r\nThis license becomes null and void if any of the above conditions are\r\nnot met.\r\n\r\nDISCLAIMER\r\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\r\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\r\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\r\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\r\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\r\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\r\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\r\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\r\nOTHER DEALINGS IN THE FONT SOFTWARE.\r"
+        },
+        "licenses/MaterialKolor-MIT.txt": {
+            "name": "MIT License",
+            "text": "MIT License\n\nCopyright (c) 2026 Jordon de Hoog\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+        },
+        "licenses/animal-sniffer-MIT.txt": {
+            "name": "MIT License",
+            "text": "The MIT License\n\nCopyright (c) 2009 codehaus.org.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE."
+        },
+        "licenses/checker-qual-MIT.txt": {
+            "name": "MIT License",
+            "text": "Checker Framework qualifiers\nCopyright 2004-present by the Checker Framework developers\n\nMIT License:\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+        },
+        "licenses/colormath-MIT.txt": {
+            "name": "MIT License",
+            "text": "Copyright 2021 AJ Alt\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+        },
+        "licenses/protobuf-BSD.txt": {
+            "name": "BSD 3-Clause License",
+            "text": "Copyright 2008 Google Inc.  All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n    * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n    * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n    * Neither the name of Google Inc. nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nCode generated by the Protocol Buffer compiler is owned by the owner\nof the input file used when generating it.  This code is not\nstandalone and requires a support library to be linked with it.  This\nsupport library is itself covered by the above license."
+        }
+    }
+}

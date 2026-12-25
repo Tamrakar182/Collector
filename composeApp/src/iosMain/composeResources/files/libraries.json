@@ -1,0 +1,826 @@
+{
+    "libraries": [
+        {
+            "id": "app:collector",
+            "name": "Collector",
+            "version": "",
+            "by": "Tamrakar182",
+            "url": "https://github.com/Tamrakar182/Collector",
+            "licence": "LICENSE"
+        },
+        {
+            "id": "bundled:google-sans-flex",
+            "name": "Google Sans Flex (font)",
+            "version": "",
+            "by": "The Google Sans Flex Authors",
+            "url": "https://github.com/googlefonts/googlesans-flex",
+            "licence": "licenses/GoogleSansFlex-OFL.txt"
+        },
+        {
+            "id": "bundled:skia",
+            "name": "Skia",
+            "version": "",
+            "by": "Google",
+            "url": "https://skia.org",
+            "licence": "licenses/Skia-BSD.txt"
+        },
+        {
+            "id": "bundled:skia-third-party",
+            "name": "Inside Skia",
+            "version": "",
+            "by": "Libraries compiled into Skia",
+            "url": "",
+            "licence": "licenses/Skia-third-party.txt"
+        },
+        {
+            "id": "androidx.annotation:annotation",
+            "name": "Annotation",
+            "version": "1.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/annotation#1.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.annotation:annotation-experimental",
+            "name": "Experimental annotation",
+            "version": "1.4.1",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/annotation#1.4.1",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.collection:collection",
+            "name": "collections",
+            "version": "1.6.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/collection#1.6.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.collection:collection-ktx",
+            "name": "Collections Kotlin Extensions",
+            "version": "1.6.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/collection#1.6.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.animation:animation",
+            "name": "Compose Animation",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-animation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.animation:animation-core",
+            "name": "Compose Animation Core",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-animation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.foundation:foundation",
+            "name": "Compose Foundation",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.foundation:foundation-layout",
+            "name": "Compose Layouts",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material3:material3",
+            "name": "Compose Material3 Components",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material3:material3-ripple",
+            "name": "Compose Material3 Ripple",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material:material-icons-core",
+            "name": "Compose Material Icons Core",
+            "version": "1.7.6",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material#1.7.6",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material:material-icons-extended",
+            "name": "Compose Material Icons Extended",
+            "version": "1.7.6",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material#1.7.6",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.material:material-ripple",
+            "name": "Compose Material Ripple",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-material#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime",
+            "name": "Compose Runtime",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime-annotation",
+            "name": "Compose Runtime Annotation",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime-retain",
+            "name": "Compose Runtime Retain",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.runtime:runtime-saveable",
+            "name": "Compose Saveable",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui",
+            "name": "Compose UI",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-geometry",
+            "name": "Compose Geometry",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-graphics",
+            "name": "Compose Graphics",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-text",
+            "name": "Compose UI Text",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-unit",
+            "name": "Compose Unit",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.compose.ui:ui-util",
+            "name": "Compose Util",
+            "version": "1.13.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.graphics:graphics-path",
+            "name": "Android Graphics Path",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/graphics#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.graphics:graphics-shapes",
+            "name": "Graphics Shapes",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/graphics#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-common",
+            "name": "Lifecycle-Common",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-common-java8",
+            "name": "Lifecycle-Common for Java 8",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-livedata-core",
+            "name": "Lifecycle LiveData Core",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-process",
+            "name": "Lifecycle Process",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-runtime",
+            "name": "Lifecycle Runtime",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-runtime-compose",
+            "name": "Lifecycle Runtime Compose",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-runtime-ktx",
+            "name": "Lifecycle Kotlin Extensions",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-viewmodel",
+            "name": "Lifecycle ViewModel",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-viewmodel-compose",
+            "name": "Lifecycle ViewModel Compose",
+            "version": "2.11.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+            "name": "Lifecycle ViewModel Kotlin Extensions",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+            "name": "Lifecycle ViewModel with SavedState",
+            "version": "2.10.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.10.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.navigationevent:navigationevent",
+            "name": "Navigation Event",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.navigationevent:navigationevent-compose",
+            "name": "NavigationEvent Compose",
+            "version": "1.1.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.savedstate:savedstate",
+            "name": "Saved State",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.savedstate:savedstate-compose",
+            "name": "Saved State Compose",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "androidx.savedstate:savedstate-ktx",
+            "name": "SavedState Kotlin Extensions",
+            "version": "1.5.0",
+            "by": "The Android Open Source Project",
+            "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "app.cash.sqldelight:native-driver",
+            "name": "SQLDelight Native Driver",
+            "version": "2.4.1",
+            "by": "Square, Inc.",
+            "url": "https://github.com/sqldelight/sqldelight/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "app.cash.sqldelight:runtime",
+            "name": "SQLDelight Multiplatform Runtime (Experimental)",
+            "version": "2.4.1",
+            "by": "Square, Inc.",
+            "url": "https://github.com/sqldelight/sqldelight/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "co.touchlab:sqliter-driver",
+            "name": "SQLiter Native",
+            "version": "1.3.3",
+            "by": "Kevin Galligan",
+            "url": "https://github.com/touchlab/SQLiter",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "co.touchlab:stately-concurrency",
+            "name": "Stately",
+            "version": "2.1.0",
+            "by": "Kevin Galligan",
+            "url": "https://github.com/touchlab/Stately",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "co.touchlab:stately-strict",
+            "name": "Stately",
+            "version": "2.1.0",
+            "by": "Kevin Galligan",
+            "url": "https://github.com/touchlab/Stately",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "com.github.ajalt.colormath:colormath",
+            "name": "Colormath",
+            "version": "3.6.1",
+            "by": "AJ Alt",
+            "url": "https://github.com/ajalt/colormath/",
+            "licence": "licenses/colormath-MIT.txt"
+        },
+        {
+            "id": "com.materialkolor:material-color-utilities",
+            "name": "MaterialKolor",
+            "version": "5.0.1",
+            "by": "Jordon de Hoog",
+            "url": "https://github.com/jordond/materialkolor",
+            "licence": "licenses/MaterialKolor-MIT.txt"
+        },
+        {
+            "id": "com.materialkolor:material-kolor",
+            "name": "MaterialKolor",
+            "version": "5.0.1",
+            "by": "Jordon de Hoog",
+            "url": "https://github.com/jordond/materialkolor",
+            "licence": "licenses/MaterialKolor-MIT.txt"
+        },
+        {
+            "id": "com.squareup.okio:okio",
+            "name": "okio",
+            "version": "3.19.0",
+            "by": "Square, Inc.",
+            "url": "https://github.com/lysine-dev/okio/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.drewhamilton.poko:poko-annotations",
+            "name": "Poko Annotations",
+            "version": "0.23.1",
+            "by": "Drew Hamilton",
+            "url": "https://github.com/drewhamilton/Poko",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.graphics:graphics-shapes",
+            "name": "Graphics Shapes",
+            "version": "1.0.0-alpha09",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-common",
+            "name": "Lifecycle-Common",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-runtime",
+            "name": "Lifecycle Runtime",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose",
+            "name": "Lifecycle Runtime Compose",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel",
+            "name": "Lifecycle ViewModel",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate",
+            "name": "Lifecycle ViewModel with SavedState",
+            "version": "2.9.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.navigationevent:navigationevent-compose",
+            "name": "NavigationEvent Compose",
+            "version": "1.1.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.savedstate:savedstate",
+            "name": "Saved State",
+            "version": "1.3.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.androidx.savedstate:savedstate-compose",
+            "name": "Saved State Compose",
+            "version": "1.3.6",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.animation:animation",
+            "name": "Compose Animation",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.animation:animation-core",
+            "name": "Compose Animation Core",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.annotation-internal:annotation",
+            "name": "Annotation",
+            "version": "1.10.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.collection-internal:collection",
+            "name": "collections",
+            "version": "1.10.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.components:components-resources",
+            "name": "Resources for Compose JB",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.foundation:foundation",
+            "name": "Compose Foundation",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.foundation:foundation-layout",
+            "name": "Compose Layouts",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material3:material3",
+            "name": "Compose Material3 Components",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material3:material3-ripple",
+            "name": "Compose Material3 Ripple",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material:material-icons-core",
+            "name": "Compose Material Icons Core",
+            "version": "1.7.3",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material:material-icons-extended",
+            "name": "Compose Material Icons Extended",
+            "version": "1.7.3",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-jb",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.material:material-ripple",
+            "name": "Compose Material Ripple",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.runtime:runtime",
+            "name": "Compose Runtime",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.runtime:runtime-saveable",
+            "name": "Compose Saveable",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui",
+            "name": "Compose UI",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-backhandler",
+            "name": "Compose BackHandler",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-geometry",
+            "name": "Compose Geometry",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-graphics",
+            "name": "Compose Graphics",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-skiko",
+            "name": "Compose UI Skiko",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-text",
+            "name": "Compose UI Text",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-uikit",
+            "name": "Compose UIKit",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-unit",
+            "name": "Compose Unit",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.compose.ui:ui-util",
+            "name": "Compose Util",
+            "version": "1.13.0",
+            "by": "Compose Multiplatform Team",
+            "url": "https://github.com/JetBrains/compose-multiplatform",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlin:kotlin-stdlib",
+            "name": "Kotlin Stdlib",
+            "version": "2.4.21",
+            "by": "Kotlin Team",
+            "url": "https://kotlinlang.org/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlin:kotlin-stdlib-common",
+            "name": "Kotlin Stdlib Common",
+            "version": "2.4.21",
+            "by": "Kotlin Team",
+            "url": "https://kotlinlang.org/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:atomicfu",
+            "name": "atomicfu",
+            "version": "0.28.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.atomicfu",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+            "name": "kotlinx-coroutines-bom",
+            "version": "1.11.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.coroutines",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+            "name": "kotlinx-coroutines-core",
+            "version": "1.11.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.coroutines",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-datetime",
+            "name": "kotlinx-datetime",
+            "version": "0.7.1",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx-datetime",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-serialization-bom",
+            "name": "kotlinx-serialization-bom",
+            "version": "1.12.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.serialization",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-serialization-core",
+            "name": "kotlinx-serialization-core",
+            "version": "1.12.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.serialization",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+            "name": "kotlinx-serialization-json",
+            "version": "1.12.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx.serialization",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.skiko:skiko",
+            "name": "Skiko KMP",
+            "version": "0.156.1",
+            "by": "Compose Multiplatform Team",
+            "url": "https://www.github.com/JetBrains/skiko",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains:annotations",
+            "name": "JetBrains Java Annotations",
+            "version": "23.0.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/JetBrains/java-annotations",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jspecify:jspecify",
+            "name": "JSpecify annotations",
+            "version": "1.0.0",
+            "by": "Kevin Bourrillion",
+            "url": "http://jspecify.org/",
+            "licence": "licenses/Apache-2.0.txt"
+        }
+    ],
+    "licences": {
+        "LICENSE": {
+            "name": "MIT License",
+            "text": "MIT License\n\nCopyright (c) 2026 Tamrakar182\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+        },
+        "licenses/Apache-2.0.txt": {
+            "name": "Apache License 2.0",
+            "text": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License."
+        },
+        "licenses/GoogleSansFlex-OFL.txt": {
+            "name": "SIL Open Font License 1.1",
+            "text": "Copyright 2015 The Google Sans Flex Authors (https://github.com/googlefonts/googlesans-flex)\r\n\r\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\r\nThis license is copied below, and is also available with a FAQ at:\r\nhttps://openfontlicense.org\r\n\r\n\r\n-----------------------------------------------------------\r\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\r\n-----------------------------------------------------------\r\n\r\nPREAMBLE\r\nThe goals of the Open Font License (OFL) are to stimulate worldwide\r\ndevelopment of collaborative font projects, to support the font creation\r\nefforts of academic and linguistic communities, and to provide a free and\r\nopen framework in which fonts may be shared and improved in partnership\r\nwith others.\r\n\r\nThe OFL allows the licensed fonts to be used, studied, modified and\r\nredistributed freely as long as they are not sold by themselves. The\r\nfonts, including any derivative works, can be bundled, embedded, \r\nredistributed and/or sold with any software provided that any reserved\r\nnames are not used by derivative works. The fonts and derivatives,\r\nhowever, cannot be released under any other type of license. The\r\nrequirement for fonts to remain under this license does not apply\r\nto any document created using the fonts or their derivatives.\r\n\r\nDEFINITIONS\r\n\"Font Software\" refers to the set of files released by the Copyright\r\nHolder(s) under this license and clearly marked as such. This may\r\ninclude source files, build scripts and documentation.\r\n\r\n\"Reserved Font Name\" refers to any names specified as such after the\r\ncopyright statement(s).\r\n\r\n\"Original Version\" refers to the collection of Font Software components as\r\ndistributed by the Copyright Holder(s).\r\n\r\n\"Modified Version\" refers to any derivative made by adding to, deleting,\r\nor substituting -- in part or in whole -- any of the components of the\r\nOriginal Version, by changing formats or by porting the Font Software to a\r\nnew environment.\r\n\r\n\"Author\" refers to any designer, engineer, programmer, technical\r\nwriter or other person who contributed to the Font Software.\r\n\r\nPERMISSION & CONDITIONS\r\nPermission is hereby granted, free of charge, to any person obtaining\r\na copy of the Font Software, to use, study, copy, merge, embed, modify,\r\nredistribute, and sell modified and unmodified copies of the Font\r\nSoftware, subject to the following conditions:\r\n\r\n1) Neither the Font Software nor any of its individual components,\r\nin Original or Modified Versions, may be sold by itself.\r\n\r\n2) Original or Modified Versions of the Font Software may be bundled,\r\nredistributed and/or sold with any software, provided that each copy\r\ncontains the above copyright notice and this license. These can be\r\nincluded either as stand-alone text files, human-readable headers or\r\nin the appropriate machine-readable metadata fields within text or\r\nbinary files as long as those fields can be easily viewed by the user.\r\n\r\n3) No Modified Version of the Font Software may use the Reserved Font\r\nName(s) unless explicit written permission is granted by the corresponding\r\nCopyright Holder. This restriction only applies to the primary font name as\r\npresented to the users.\r\n\r\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\r\nSoftware shall not be used to promote, endorse or advertise any\r\nModified Version, except to acknowledge the contribution(s) of the\r\nCopyright Holder(s) and the Author(s) or with their explicit written\r\npermission.\r\n\r\n5) The Font Software, modified or unmodified, in part or in whole,\r\nmust be distributed entirely under this license, and must not be\r\ndistributed under any other license. The requirement for fonts to\r\nremain under this license does not apply to any document created\r\nusing the Font Software.\r\n\r\nTERMINATION\r\nThis license becomes null and void if any of the above conditions are\r\nnot met.\r\n\r\nDISCLAIMER\r\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\r\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\r\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\r\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\r\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\r\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\r\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\r\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\r\nOTHER DEALINGS IN THE FONT SOFTWARE.\r"
+        },
+        "licenses/MaterialKolor-MIT.txt": {
+            "name": "MIT License",
+            "text": "MIT License\n\nCopyright (c) 2026 Jordon de Hoog\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+        },
+        "licenses/Skia-BSD.txt": {
+            "name": "BSD 3-Clause License",
+            "text": "Copyright (c) 2011 Google Inc. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n  * Redistributions of source code must retain the above copyright\n    notice, this list of conditions and the following disclaimer.\n\n  * Redistributions in binary form must reproduce the above copyright\n    notice, this list of conditions and the following disclaimer in\n    the documentation and/or other materials provided with the\n    distribution.\n\n  * Neither the name of the copyright holder nor the names of its\n    contributors may be used to endorse or promote products derived\n    from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+        },
+        "licenses/Skia-third-party.txt": {
+            "name": "Various",
+            "text": "Skia, which draws everything in the iOS app, includes the libraries below. This software is based in part on the work of\nthe Independent JPEG Group.\n\n================================================================================\n\nICU\n\nUNICODE LICENSE V3\n\nCOPYRIGHT AND PERMISSION NOTICE\n\nCopyright \u00a9 1991-2026 Unicode, Inc.\n\nNOTICE TO USER: Carefully read the following legal agreement. BY\nDOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR\nSOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE\nTERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT\nDOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of data files and any associated documentation (the \"Data Files\") or\nsoftware and any associated documentation (the \"Software\") to deal in the\nData Files or Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, and/or sell\ncopies of the Data Files or Software, and to permit persons to whom the\nData Files or Software are furnished to do so, provided that either (a)\nthis copyright and permission notice appear with all copies of the Data\nFiles or Software, or (b) this copyright and permission notice appear in\nassociated Documentation.\n\nTHE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY\nKIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF\nTHIRD PARTY RIGHTS.\n\nIN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE\nBE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,\nOR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,\nWHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,\nARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA\nFILES OR SOFTWARE.\n\nExcept as contained in this notice, the name of a copyright holder shall\nnot be used in advertising or otherwise to promote the sale, use or other\ndealings in these Data Files or Software without prior written\nauthorization of the copyright holder.\n\nSPDX-License-Identifier: Unicode-3.0\n\n----------------------------------------------------------------------\n\nThird-Party Software Licenses\n\nThis section contains third-party software notices and/or additional\nterms for licensed third-party software components included within ICU\nlibraries.\n\n----------------------------------------------------------------------\n\nICU License - ICU 1.8.1 to ICU 57.1\n\nCOPYRIGHT AND PERMISSION NOTICE\n\nCopyright (c) 1995-2016 International Business Machines Corporation and others\nAll rights reserved.\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, and/or sell copies of the Software, and to permit persons\nto whom the Software is furnished to do so, provided that the above\ncopyright notice(s) and this permission notice appear in all copies of\nthe Software and that both the above copyright notice(s) and this\npermission notice appear in supporting documentation.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF THIRD PARTY RIGHTS. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR\nHOLDERS INCLUDED IN THIS NOTICE BE LIABLE FOR ANY CLAIM, OR ANY\nSPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES, OR ANY DAMAGES WHATSOEVER\nRESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF\nCONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN\nCONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\nExcept as contained in this notice, the name of a copyright holder\nshall not be used in advertising or otherwise to promote the sale, use\nor other dealings in this Software without prior written authorization\nof the copyright holder.\n\nAll trademarks and registered trademarks mentioned herein are the\nproperty of their respective owners.\n\n----------------------------------------------------------------------\n\nChinese/Japanese Word Break Dictionary Data (cjdict.txt)\n\n #     The Google Chrome software developed by Google is licensed under\n # the BSD license. Other software included in this distribution is\n # provided under other licenses, as set forth below.\n #\n #  The BSD License\n #  http://opensource.org/licenses/bsd-license.php\n #  Copyright (C) 2006-2008, Google Inc.\n #\n #  All rights reserved.\n #\n #  Redistribution and use in source and binary forms, with or without\n # modification, are permitted provided that the following conditions are met:\n #\n #  Redistributions of source code must retain the above copyright notice,\n # this list of conditions and the following disclaimer.\n #  Redistributions in binary form must reproduce the above\n # copyright notice, this list of conditions and the following\n # disclaimer in the documentation and/or other materials provided with\n # the distribution.\n #  Neither the name of  Google Inc. nor the names of its\n # contributors may be used to endorse or promote products derived from\n # this software without specific prior written permission.\n #\n #\n #  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND\n # CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES,\n # INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF\n # MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\n # DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE\n # LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n # CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n # SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR\n # BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF\n # LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\n # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\n # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n #\n #\n #  The word list in cjdict.txt are generated by combining three word lists\n # listed below with further processing for compound word breaking. The\n # frequency is generated with an iterative training against Google web\n # corpora.\n #\n #  * Libtabe (Chinese)\n #    - https://sourceforge.net/project/?group_id=1519\n #    - Its license terms and conditions are shown below.\n #\n #  * IPADIC (Japanese)\n #    - http://chasen.aist-nara.ac.jp/chasen/distribution.html\n #    - Its license terms and conditions are shown below.\n #\n #  ---------COPYING.libtabe ---- BEGIN--------------------\n #\n #  /*\n #   * Copyright (c) 1999 TaBE Project.\n #   * Copyright (c) 1999 Pai-Hsiang Hsiao.\n #   * All rights reserved.\n #   *\n #   * Redistribution and use in source and binary forms, with or without\n #   * modification, are permitted provided that the following conditions\n #   * are met:\n #   *\n #   * . Redistributions of source code must retain the above copyright\n #   *   notice, this list of conditions and the following disclaimer.\n #   * . Redistributions in binary form must reproduce the above copyright\n #   *   notice, this list of conditions and the following disclaimer in\n #   *   the documentation and/or other materials provided with the\n #   *   distribution.\n #   * . Neither the name of the TaBE Project nor the names of its\n #   *   contributors may be used to endorse or promote products derived\n #   *   from this software without specific prior written permission.\n #   *\n #   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n #   * \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n #   * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS\n #   * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE\n #   * REGENTS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,\n #   * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n #   * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\n #   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)\n #   * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,\n #   * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n #   * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED\n #   * OF THE POSSIBILITY OF SUCH DAMAGE.\n #   */\n #\n #  /*\n #   * Copyright (c) 1999 Computer Systems and Communication Lab,\n #   *                    Institute of Information Science, Academia\n #       *                    Sinica. All rights reserved.\n #   *\n #   * Redistribution and use in source and binary forms, with or without\n #   * modification, are permitted provided that the following conditions\n #   * are met:\n #   *\n #   * . Redistributions of source code must retain the above copyright\n #   *   notice, this list of conditions and the following disclaimer.\n #   * . Redistributions in binary form must reproduce the above copyright\n #   *   notice, this list of conditions and the following disclaimer in\n #   *   the documentation and/or other materials provided with the\n #   *   distribution.\n #   * . Neither the name of the Computer Systems and Communication Lab\n #   *   nor the names of its contributors may be used to endorse or\n #   *   promote products derived from this software without specific\n #   *   prior written permission.\n #   *\n #   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n #   * \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n #   * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS\n #   * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE\n #   * REGENTS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,\n #   * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n #   * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\n #   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)\n #   * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,\n #   * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n #   * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED\n #   * OF THE POSSIBILITY OF SUCH DAMAGE.\n #   */\n #\n #  Copyright 1996 Chih-Hao Tsai @ Beckman Institute,\n #      University of Illinois\n #  c-tsai4@uiuc.edu  http://casper.beckman.uiuc.edu/~c-tsai4\n #\n #  ---------------COPYING.libtabe-----END--------------------------------\n #\n #\n #  ---------------COPYING.ipadic-----BEGIN-------------------------------\n #\n #  Copyright 2000, 2001, 2002, 2003 Nara Institute of Science\n #  and Technology.  All Rights Reserved.\n #\n #  Use, reproduction, and distribution of this software is permitted.\n #  Any copy of this software, whether in its original form or modified,\n #  must include both the above copyright notice and the following\n #  paragraphs.\n #\n #  Nara Institute of Science and Technology (NAIST),\n #  the copyright holders, disclaims all warranties with regard to this\n #  software, including all implied warranties of merchantability and\n #  fitness, in no event shall NAIST be liable for\n #  any special, indirect or consequential damages or any damages\n #  whatsoever resulting from loss of use, data or profits, whether in an\n #  action of contract, negligence or other tortuous action, arising out\n #  of or in connection with the use or performance of this software.\n #\n #  A large portion of the dictionary entries\n #  originate from ICOT Free Software.  The following conditions for ICOT\n #  Free Software applies to the current dictionary as well.\n #\n #  Each User may also freely distribute the Program, whether in its\n #  original form or modified, to any third party or parties, PROVIDED\n #  that the provisions of Section 3 (\"NO WARRANTY\") will ALWAYS appear\n #  on, or be attached to, the Program, which is distributed substantially\n #  in the same form as set out herein and that such intended\n #  distribution, if actually made, will neither violate or otherwise\n #  contravene any of the laws and regulations of the countries having\n #  jurisdiction over the User or the intended distribution itself.\n #\n #  NO WARRANTY\n #\n #  The program was produced on an experimental basis in the course of the\n #  research and development conducted during the project and is provided\n #  to users as so produced on an experimental basis.  Accordingly, the\n #  program is provided without any warranty whatsoever, whether express,\n #  implied, statutory or otherwise.  The term \"warranty\" used herein\n #  includes, but is not limited to, any warranty of the quality,\n #  performance, merchantability and fitness for a particular purpose of\n #  the program and the nonexistence of any infringement or violation of\n #  any right of any third party.\n #\n #  Each user of the program will agree and understand, and be deemed to\n #  have agreed and understood, that there is no warranty whatsoever for\n #  the program and, accordingly, the entire risk arising from or\n #  otherwise connected with the program is assumed by the user.\n #\n #  Therefore, neither ICOT, the copyright holder, or any other\n #  organization that participated in or was otherwise related to the\n #  development of the program and their respective officials, directors,\n #  officers and other employees shall be held liable for any and all\n #  damages, including, without limitation, general, special, incidental\n #  and consequential damages, arising out of or otherwise in connection\n #  with the use or inability to use the program or any product, material\n #  or result produced or otherwise obtained by using the program,\n #  regardless of whether they have been advised of, or otherwise had\n #  knowledge of, the possibility of such damages at any time during the\n #  project or thereafter.  Each user will be deemed to have agreed to the\n #  foregoing by his or her commencement of use of the program.  The term\n #  \"use\" as used herein includes, but is not limited to, the use,\n #  modification, copying and distribution of the program and the\n #  production of secondary products from the program.\n #\n #  In the case where the program, whether in its original form or\n #  modified, was distributed or delivered to or received by a user from\n #  any person, organization or entity other than ICOT, unless it makes or\n #  grants independently of ICOT any specific warranty to the user in\n #  writing, such person, organization or entity, will also be exempted\n #  from and not be held liable to the user for any such damages as noted\n #  above as far as the program is concerned.\n #\n #  ---------------COPYING.ipadic-----END----------------------------------\n\n----------------------------------------------------------------------\n\nLao Word Break Dictionary Data (laodict.txt)\n\n # Copyright (C) 2016 and later: Unicode, Inc. and others.\n # License & terms of use: http://www.unicode.org/copyright.html\n # Copyright (c) 2015 International Business Machines Corporation\n # and others. All Rights Reserved.\n #\n # Project: https://github.com/rober42539/lao-dictionary\n # Dictionary: https://github.com/rober42539/lao-dictionary/laodict.txt\n # License: https://github.com/rober42539/lao-dictionary/LICENSE.txt\n #          (copied below)\n #\n #\tThis file is derived from the above dictionary version of Nov 22, 2020\n #  ----------------------------------------------------------------------\n #  Copyright (C) 2013 Brian Eugene Wilson, Robert Martin Campbell.\n #  All rights reserved.\n #\n #  Redistribution and use in source and binary forms, with or without\n #  modification, are permitted provided that the following conditions are met:\n #\n #  Redistributions of source code must retain the above copyright notice, this\n #  list of conditions and the following disclaimer. Redistributions in binary\n #  form must reproduce the above copyright notice, this list of conditions and\n #  the following disclaimer in the documentation and/or other materials\n #  provided with the distribution.\n #\n # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n # \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n # LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS\n # FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE\n # COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,\n # INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n # (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\n # SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)\n # HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,\n # STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED\n # OF THE POSSIBILITY OF SUCH DAMAGE.\n #  --------------------------------------------------------------------------\n\n----------------------------------------------------------------------\n\nBurmese Word Break Dictionary Data (burmesedict.txt)\n\n #  Copyright (c) 2014 International Business Machines Corporation\n #  and others. All Rights Reserved.\n #\n #  This list is part of a project hosted at:\n #    github.com/kanyawtech/myanmar-karen-word-lists\n #\n #  --------------------------------------------------------------------------\n #  Copyright (c) 2013, LeRoy Benjamin Sharon\n #  All rights reserved.\n #\n #  Redistribution and use in source and binary forms, with or without\n #  modification, are permitted provided that the following conditions\n #  are met: Redistributions of source code must retain the above\n #  copyright notice, this list of conditions and the following\n #  disclaimer.  Redistributions in binary form must reproduce the\n #  above copyright notice, this list of conditions and the following\n #  disclaimer in the documentation and/or other materials provided\n #  with the distribution.\n #\n #    Neither the name Myanmar Karen Word Lists, nor the names of its\n #    contributors may be used to endorse or promote products derived\n #    from this software without specific prior written permission.\n #\n #  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND\n #  CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES,\n #  INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF\n #  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\n #  DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS\n #  BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,\n #  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED\n #  TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n #  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\n #  ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR\n #  TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF\n #  THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF\n #  SUCH DAMAGE.\n #  --------------------------------------------------------------------------\n\n----------------------------------------------------------------------\n\nTime Zone Database\n\n  ICU uses the public domain data and code derived from Time Zone\nDatabase for its time zone support. The ownership of the TZ database\nis explained in BCP 175: Procedure for Maintaining the Time Zone\nDatabase section 7.\n\n # 7.  Database Ownership\n #\n #    The TZ database itself is not an IETF Contribution or an IETF\n #    document.  Rather it is a pre-existing and regularly updated work\n #    that is in the public domain, and is intended to remain in the\n #    public domain.  Therefore, BCPs 78 [RFC5378] and 79 [RFC3979] do\n #    not apply to the TZ Database or contributions that individuals make\n #    to it.  Should any claims be made and substantiated against the TZ\n #    Database, the organization that is providing the IANA\n #    Considerations defined in this RFC, under the memorandum of\n #    understanding with the IETF, currently ICANN, may act in accordance\n #    with all competent court orders.  No ownership claims will be made\n #    by ICANN or the IETF Trust on the database or the code.  Any person\n #    making a contribution to the database or code waives all rights to\n #    future claims in that contribution or in the TZ Database.\n\n----------------------------------------------------------------------\n\nGoogle double-conversion\n\nCopyright 2006-2011, the V8 project authors. All rights reserved.\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n    * Redistributions of source code must retain the above copyright\n      notice, this list of conditions and the following disclaimer.\n    * Redistributions in binary form must reproduce the above\n      copyright notice, this list of conditions and the following\n      disclaimer in the documentation and/or other materials provided\n      with the distribution.\n    * Neither the name of Google Inc. nor the names of its\n      contributors may be used to endorse or promote products derived\n      from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n----------------------------------------------------------------------\n\nJSON parsing library (nlohmann/json)\n\nFile: vendor/json/upstream/single_include/nlohmann/json.hpp (only for ICU4C)\n\nMIT License\n\nCopyright (c) 2013-2022 Niels Lohmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n----------------------------------------------------------------------\n\nFile: aclocal.m4 (only for ICU4C)\nSection: pkg.m4 - Macros to locate and utilise pkg-config.\n\n\nCopyright \u00a9 2004 Scott James Remnant <scott@netsplit.com>.\nCopyright \u00a9 2012-2015 Dan Nicholson <dbn.lists@gmail.com>\n\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the GNU General Public License as published by\nthe Free Software Foundation; either version 2 of the License, or\n(at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but\nWITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU\nGeneral Public License for more details.\n\nYou should have received a copy of the GNU General Public License\nalong with this program; if not, write to the Free Software\nFoundation, Inc., 59 Temple Place - Suite 330, Boston, MA\n02111-1307, USA.\n\nAs a special exception to the GNU General Public License, if you\ndistribute this file as part of a program that contains a\nconfiguration script generated by Autoconf, you may include it under\nthe same distribution terms that you use for the rest of that\nprogram.\n\n\n(The condition for the exception is fulfilled because\nICU4C includes a configuration script generated by Autoconf,\nnamely the `configure` script.)\n\n----------------------------------------------------------------------\n\nFile: config.guess (only for ICU4C)\n\n\nThis file is free software; you can redistribute it and/or modify it\nunder the terms of the GNU General Public License as published by\nthe Free Software Foundation, either version 3 of the License, or\n(at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but\nWITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU\nGeneral Public License for more details.\n\nYou should have received a copy of the GNU General Public License\nalong with this program; if not, see <https://www.gnu.org/licenses/>.\n\nAs a special exception to the GNU General Public License, if you\ndistribute this file as part of a program that contains a\nconfiguration script generated by Autoconf, you may include it under\nthe same distribution terms that you use for the rest of that\nprogram.  This Exception is an additional permission under section 7\nof the GNU General Public License, version 3 (\"GPLv3\").\n\n\n(The condition for the exception is fulfilled because\nICU4C includes a configuration script generated by Autoconf,\nnamely the `configure` script.)\n\n----------------------------------------------------------------------\n\nFile: install-sh (only for ICU4C)\n\n\nCopyright 1991 by the Massachusetts Institute of Technology\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation, and that the name of M.I.T. not be used in advertising or\npublicity pertaining to distribution of the software without specific,\nwritten prior permission.  M.I.T. makes no representations about the\nsuitability of this software for any purpose.  It is provided \"as is\"\nwithout express or implied warranty.\n\n----------------------------------------------------------------------\n\nFile: sorttable.js (only for ICU4J)\n\nThe MIT Licence, for code from kryogenix.org\n\nCode downloaded from the Browser Experiments section of kryogenix.org is\nlicenced under the so-called MIT licence. The licence is below.\n\nCopyright (c) 1997-date Stuart Langridge\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and associated documentation files (the \"Software\"),\nto deal in the Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, sublicense,\nand/or sell copies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following conditions:\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n================================================================================\n\nHarfBuzz\n\nHarfBuzz is licensed under the so-called \"Old MIT\" license.  Details follow.\nFor parts of HarfBuzz that are licensed under different licenses see individual\nfiles named COPYING in subdirectories where applicable. The Unicode data used\nto generate tables in HarfBuzz is covered by the notice in COPYING.unicode.\n\nCopyright \u00a9 2010-2022  Google, Inc.\nCopyright \u00a9 2015-2020  Ebrahim Byagowi\nCopyright \u00a9 2019,2020  Facebook, Inc.\nCopyright \u00a9 2012,2015  Mozilla Foundation\nCopyright \u00a9 2011  Codethink Limited\nCopyright \u00a9 2008,2010  Nokia Corporation and/or its subsidiary(-ies)\nCopyright \u00a9 2009  Keith Stribley\nCopyright \u00a9 2011  Martin Hosken and SIL International\nCopyright \u00a9 2007  Chris Wilson\nCopyright \u00a9 2005,2006,2020,2021,2022,2023  Behdad Esfahbod\nCopyright \u00a9 2004,2007,2008,2009,2010,2013,2021,2022,2023  Red Hat, Inc.\nCopyright \u00a9 1998-2005  David Turner and Werner Lemberg\nCopyright \u00a9 2016  Igalia S.L.\nCopyright \u00a9 2022  Matthias Clasen\nCopyright \u00a9 2018,2021  Khaled Hosny\nCopyright \u00a9 2018,2019,2020  Adobe, Inc\nCopyright \u00a9 2013-2015  Alexei Podtelezhnikov\n\nFor full copyright notices consult the individual files in the package.\n\n\nPermission is hereby granted, without written agreement and without\nlicense or royalty fees, to use, copy, modify, and distribute this\nsoftware and its documentation for any purpose, provided that the\nabove copyright notice and the following two paragraphs appear in\nall copies of this software.\n\nIN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR\nDIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES\nARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN\nIF THE COPYRIGHT HOLDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH\nDAMAGE.\n\nTHE COPYRIGHT HOLDER SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING,\nBUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND\nFITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS\nON AN \"AS IS\" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO\nPROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.\n\n================================================================================\n\nExpat\n\nCopyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper\nCopyright (c) 2001-2025 Expat maintainers\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be included\nin all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\n================================================================================\n\nlibjpeg-turbo\n\nlibjpeg-turbo Licenses\n======================\n\nlibjpeg-turbo is covered by two compatible BSD-style open source licenses:\n\n- The IJG (Independent JPEG Group) License, which is listed in\n  [README.ijg](README.ijg)\n\n  This license applies to the libjpeg API library and associated programs,\n  including any code inherited from libjpeg and any modifications to that\n  code.\n\n- The Modified (3-clause) BSD License, which is listed below\n\n  This license applies to the TurboJPEG API library and associated programs,\n  [libspng](https://libspng.org) (which is used by cjpeg and djpeg), and the\n  build/test system.\n\n  * The TurboJPEG API library wraps the libjpeg API library, so in the context\n    of the overall TurboJPEG API library, both the terms of the IJG License and\n    the terms of the Modified (3-clause) BSD License apply.\n  * cjpeg and djpeg use libspng, so in the context of those programs, both the\n    terms of the IJG License and the terms of the Modified (3-clause) BSD\n    License apply.\n\n\nComponent Licenses\n==================\n\nSome of libjpeg-turbo's modules and internal dependencies are covered by less\nrestrictive licenses, but in the context of libjpeg-turbo as a whole, the terms\nof the less restrictive licenses are subsumed by either the IJG License or the\nModified BSD License.  (In other words, the terms of the less restrictive\nlicenses are satisfied if the terms of the IJG and Modified BSD Licenses are\nsatisfied.)\n\n- The libjpeg-turbo SIMD source code and zlib are covered by the\n  [zlib License](https://spdx.org/licenses/Zlib.html), which is subsumed by the\n  IJG License in the context of the cjpeg and djpeg programs and the libjpeg\n  API library.\n\n- Some of the libspng source code is covered by the\n  [PNG Reference Library License v2](https://spdx.org/licenses/libpng-2.0.html),\n  which is subsumed by the IJG License in the context of the cjpeg and djpeg\n  programs and the TurboJPEG API library.\n\n- Most of the libspng source code is covered by the\n  [Simplified (2-clause) BSD License](https://spdx.org/licenses/BSD-2-Clause.html),\n  which is subsumed by the Modified BSD License in the context of the cjpeg and\n  djpeg programs and the TurboJPEG API library.\n\n\nComplying with the libjpeg-turbo Licenses\n=========================================\n\nThis section provides a roll-up of the libjpeg-turbo licensing terms, to the\nbest of our understanding.  This is not a license in and of itself.  It is\nintended solely for clarification.\n\n1.  If you are distributing a modified version of the libjpeg-turbo source,\n    then:\n\n    1.  You cannot alter or remove any existing copyright or license notices\n        from the source.\n\n        **Origin**\n        - Clause 1 of the IJG License\n        - Clause 1 of the Modified BSD License\n\n    2.  You must add your own copyright notice to the header of each source\n        file you modified, so others can tell that you modified that file.  (If\n        there is not an existing copyright header in that file, then you can\n        simply add a notice stating that you modified the file.)\n\n        **Origin**\n        - Clause 1 of the IJG License\n\n    3.  You must include the IJG README file, and you must not alter any of the\n        copyright or license text in that file.\n\n        **Origin**\n        - Clause 1 of the IJG License\n\n2.  If you are distributing only libjpeg-turbo binaries without the source, or\n    if you are distributing an application that statically links with\n    libjpeg-turbo, then:\n\n    1.  Your product documentation must include a message stating:\n\n        This software is based in part on the work of the Independent JPEG\n        Group.\n\n        **Origin**\n        - Clause 2 of the IJG license\n\n    2.  If your binary distribution includes or uses the TurboJPEG API or\n        associated programs, cjpeg, or djpeg, then your product documentation\n        must include the text of the Modified BSD License (see below.)\n\n        **Origin**\n        - Clause 2 of the Modified BSD License\n\n3.  You cannot use the name of the IJG or The libjpeg-turbo Project or the\n    contributors thereof in advertising, publicity, etc.\n\n    **Origin**\n    - IJG License\n    - Clause 3 of the Modified BSD License\n\n4.  The authors and distributors do not warrant libjpeg-turbo to be free of\n    defects, nor do we accept any liability for undesirable consequences\n    resulting from your use of the software.\n\n    **Origin**\n    - IJG License\n    - Modified BSD License\n\n\nThe Modified (3-clause) BSD License\n===================================\n\nCopyright (C) 2009-2026 D. R. Commander<br>\nCopyright (C) 2018-2023 Randy <randy408@protonmail.com>\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n- Redistributions of source code must retain the above copyright notice,\n  this list of conditions and the following disclaimer.\n- Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n- Neither the name of the libjpeg-turbo Project nor the names of its\n  contributors may be used to endorse or promote products derived from this\n  software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\",\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\nARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR CONTRIBUTORS BE\nLIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\nCONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\nSUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\nINTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\nCONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\nARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\nPOSSIBILITY OF SUCH DAMAGE.\n\nLEGAL ISSUES\n============\n\nIn plain English:\n\n1. We don't promise that this software works.  (But if you find any bugs,\n   please let us know!)\n2. You can use this software for whatever you want.  You don't have to pay us.\n3. You may not pretend that you wrote this software.  If you use it in a\n   program, you must acknowledge somewhere in your documentation that\n   you've used the IJG code.\n\nIn legalese:\n\nThe authors make NO WARRANTY or representation, either express or implied,\nwith respect to this software, its quality, accuracy, merchantability, or\nfitness for a particular purpose.  This software is provided \"AS IS\", and you,\nits user, assume the entire risk as to its quality and accuracy.\n\nThis software is copyright (C) 1991-2020, Thomas G. Lane, Guido Vollbeding.\nAll Rights Reserved except as specified below.\n\nPermission is hereby granted to use, copy, modify, and distribute this\nsoftware (or portions thereof) for any purpose, without fee, subject to these\nconditions:\n(1) If any part of the source code for this software is distributed, then this\nREADME file must be included, with this copyright and no-warranty notice\nunaltered; and any additions, deletions, or changes to the original files\nmust be clearly indicated in accompanying documentation.\n(2) If only executable code is distributed, then the accompanying\ndocumentation must state that \"this software is based in part on the work of\nthe Independent JPEG Group\".\n(3) Permission for use of this software is granted only if the user accepts\nfull responsibility for any undesirable consequences; the authors accept\nNO LIABILITY for damages of any kind.\n\nThese conditions apply to any software derived from or based on the IJG code,\nnot just to the unmodified library.  If you use our work, you ought to\nacknowledge us.\n\nPermission is NOT granted for the use of any IJG author's name or company name\nin advertising or publicity relating to this software or products derived from\nit.  This software may be referred to only as \"the Independent JPEG Group's\nsoftware\".\n\nWe specifically permit and encourage the use of this software as the basis of\ncommercial products, provided that all warranty or liability claims are\nassumed by the product vendor.\n\n================================================================================\n\nlibpng\n\nCOPYRIGHT NOTICE, DISCLAIMER, and LICENSE\n=========================================\n\nPNG Reference Library License version 2\n---------------------------------------\n\n * Copyright (c) 1995-2026 The PNG Reference Library Authors.\n * Copyright (c) 2018-2026 Cosmin Truta.\n * Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.\n * Copyright (c) 1996-1997 Andreas Dilger.\n * Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n\nThe software is supplied \"as is\", without warranty of any kind,\nexpress or implied, including, without limitation, the warranties\nof merchantability, fitness for a particular purpose, title, and\nnon-infringement.  In no event shall the Copyright owners, or\nanyone distributing the software, be liable for any damages or\nother liability, whether in contract, tort or otherwise, arising\nfrom, out of, or in connection with the software, or the use or\nother dealings in the software, even if advised of the possibility\nof such damage.\n\nPermission is hereby granted to use, copy, modify, and distribute\nthis software, or portions hereof, for any purpose, without fee,\nsubject to the following restrictions:\n\n 1. The origin of this software must not be misrepresented; you\n    must not claim that you wrote the original software.  If you\n    use this software in a product, an acknowledgment in the product\n    documentation would be appreciated, but is not required.\n\n 2. Altered source versions must be plainly marked as such, and must\n    not be misrepresented as being the original software.\n\n 3. This Copyright notice may not be removed or altered from any\n    source or altered source distribution.\n\n\nPNG Reference Library License version 1 (for libpng 0.5 through 1.6.35)\n-----------------------------------------------------------------------\n\nlibpng versions 1.0.7, July 1, 2000, through 1.6.35, July 15, 2018 are\nCopyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson, are\nderived from libpng-1.0.6, and are distributed according to the same\ndisclaimer and license as libpng-1.0.6 with the following individuals\nadded to the list of Contributing Authors:\n\n    Simon-Pierre Cadieux\n    Eric S. Raymond\n    Mans Rullgard\n    Cosmin Truta\n    Gilles Vollant\n    James Yu\n    Mandar Sahastrabuddhe\n    Google Inc.\n    Vadim Barkov\n\nand with the following additions to the disclaimer:\n\n    There is no warranty against interference with your enjoyment of\n    the library or against infringement.  There is no warranty that our\n    efforts or the library will fulfill any of your particular purposes\n    or needs.  This library is provided with all faults, and the entire\n    risk of satisfactory quality, performance, accuracy, and effort is\n    with the user.\n\nSome files in the \"contrib\" directory and some configure-generated\nfiles that are distributed with libpng have other copyright owners, and\nare released under other open source licenses.\n\nlibpng versions 0.97, January 1998, through 1.0.6, March 20, 2000, are\nCopyright (c) 1998-2000 Glenn Randers-Pehrson, are derived from\nlibpng-0.96, and are distributed according to the same disclaimer and\nlicense as libpng-0.96, with the following individuals added to the\nlist of Contributing Authors:\n\n    Tom Lane\n    Glenn Randers-Pehrson\n    Willem van Schaik\n\nlibpng versions 0.89, June 1996, through 0.96, May 1997, are\nCopyright (c) 1996-1997 Andreas Dilger, are derived from libpng-0.88,\nand are distributed according to the same disclaimer and license as\nlibpng-0.88, with the following individuals added to the list of\nContributing Authors:\n\n    John Bowler\n    Kevin Bracey\n    Sam Bushell\n    Magnus Holmgren\n    Greg Roelofs\n    Tom Tanner\n\nSome files in the \"scripts\" directory have other copyright owners,\nbut are released under this license.\n\nlibpng versions 0.5, May 1995, through 0.88, January 1996, are\nCopyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n\nFor the purposes of this copyright and license, \"Contributing Authors\"\nis defined as the following set of individuals:\n\n    Andreas Dilger\n    Dave Martindale\n    Guy Eric Schalnat\n    Paul Schmidt\n    Tim Wegner\n\nThe PNG Reference Library is supplied \"AS IS\".  The Contributing\nAuthors and Group 42, Inc. disclaim all warranties, expressed or\nimplied, including, without limitation, the warranties of\nmerchantability and of fitness for any purpose.  The Contributing\nAuthors and Group 42, Inc. assume no liability for direct, indirect,\nincidental, special, exemplary, or consequential damages, which may\nresult from the use of the PNG Reference Library, even if advised of\nthe possibility of such damage.\n\nPermission is hereby granted to use, copy, modify, and distribute this\nsource code, or portions hereof, for any purpose, without fee, subject\nto the following restrictions:\n\n 1. The origin of this source code must not be misrepresented.\n\n 2. Altered versions must be plainly marked as such and must not\n    be misrepresented as being the original source.\n\n 3. This Copyright notice may not be removed or altered from any\n    source or altered source distribution.\n\nThe Contributing Authors and Group 42, Inc. specifically permit,\nwithout fee, and encourage the use of this source code as a component\nto supporting the PNG file format in commercial products.  If you use\nthis source code in a product, acknowledgment is not required but would\nbe appreciated.\n\n================================================================================\n\nlibwebp\n\nCopyright (c) 2010, Google Inc. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n  * Redistributions of source code must retain the above copyright\n    notice, this list of conditions and the following disclaimer.\n\n  * Redistributions in binary form must reproduce the above copyright\n    notice, this list of conditions and the following disclaimer in\n    the documentation and/or other materials provided with the\n    distribution.\n\n  * Neither the name of Google nor the names of its contributors may\n    be used to endorse or promote products derived from this software\n    without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n================================================================================\n\nzlib\n\nCopyright notice:\n\n (C) 1995-2026 Jean-loup Gailly and Mark Adler\n\n  This software is provided 'as-is', without any express or implied\n  warranty.  In no event will the authors be held liable for any damages\n  arising from the use of this software.\n\n  Permission is granted to anyone to use this software for any purpose,\n  including commercial applications, and to alter it and redistribute it\n  freely, subject to the following restrictions:\n\n  1. The origin of this software must not be misrepresented; you must not\n     claim that you wrote the original software. If you use this software\n     in a product, an acknowledgment in the product documentation would be\n     appreciated but is not required.\n  2. Altered source versions must be plainly marked as such, and must not be\n     misrepresented as being the original software.\n  3. This notice may not be removed or altered from any source distribution.\n\n  Jean-loup Gailly        Mark Adler\n  jloup@gzip.org          madler@alumni.caltech.edu\n\n================================================================================\n\nWuffs\n\nThis software is distributed under the terms of both the MIT license and the\nApache License (Version 2.0).\n\n\nMIT license\n\nCopyright 2023 The Wuffs Authors\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.\n\n\nApache 2 license\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n================================================================================\n\nPIEX\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n\n================================================================================\n\nAdobe DNG SDK\n\nThis product includes DNG technology under license by Adobe Systems\nIncorporated.\n\nDNG SDK License Agreement\nNOTICE TO USER:\nAdobe Systems Incorporated provides the Software and Documentation for use under\nthe terms of this Agreement. Any download, installation, use, reproduction,\nmodification or distribution of the Software or Documentation, or any\nderivatives or portions thereof, constitutes your acceptance of this Agreement.\n\nAs used in this Agreement, \"Adobe\" means Adobe Systems Incorporated. \"Software\"\nmeans the software code, in any format, including sample code and source code,\naccompanying this Agreement. \"Documentation\" means the documents, specifications\nand all other items accompanying this Agreement other than the Software.\n\n1. LICENSE GRANT\nSoftware License.  Subject to the restrictions below and other terms of this\nAgreement, Adobe hereby grants you a non-exclusive, worldwide, royalty free\nlicense to use, reproduce, prepare derivative works from, publicly display,\npublicly perform, distribute and sublicense the Software for any purpose.\n\nDocument License.  Subject to the terms of this Agreement, Adobe hereby grants\nyou a non-exclusive, worldwide, royalty free license to make a limited number of\ncopies of the Documentation for your development purposes and to publicly\ndisplay, publicly perform and distribute such copies.  You may not modify the\nDocumentation.\n\n2. RESTRICTIONS AND OWNERSHIP\nYou will not remove any copyright or other notice included in the Software or\nDocumentation and you will include such notices in any copies of the Software\nthat you distribute in human-readable format.\n\nYou will not copy, use, display, modify or distribute the Software or\nDocumentation in any manner not permitted by this Agreement. No title to the\nintellectual property in the Software or Documentation is transferred to you\nunder the terms of this Agreement. You do not acquire any rights to the Software\nor the Documentation except as expressly set forth in this Agreement. All rights\nnot granted are reserved by Adobe.\n\n3. DISCLAIMER OF WARRANTY\nADOBE PROVIDES THE SOFTWARE AND DOCUMENTATION ONLY ON AN \"AS IS\" BASIS WITHOUT\nWARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING\nWITHOUT LIMITATION ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT,\nMERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. ADOBE MAKES NO WARRANTY\nTHAT THE SOFTWARE OR DOCUMENTATION WILL BE ERROR-FREE. To the extent\npermissible, any warranties that are not and cannot be excluded by the foregoing\nare limited to ninety (90) days.\n\n4. LIMITATION OF LIABILITY\nADOBE AND ITS SUPPLIERS SHALL NOT BE LIABLE FOR LOSS OR DAMAGE ARISING OUT OF\nTHIS AGREEMENT OR FROM THE USE OF THE SOFTWARE OR DOCUMENTATION. IN NO EVENT\nWILL ADOBE BE LIABLE TO YOU OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT,\nCONSEQUENTIAL, INCIDENTAL, OR SPECIAL DAMAGES INCLUDING LOST PROFITS, LOST\nSAVINGS, COSTS, FEES, OR EXPENSES OF ANY KIND ARISING OUT OF ANY PROVISION OF\nTHIS AGREEMENT OR THE USE OR THE INABILITY TO USE THE SOFTWARE OR DOCUMENTATION,\nHOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT\nLIABILITY OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE), EVEN IF ADVISED OF THE\nPOSSIBILITY OF SUCH DAMAGES. ADOBE'S AGGREGATE LIABILITY AND THAT OF ITS\nSUPPLIERS UNDER OR IN CONNECTION WITH THIS AGREEMENT SHALL BE LIMITED TO THE\nAMOUNT PAID BY YOU FOR THE SOFTWARE AND DOCUMENTATION.\n\n5. INDEMNIFICATION\nIf you choose to distribute the Software in a commercial product, you do so with\nthe understanding that you agree to defend, indemnify and hold harmless Adobe\nagainst any losses, damages and costs arising from the claims, lawsuits or other\nlegal actions arising out of such distribution.\n\n6. TRADEMARK USAGE\nAdobe and the DNG logo are the trademarks or registered trademarks of Adobe\nSystems Incorporated in the United States and other countries. Such trademarks\nmay not be used to endorse or promote any product unless expressly permitted\nunder separate agreement with Adobe. For information on how to license the DNG\nlogo please go to www.adobe.com.\n\n7. TERM\nYour rights under this Agreement shall terminate if you fail to comply with any\nof the material terms or conditions of this Agreement. If all your rights under\nthis Agreement terminate, you will immediately cease use and distribution of the\nSoftware and Documentation.\n\n8. GOVERNING LAW AND JURISDICTION. This Agreement is governed by the statutes\nand laws of the State of California, without regard to the conflicts of law\nprinciples thereof. The federal and state courts located in Santa Clara County,\nCalifornia, USA, will have non-exclusive jurisdiction over any dispute arising\nout of this Agreement.\n\n9. GENERAL\nThis Agreement supersedes any prior agreement, oral or written, between Adobe\nand you with respect to the licensing to you of the Software and Documentation.\nNo variation of the terms of this Agreement will be enforceable against Adobe\nunless Adobe gives its express consent in writing signed by an authorized\nsignatory of Adobe. If any part of this Agreement is found void and\nunenforceable, it will not affect the validity of the balance of the Agreement,\nwhich shall remain valid and enforceable according to its terms."
+        },
+        "licenses/colormath-MIT.txt": {
+            "name": "MIT License",
+            "text": "Copyright 2021 AJ Alt\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+        }
+    }
+}

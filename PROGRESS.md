@@ -64,7 +64,23 @@ iOS, and stickers that are touched by their shape. See `docs/SEGMENTATION.md`.
 ### Known gaps
 - If Android kills the app while the camera is open, that photo is lost.
 - Cutouts are limited to 1600 px even when the photo is larger.
-- Model and font licences are in `licenses/` but not shown in the app yet; needed before a public release.
+
+## Done: release preparation
+
+MIT licence, privacy policy, and Settings > About with the version, links and every licence. CI for tests, both Android
+builds and iOS, with checks on permissions and the licence list. Release signing and a workflow that drafts releases
+(`docs/RELEASING.md`). An iOS privacy manifest.
+
+### Verified
+- Android 17 emulator, minified release: the About section, the licence list, and opening licence texts.
+- Release signing with a throwaway key.
+- Cutting a subject out of a photo in that same release build.
+- iOS builds for the simulator with CI's command, and the app contains its licence list and privacy manifest.
+
+### Not verified
+- The GitHub workflows, which have only been linted; they first run after a push.
+- The licence screen on iOS has not been opened; the app was only launched.
+- App Store submission. There is no Apple team, and no release key exists yet.
 
 ## Next: Phase 3
 Text, drawing, sticky notes, shapes, tape, frames and grouping. The brief's photo adjustments (crop, flip, rounded corners,

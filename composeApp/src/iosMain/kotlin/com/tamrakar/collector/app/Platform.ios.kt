@@ -8,6 +8,7 @@ import okio.FileSystem
 import okio.Path.Companion.toPath
 import okio.SYSTEM
 import platform.Foundation.NSApplicationSupportDirectory
+import platform.Foundation.NSBundle
 import platform.Foundation.NSSearchPathForDirectoriesInDomains
 import platform.Foundation.NSUserDomainMask
 import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
@@ -25,6 +26,7 @@ private val graph by lazy {
             codec = IosImageCodec,
             imageCacheBytes = 128L shl 20,
             debug = Platform.isDebugBinary,
+            version = NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String ?: "?",
             shareFile = null,
             segmenter = { VisionSegmenter() },
         ),

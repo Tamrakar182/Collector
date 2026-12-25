@@ -18,6 +18,7 @@ sealed interface Screen {
     data object Library : Screen { override val name = "library" }
     data object Settings : Screen { override val name = "settings" }
     data object Diagnostics : Screen { override val name = "diagnostics" }
+    data object Licences : Screen { override val name = "licences" }
     class Editor(val editor: EditorState) : Screen { override val name = "editor" }
 }
 

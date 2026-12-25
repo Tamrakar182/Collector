@@ -1,0 +1,65 @@
+name: Release
+
+# Push a tag such as v0.2.0 to get a draft release with signed files. See docs/RELEASING.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: write # to create the draft release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the tag and changelog
+        run: |
+          version=$(sed -nE 's/^ *versionName = "(.*)"/\1/p' androidApp/build.gradle.kts)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::The tag is $GITHUB_REF_NAME but versionName is $version."; exit 1; }
+          awk -v v="$version" '/^## /{on = index($0, "## " v) == 1; next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md has nothing about $version."; exit 1; }
+
+      - uses: ./.github/actions/setup
+
+      - name: Unpack the signing key
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          [ -n "$KEYSTORE" ] || { echo "::error::The KEYSTORE_BASE64 secret is not set. See docs/RELEASING.md."; exit 1; }
+          base64 --decode <<< "$KEYSTORE" > "$RUNNER_TEMP/release.jks"
+
+      - name: Test and build
+        env:
+          COLLECTOR_storeFile: ${{ runner.temp }}/release.jks
+          COLLECTOR_storePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          COLLECTOR_keyAlias: ${{ secrets.KEY_ALIAS }}
+          COLLECTOR_keyPassword: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew jvmTest :androidApp:assembleRelease :androidApp:bundleRelease
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - run: .github/scripts/check-apk.sh androidApp/build/outputs/apk/release/androidApp-release.apk
+
+      - name: Collect the files
+        run: |
+          mkdir dist
+          cp androidApp/build/outputs/apk/release/androidApp-release.apk "dist/collector-$GITHUB_REF_NAME.apk"
+          cp androidApp/build/outputs/bundle/release/androidApp-release.aab "dist/collector-$GITHUB_REF_NAME.aab"
+          cp androidApp/build/outputs/mapping/release/mapping.txt "dist/mapping-$GITHUB_REF_NAME.txt"
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$signer" verify --print-certs dist/*.apk | tee certs.txt
+          ! grep -q 'CN=Android Debug' certs.txt || { echo "::error::Signed with the debug key."; exit 1; }
+          cd dist && sha256sum * > SHA256SUMS.txt
+
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "Collector $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

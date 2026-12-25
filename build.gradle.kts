@@ -10,9 +10,12 @@ plugins {
     alias(libs.plugins.android.kmp.library) apply false
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.sqldelight) apply false
+    alias(libs.plugins.aboutlibraries) apply false
 }
 
 // Otherwise the bytecode version follows whichever JDK happens to run Gradle.
 subprojects {
     tasks.withType<KotlinJvmCompile>().configureEach { compilerOptions.jvmTarget = JvmTarget.JVM_17 }
 }
+
+apply(from = "gradle/licences.gradle.kts")

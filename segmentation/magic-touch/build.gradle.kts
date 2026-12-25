@@ -1,5 +1,6 @@
 import java.net.URI
 import java.security.MessageDigest
+import java.util.zip.ZipFile
 
 plugins {
     alias(libs.plugins.android.library)
@@ -59,4 +60,24 @@ val fetchModels = tasks.register<FetchModels>("fetchModels") {
     models.put("segment.task", "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03 https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task")
     models.put("detect.tflite", "5d4ebec1029bc9907aeadb9e7b4ac9cb1da6a19d01ad375210a9ae18ba173302 https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite2/float16/latest/efficientdet_lite2.tflite")
 }
-androidComponents.onVariants { it.sources.assets?.addGeneratedSourceDirectory(fetchModels, FetchModels::into) }
+
+/** MediaPipe's notice for the native code inside it. Android builds leave it out, but its licences require it. */
+abstract class ExtractNotice : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.NONE) abstract val library: ConfigurableFileCollection
+    @get:OutputDirectory abstract val into: DirectoryProperty
+
+    @TaskAction fun extract() = ZipFile(library.singleFile).use { zip ->
+        val notice = zip.getEntry("META-INF/NOTICE") ?: throw GradleException("MediaPipe no longer has META-INF/NOTICE; find where it went")
+        zip.getInputStream(notice).use { input -> into.file("mediapipe-notice.txt").get().asFile.outputStream().use { input.copyTo(it) } }
+    }
+}
+
+val mediapipeLibrary = configurations.detachedConfiguration(
+    dependencies.create("com.google.mediapipe:tasks-core:${libs.versions.mediapipe.get()}@aar"),
+).apply { isTransitive = false }
+val extractNotice = tasks.register<ExtractNotice>("extractNotice") { library.from(mediapipeLibrary) }
+
+androidComponents.onVariants {
+    it.sources.assets?.addGeneratedSourceDirectory(fetchModels, FetchModels::into)
+    it.sources.assets?.addGeneratedSourceDirectory(extractNotice, ExtractNotice::into)
+}

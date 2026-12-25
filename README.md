@@ -1,5 +1,8 @@
 # Collector
 
+[![CI](https://github.com/Tamrakar182/Collector/actions/workflows/ci.yml/badge.svg)](https://github.com/Tamrakar182/Collector/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 An infinite canvas for photos and found things. Drop pictures in, cut stickers out of them, and arrange them however you
 like. Everything stays on your device.
 
@@ -21,7 +24,7 @@ development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has n
 
 | | |
 |---|---|
-| Build | JDK 21, Android SDK platform 37.1; Xcode for iOS |
+| Build | JDK 21 or later (Gradle fetches the JDK 25 it runs on), Android SDK platform 37.1; Xcode for iOS |
 | Android | 10 (API 29) or later, arm64 |
 | iOS | 17 or later |
 
@@ -76,8 +79,17 @@ Automatic cutouts do not run in the iOS simulator; the brushes do.
 - [Segmentation](docs/SEGMENTATION.md): how cutouts and stickers work
 - [Analytics](docs/ANALYTICS.md): what is recorded, and how to read it
 - [AGENTS.md](AGENTS.md): design rules for anyone changing the code, person or AI
+- [Releasing](docs/RELEASING.md): signing, versions and the release workflow
+- [Changelog](CHANGELOG.md) and [progress](PROGRESS.md)
 
-## Licences
+## Contributing
 
-No licence has been chosen for Collector's own code yet. Notices for the bundled font (SIL Open Font License) and models
-(Apache License 2.0) are in [`licenses/`](licenses).
+Issues and pull requests are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems
+[privately](SECURITY.md).
+
+## Licence
+
+Collector is under the [MIT License](LICENSE). See also the [privacy policy](PRIVACY.md).
+
+The libraries, font and models it uses keep their own licences, mostly Apache 2.0. The app lists all of them in
+Settings > Open-source licences, and the texts are in [`licenses/`](licenses).

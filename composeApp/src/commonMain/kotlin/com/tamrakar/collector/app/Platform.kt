@@ -40,10 +40,13 @@ class PlatformServices(
     val codec: ImageCodec,
     val imageCacheBytes: Long,
     val debug: Boolean,
+    val version: String,
     /** Offers a file to other apps; null where that is not implemented yet. */
     val shareFile: ((path: Path, mime: String) -> Unit)?,
     /** Makes the engine that finds things in photos; null leaves only the brushes. Must be cheap. */
     val segmenter: ((Analytics) -> SubjectSegmenter)? = null,
+    /** Licences of what is compiled into that engine, where it is not part of the system. Blocks. */
+    val engineNotice: (() -> String)? = null,
 )
 
 class PickedPhoto(val open: () -> Source?)

@@ -30,6 +30,7 @@ import com.tamrakar.collector.editor.EditorScreen
 import com.tamrakar.collector.editor.luminanceIsDark
 import com.tamrakar.collector.library.LibraryScreen
 import com.tamrakar.collector.settings.DiagnosticsScreen
+import com.tamrakar.collector.settings.LicencesScreen
 import com.tamrakar.collector.settings.SettingsScreen
 
 val LocalGraph = staticCompositionLocalOf<AppGraph> { error("No AppGraph") }
@@ -55,6 +56,7 @@ fun CollectorApp(graph: AppGraph) {
                             is Screen.Editor -> EditorScreen(screen.editor, this@SharedTransitionLayout, this)
                             Screen.Settings -> SettingsScreen()
                             Screen.Diagnostics -> DiagnosticsScreen()
+                            Screen.Licences -> LicencesScreen()
                         }
                     }
                 }
