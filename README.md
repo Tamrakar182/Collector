@@ -1,24 +1,39 @@
+<div align="center">
+
+<img src="docs/images/icon.png" width="112" alt="">
+
 # Collector
 
+**An infinite canvas for photos and found things.**
+
+Drop pictures in, cut stickers out of them, and arrange them however you like.<br>
+Everything stays on your device.
+
 [![CI](https://github.com/Tamrakar182/Collector/actions/workflows/ci.yml/badge.svg)](https://github.com/Tamrakar182/Collector/actions/workflows/ci.yml)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-FF5C35)](LICENSE)
+![Android 10+](https://img.shields.io/badge/Android-10%2B-5B4DF5)
+![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-5B4DF5)
 
-An infinite canvas for photos and found things. Drop pictures in, cut stickers out of them, and arrange them however you
-like. Everything stays on your device.
+<img src="docs/images/library.webp" width="24%" alt="The library: four colourful collections with previews in different shapes">
+<img src="docs/images/canvas.webp" width="24%" alt="A canvas with six cut-out stickers: a watch, a sleeping cat, a vase, a horse, a teapot and a clock">
+<img src="docs/images/style.webp" width="24%" alt="Choosing a style for the cat sticker">
+<img src="docs/images/dark.webp" width="24%" alt="Settings in dark mode">
 
-Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.2.0, in active
-development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is next.
+</div>
 
 ## Features
 
-- **Canvas:** pan and zoom without edges; move, scale, rotate, snap, layer, lock and hide.
-- **Stickers:** finds the subject of a photo on the device, then lets you tap, paint or erase to adjust the cutout.
-  Ten looks, including polaroid, stamp, holographic and halftone, all editable later.
-- **Library:** search, favourites, archive and trash, with real previews.
-- **History:** undo and redo survive closing the app.
-- **Appearance:** seven themes, with light, dark and AMOLED modes.
-- **Private:** no account and no uploads. The Android app has no network permission. Diagnostics stay on the device and
-  can be viewed, exported, cleared or switched off.
+| | |
+|---|---|
+| **Canvas** | Pan and zoom without edges. Move, scale, rotate, snap, layer, lock and hide. |
+| **Stickers** | Finds the subject of a photo on the device; tap, paint or erase to adjust it. Ten looks, including polaroid, stamp, holographic and halftone, all editable later. |
+| **Library** | Search, favourites, archive and trash, with real previews. |
+| **History** | Undo and redo survive closing the app. |
+| **Appearance** | Seven themes, in light, dark and AMOLED. |
+| **Private** | No account and no uploads. The Android app has no network permission. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
+
+Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.2.0, in active
+development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is next.
 
 ## Requirements
 
@@ -93,3 +108,6 @@ Collector is under the [MIT License](LICENSE). See also the [privacy policy](PRI
 
 The libraries, font and models it uses keep their own licences, mostly Apache 2.0. The app lists all of them in
 Settings > Open-source licences, and the texts are in [`licenses/`](licenses).
+
+The objects in the screenshots are from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access), which
+shares these images under CC0.

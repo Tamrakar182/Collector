@@ -60,7 +60,8 @@ fun write(from: File, to: File, extras: List<Entry>, skip: Regex?) {
     if (libraries.size < 20) throw GradleException("Only ${libraries.size} libraries found in $from")
     val all = extras.map { mapOf("id" to it.id, "name" to it.name, "version" to "", "by" to it.by, "url" to it.url, "licence" to it.text) } + libraries
     val texts = all.map { it["licence"] as String }.distinct().sorted().associateWith {
-        val text = rootProject.file(it).readText().trim('\n')
+        // Git may change line endings on checkout, and the lists have to come out the same everywhere.
+        val text = rootProject.file(it).readText().replace("\r\n", "\n").trim('\n')
         mapOf("name" to titleOf(text), "text" to text)
     }
     to.parentFile.mkdirs()

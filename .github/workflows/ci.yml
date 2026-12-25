@@ -25,7 +25,7 @@ jobs:
       - name: Check that Settings > Licences is up to date
         run: |
           ./gradlew updateLicences
-          git diff --exit-code --stat -- '*/libraries.json' || {
+          git diff --exit-code -- '*/libraries.json' || {
             echo "::error::Dependencies changed. Run ./gradlew updateLicences and commit the result."
             exit 1
           }
