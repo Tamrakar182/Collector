@@ -1,5 +1,9 @@
 name: Set up the build
 description: JDK, Gradle with caching, and memory limits that fit GitHub's machines
+inputs:
+  cache-disabled:
+    description: Build without Gradle's cache from earlier runs
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -9,6 +13,8 @@ runs:
         # The version gradle/gradle-daemon-jvm.properties asks for.
         java-version: 25
     - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      with:
+        cache-disabled: ${{ inputs.cache-disabled }}
     - name: Fit Gradle into this machine
       shell: bash
       # The user's file wins over the project's, also when Xcode starts Gradle.

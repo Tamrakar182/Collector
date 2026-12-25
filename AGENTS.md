@@ -7,7 +7,7 @@ Android first, iOS second. Read `PROGRESS.md` for what works and what is next.
 
 ```bash
 ./gradlew jvmTest                       # all unit tests; fast, no device
-./gradlew :androidApp:assembleDebug     # debug app
+./gradlew :androidApp:assembleDebug     # "Collector Debug", a separate app from the release one
 ./gradlew :androidApp:assembleRelease   # minified; debug key unless keystore.properties exists
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme Collector -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
@@ -56,7 +56,7 @@ New database column: add a numbered `.sqm` migration beside `schemas/1.db`; the 
   with `adb logcat -s CollectorDebug`. The others are listed in `DebugActivity.kt`.
 
   ```bash
-  adb shell am start -n com.tamrakar.collector/.DebugActivity --es do verify
+  adb shell am start -n com.tamrakar.collector.debug/com.tamrakar.collector.DebugActivity --es do verify
   ```
 
 - The iOS simulator cannot run automatic cutouts. Say so rather than reporting them as tested.

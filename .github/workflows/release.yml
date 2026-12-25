@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag such as v0.2.0 to get a draft release with signed files. See docs/RELEASING.md.
+# Pushing a tag such as v0.2.0 builds, signs and publishes a release. docs/RELEASING.md has the setup.
 on:
   push:
     tags: ['v*']
@@ -12,11 +12,12 @@ jobs:
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    environment: release
     permissions:
-      contents: write # to create the draft release
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check the tag and changelog
         run: |
@@ -26,21 +27,27 @@ jobs:
           grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md has nothing about $version."; exit 1; }
 
       - uses: ./.github/actions/setup
+        with:
+          # A signed build should not depend on what an earlier job left in the cache.
+          cache-disabled: true
 
       - name: Unpack the signing key
         env:
-          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.COLLECTOR_KEYSTORE_BASE64 }}
         run: |
-          [ -n "$KEYSTORE" ] || { echo "::error::The KEYSTORE_BASE64 secret is not set. See docs/RELEASING.md."; exit 1; }
-          base64 --decode <<< "$KEYSTORE" > "$RUNNER_TEMP/release.jks"
+          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::The COLLECTOR_KEYSTORE_BASE64 secret is missing. See docs/RELEASING.md."; exit 1; }
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
 
-      - name: Test and build
+      - run: ./gradlew jvmTest
+
+      - name: Build the signed files
         env:
-          COLLECTOR_storeFile: ${{ runner.temp }}/release.jks
-          COLLECTOR_storePassword: ${{ secrets.KEYSTORE_PASSWORD }}
-          COLLECTOR_keyAlias: ${{ secrets.KEY_ALIAS }}
-          COLLECTOR_keyPassword: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew jvmTest :androidApp:assembleRelease :androidApp:bundleRelease
+          COLLECTOR_KEYSTORE: ${{ runner.temp }}/release.jks
+          COLLECTOR_KEYSTORE_PASSWORD: ${{ secrets.COLLECTOR_KEYSTORE_PASSWORD }}
+          COLLECTOR_KEY_ALIAS: ${{ secrets.COLLECTOR_KEY_ALIAS }}
+          COLLECTOR_KEY_PASSWORD: ${{ secrets.COLLECTOR_KEY_PASSWORD }}
+        # The configuration cache would write the passwords to disk.
+        run: ./gradlew --no-configuration-cache :androidApp:assembleRelease :androidApp:bundleRelease
 
       - name: Remove the signing key
         if: always()
@@ -59,7 +66,8 @@ jobs:
           ! grep -q 'CN=Android Debug' certs.txt || { echo "::error::Signed with the debug key."; exit 1; }
           cd dist && sha256sum * > SHA256SUMS.txt
 
-      - name: Draft the release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "Collector $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Collector $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

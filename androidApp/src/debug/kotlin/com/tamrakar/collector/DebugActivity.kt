@@ -24,7 +24,7 @@ import kotlin.random.Random
 /**
  * Test hooks for the collection that is open, driven from adb. Debug builds only.
  *
- *     adb shell am start -n com.tamrakar.collector/.DebugActivity --es do import
+ *     adb shell am start -n com.tamrakar.collector.debug/com.tamrakar.collector.DebugActivity --es do import
  *     ... --es do photos --ei n 1000      distinct generated photos, through the real importer
  *     ... --es do swatches --ei n 10000   elements of a type this app does not know
  *     ... --es do verify                  rebuilds from the log and compares with what is saved

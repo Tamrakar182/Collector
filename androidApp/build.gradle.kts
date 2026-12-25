@@ -6,19 +6,20 @@ plugins {
     alias(libs.plugins.aboutlibraries)
 }
 
-/** From keystore.properties, which is not checked in, or from the environment in CI. See docs/RELEASING.md. */
+// Release signing comes from keystore.properties, which is not checked in, or from the environment on GitHub.
+// See docs/RELEASING.md.
 val signing = Properties().apply {
     rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
-    for (key in listOf("storeFile", "storePassword", "keyAlias", "keyPassword")) {
-        System.getenv("COLLECTOR_$key")?.takeIf { it.isNotEmpty() }?.let { setProperty(key, it) }
-    }
 }
+fun signing(key: String, variable: String): String? = signing.getProperty(key) ?: System.getenv(variable)?.ifEmpty { null }
+val keystore = signing("storeFile", "COLLECTOR_KEYSTORE")
 
 android {
     namespace = "com.tamrakar.collector"
     compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 1 } }
     defaultConfig {
         applicationId = "com.tamrakar.collector"
+        manifestPlaceholders["label"] = "Collector"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
         versionCode = 2
@@ -27,14 +28,19 @@ android {
         ndk { abiFilters += "arm64-v8a" }
     }
     signingConfigs {
-        if (signing.containsKey("storeFile")) create("release") {
-            storeFile = rootProject.file(signing.getProperty("storeFile"))
-            storePassword = signing.getProperty("storePassword")
-            keyAlias = signing.getProperty("keyAlias")
-            keyPassword = signing.getProperty("keyPassword")
+        if (keystore != null) create("release") {
+            storeFile = rootProject.file(keystore)
+            storePassword = signing("storePassword", "COLLECTOR_KEYSTORE_PASSWORD")
+            keyAlias = signing("keyAlias", "COLLECTOR_KEY_ALIAS")
+            keyPassword = signing("keyPassword", "COLLECTOR_KEY_PASSWORD")
         }
     }
     buildTypes {
+        debug {
+            // A separate app, so that development never touches the collections in the real one.
+            applicationIdSuffix = ".debug"
+            manifestPlaceholders["label"] = "Collector Debug"
+        }
         release {
             // Without a release key, the debug key lets anyone build and profile it. The release workflow refuses that.
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
