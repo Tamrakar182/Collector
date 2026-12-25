@@ -22,8 +22,8 @@ Three assets: the original photo, the mask (lossless) and the finished cutout. T
 restyling and re-cutting never lose quality. Styled pictures are files in `assets/derivatives` that can be deleted at any
 time. Photos are cut at up to 1600 px on the longer side.
 
-**Before sharing is built:** the cutout file holds nothing of the background, but the photo and the mask beside it do. An
-export must leave both out by default.
+**Exports:** the cutout file holds nothing of the background, but the photo and the mask beside it do. `PieceExporter`
+therefore reads only the finished picture. Any other export must leave both out by default too.
 
 ## Memory
 

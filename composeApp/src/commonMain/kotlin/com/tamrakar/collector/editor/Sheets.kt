@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Visibility
@@ -110,7 +111,7 @@ private fun Thumbnail(editor: EditorState, e: CanvasElement) {
     }
 }
 
-private val Papers = listOf(0xFFFFFFFF, 0xFFFFF6E5, 0xFFFBE4DC, 0xFFFFE08A, 0xFFD9EBC8, 0xFFCFE4FF, 0xFFE3D9FF, 0xFFB08968, 0xFF33413A, 0xFF22262E, 0xFF000000)
+internal val Papers = listOf(0xFFFFFFFF, 0xFFFFF6E5, 0xFFFBE4DC, 0xFFFFE08A, 0xFFD9EBC8, 0xFFCFE4FF, 0xFFE3D9FF, 0xFFB08968, 0xFF33413A, 0xFF22262E, 0xFF000000)
 
 @Composable
 fun AppearanceSheet(editor: EditorState, onDismiss: () -> Unit) {
@@ -134,17 +135,17 @@ fun AppearanceSheet(editor: EditorState, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun Paper(argb: Long?, on: Boolean, onClick: () -> Unit) {
+internal fun Paper(argb: Long?, on: Boolean, automatic: String = "Auto", automaticLabel: String = "Match theme", onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val shape = if (on) MaterialShapes.Cookie9Sided.toShape() else MaterialShapes.Circle.toShape()
     val fill = argb?.let { Color(it) } ?: colors.surface
     Box(
         Modifier.size(56.dp).clip(shape).background(fill).border(if (on) 3.dp else 1.dp, if (on) colors.primary else colors.outlineVariant, shape)
             .clickable(role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = if (argb == null) "Match theme" else "Paper colour ${argb.toString(16).drop(2)}"; selected = on },
+            .semantics { contentDescription = if (argb == null) automaticLabel else "Paper colour ${argb.toString(16).drop(2)}"; selected = on },
         contentAlignment = Alignment.Center,
     ) {
-        if (argb == null) Text("Auto", style = MaterialTheme.typography.labelMedium, color = colors.onSurface)
+        if (argb == null) Text(automatic, style = MaterialTheme.typography.labelMedium, color = colors.onSurface)
         else if (on) Icon(Icons.Rounded.Check, null, tint = if (fill.red + fill.green + fill.blue > 1.5f) Color.Black else Color.White)
     }
 }
@@ -161,6 +162,7 @@ fun InspectorSheet(editor: EditorState, onDismiss: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Adjust", Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+                if (editor.canExport(e)) MorphIconButton(Icons.Rounded.IosShare, "Export", { onDismiss(); editor.startExport() }, tonal = true)
                 MorphIconButton(if (e.locked) Icons.Rounded.Lock else Icons.Rounded.LockOpen, if (e.locked) "Unlock" else "Lock", { editor.toggleLock() }, tonal = true)
             }
             // Saved when the thumb is let go, so one drag is one step of history.

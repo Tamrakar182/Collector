@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.LibraryAddCheck
 import androidx.compose.material.icons.rounded.Lock
@@ -150,6 +151,10 @@ fun EditorScreen(editor: EditorState, shared: SharedTransitionScope, visibility:
                     editor.cutting,
                     transitionSpec = { (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.defaultSpatialSpec(), .92f)) togetherWith fadeOut(motion.fastEffectsSpec()) },
                 ) { if (it != null) CutoutScreen(editor, it) }
+                AnimatedContent(
+                    editor.exporting,
+                    transitionSpec = { (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.defaultSpatialSpec(), .92f)) togetherWith fadeOut(motion.fastEffectsSpec()) },
+                ) { if (it != null) ExportScreen(editor, it) }
             }
         }
         when (sheet) {
@@ -267,6 +272,7 @@ private fun ContextMenu(editor: EditorState, picker: (() -> Unit)?, onStyle: () 
                 Entry("Duplicate", Icons.Rounded.ContentCopy) { close(); editor.duplicate() }
                 Entry("Bring forward", Icons.Rounded.VerticalAlignTop) { close(); editor.moveLayer(LayerMove.FORWARD) }
                 Entry("Send backward", Icons.Rounded.VerticalAlignBottom) { close(); editor.moveLayer(LayerMove.BACKWARD) }
+                if (editor.selected.singleOrNull()?.let(editor::canExport) == true) Entry("Export", Icons.Rounded.IosShare) { close(); editor.startExport() }
                 Entry("Zoom to this", Icons.Rounded.CenterFocusStrong) { close(); editor.fitSelection() }
                 Entry(if (locked) "Unlock" else "Lock", if (locked) Icons.Rounded.LockOpen else Icons.Rounded.Lock) { close(); editor.toggleLock() }
                 Entry("Delete", Icons.Rounded.Delete, !locked) { close(); editor.delete() }

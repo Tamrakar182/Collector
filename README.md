@@ -27,12 +27,13 @@ Everything stays on your device.
 |---|---|
 | **Canvas** | Pan and zoom without edges. Move, scale, rotate, snap, layer, lock and hide. |
 | **Stickers** | Finds the subject of a photo on the device; tap, paint or erase to adjust it. Ten looks, including polaroid, stamp, holographic and halftone, all editable later. |
+| **Export** | Save or share any photo or sticker, with or without a background, at the canvas size you choose. |
 | **Library** | Search, favourites, archive and trash, with real previews. |
 | **History** | Undo and redo survive closing the app. |
 | **Appearance** | Seven themes, in light, dark and AMOLED. |
 | **Private** | No account and no uploads. The Android app has no network permission. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
 
-Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.2.0, in active
+Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.3.0, in active
 development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is next.
 
 ## Requirements

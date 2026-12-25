@@ -6,6 +6,8 @@
     <true/>
     <key>NSCameraUsageDescription</key>
     <string>Take photos to put on your canvas and cut stickers from.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Save photos and stickers from your canvas to Photos.</string>
     <key>UILaunchScreen</key>
     <dict/>
 </dict>

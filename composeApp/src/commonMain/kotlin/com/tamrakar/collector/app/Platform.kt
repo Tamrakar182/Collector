@@ -12,13 +12,19 @@ import okio.FileSystem
 import okio.Path
 import okio.Source
 
+/** A finished image file, not yet written anywhere. */
+class EncodedImage(val bytes: ByteArray, transparent: Boolean) {
+    val mime = if (transparent) "image/png" else "image/jpeg"
+    val extension = if (transparent) "png" else "jpg"
+}
+
 /** Image work that only the platform can do. Every call blocks; use a background dispatcher. */
 interface ImageCodec {
     /** Size after EXIF orientation, or null if the file is not a readable image. */
     fun inspect(path: Path): ImageInfo?
 
-    /** Decodes upright, subsampled so the longer side is at most [maxSide]. */
-    fun decode(path: Path, maxSide: Int): ImageBitmap?
+    /** Decodes upright, subsampled so the longer side is at most [maxSide]. Ask for [drawable] to draw it into another image. */
+    fun decode(path: Path, maxSide: Int, drawable: Boolean = false): ImageBitmap?
 
     /** Writes a compressed copy that keeps transparency. */
     fun encode(image: ImageBitmap, to: Path)
@@ -30,6 +36,9 @@ interface ImageCodec {
 
     /** A complete image file: PNG when [lossless], otherwise high-quality WebP. Both keep transparency. */
     fun bytes(image: PixelImage, lossless: Boolean): ByteArray
+
+    /** A file any app can open: PNG when [transparent], otherwise JPEG. */
+    fun portable(image: ImageBitmap, transparent: Boolean): EncodedImage
 }
 
 /** What each platform's entry point provides. */
@@ -43,6 +52,8 @@ class PlatformServices(
     val version: String,
     /** Offers a file to other apps; null where that is not implemented yet. */
     val shareFile: ((path: Path, mime: String) -> Unit)?,
+    /** Adds a picture to the phone's gallery; null where the share sheet offers that itself. Blocks, and throws on failure. */
+    val saveImage: ((path: Path, mime: String) -> Unit)? = null,
     /** Makes the engine that finds things in photos; null leaves only the brushes. Must be cheap. */
     val segmenter: ((Analytics) -> SubjectSegmenter)? = null,
     /** Licences of what is compiled into that engine, where it is not part of the system. Blocks. */

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.ClipData
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.ActivityNotFoundException
@@ -14,6 +15,8 @@ import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -74,7 +77,29 @@ fun androidServices(context: Context, engineNotice: (() -> String)? = null, segm
             send.clipData = ClipData.newRawUri(null, uri)
             app.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         },
+        saveImage = { path, mime -> saveToGallery(app, path, mime) },
     )
+}
+
+/** Apps may add their own pictures to the gallery without any permission. */
+private fun saveToGallery(context: Context, path: Path, mime: String) {
+    val resolver = context.contentResolver
+    val values = ContentValues().apply {
+        put(MediaStore.MediaColumns.DISPLAY_NAME, path.name)
+        put(MediaStore.MediaColumns.MIME_TYPE, mime)
+        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Collector")
+        // Hidden from other apps until it is complete.
+        put(MediaStore.MediaColumns.IS_PENDING, 1)
+    }
+    val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: throw IOException("No gallery")
+    try {
+        val out = resolver.openOutputStream(uri) ?: throw IOException("Not writable")
+        out.use { to -> path.toFile().inputStream().use { it.copyTo(to) } }
+        resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+    } catch (e: Exception) {
+        resolver.delete(uri, null, null)
+        throw e
+    }
 }
 
 object AndroidImageCodec : ImageCodec {
@@ -89,7 +114,7 @@ object AndroidImageCodec : ImageCodec {
         return if (turned) ImageInfo(raw.outHeight, raw.outWidth, mime) else ImageInfo(raw.outWidth, raw.outHeight, mime)
     }
 
-    override fun decode(path: Path, maxSide: Int): ImageBitmap? = load(path, maxSide, readable = maxSide <= 512)?.asImageBitmap()
+    override fun decode(path: Path, maxSide: Int, drawable: Boolean): ImageBitmap? = load(path, maxSide, readable = drawable || maxSide <= 512)?.asImageBitmap()
 
     private fun load(path: Path, maxSide: Int, readable: Boolean): Bitmap? = try {
         ImageDecoder.decodeBitmap(ImageDecoder.createSource(path.toFile())) { decoder, info, _ ->
@@ -129,6 +154,13 @@ object AndroidImageCodec : ImageCodec {
         if (lossless) bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) else bitmap.compress(webp, 93, out)
         bitmap.recycle()
         return out.toByteArray()
+    }
+
+    override fun portable(image: ImageBitmap, transparent: Boolean): EncodedImage {
+        val out = ByteArrayOutputStream()
+        val format = if (transparent) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG
+        check(image.asAndroidBitmap().compress(format, 95, out)) { "Not encoded" }
+        return EncodedImage(out.toByteArray(), transparent)
     }
 }
 

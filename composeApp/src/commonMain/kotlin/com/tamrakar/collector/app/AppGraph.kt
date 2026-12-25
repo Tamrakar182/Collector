@@ -8,6 +8,7 @@ import com.tamrakar.collector.analytics.safeStack
 import com.tamrakar.collector.analytics.track
 import com.tamrakar.collector.imaging.ImageCache
 import com.tamrakar.collector.imaging.PhotoImporter
+import com.tamrakar.collector.imaging.PieceExporter
 import com.tamrakar.collector.imaging.StickerPictures
 import com.tamrakar.collector.model.BuiltInTypes
 import com.tamrakar.collector.model.ElementRegistry
@@ -51,6 +52,7 @@ class AppGraph(val services: PlatformServices) {
     val pictures = StickerPictures(assets, services, analytics)
     val images = ImageCache(assets, services, analytics, scope, pictures)
     val importer = PhotoImporter(assets, services, analytics)
+    val exporter = PieceExporter(assets, pictures, services, analytics)
     val renderer = CanvasRenderer(registry, builtInRenderers())
     val covers = CoverRenderer(this)
     val state = AppState(this)

@@ -22,8 +22,8 @@ android {
         manifestPlaceholders["label"] = "Collector"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         // The segmentation runtime is 17 MB per processor type; this one covers phones from about 2016 on.
         ndk { abiFilters += "arm64-v8a" }
     }

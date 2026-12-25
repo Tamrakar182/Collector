@@ -78,7 +78,7 @@ internal object IosImageCodec : ImageCodec {
         }
     }
 
-    override fun decode(path: Path, maxSide: Int): ImageBitmap? {
+    override fun decode(path: Path, maxSide: Int, drawable: Boolean): ImageBitmap? {
         val raw = read(path, maxSide) ?: return null
         return Image.makeRaster(raw.info(ColorAlphaType.PREMUL), raw.bytes, raw.width * 4).toComposeImageBitmap()
     }
@@ -99,6 +99,12 @@ internal object IosImageCodec : ImageCodec {
 
     override fun bytes(image: PixelImage, lossless: Boolean): ByteArray =
         checkNotNull(skia(image).encodeToData(if (lossless) EncodedImageFormat.PNG else EncodedImageFormat.WEBP, if (lossless) 100 else 93)).bytes
+
+    override fun portable(image: ImageBitmap, transparent: Boolean): EncodedImage {
+        val format = if (transparent) EncodedImageFormat.PNG else EncodedImageFormat.JPEG
+        val data = checkNotNull(Image.makeFromBitmap(image.asSkiaBitmap()).encodeToData(format, 95)) { "Not encoded" }
+        return EncodedImage(data.bytes, transparent)
+    }
 
     override fun encode(image: ImageBitmap, to: Path) {
         val data = Image.makeFromBitmap(image.asSkiaBitmap()).encodeToData(EncodedImageFormat.WEBP, 86) ?: return

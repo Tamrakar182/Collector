@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-12-24. Phases follow the product brief; this file separates what was tested from what was not.
+Last updated 2026-12-25. Phases follow the product brief; this file separates what was tested from what was not.
 
 ## Done: Phase 0 and Phase 1 (Android)
 
@@ -81,6 +81,27 @@ builds, and an iOS build run by hand, with checks on permissions and the licence
 - The GitHub workflows, which have only been linted; they first run after a push.
 - The licence screen on iOS has not been opened; the app was only launched.
 - App Store submission. There is no Apple team, and no release key exists yet.
+
+## Done: exporting one piece
+
+"Export" in a piece's long-press menu and in Adjust opens a screen with a preview, a background or none, the canvas size
+(presets or typed, 16 to 4096 px a side) and a margin. Android saves to Pictures/Collector or shares; iOS uses the share
+sheet, which also saves to Photos. PNG when anything is transparent, otherwise JPEG. Rotation and opacity are left out.
+
+### Verified
+- Unit tests for the frame sizes and placement.
+- Android 17 emulator: photo as it is, square and transparent, 9:16 with background and margin, a sticker, typed sizes in
+  and out of range, opening the share sheet, landscape. The saved files' size, transparency and lack of location were
+  checked. Saving also in the minified release build.
+- Android 10 emulator: a 12 MP photo as it is and on a 4000 px square, and the layout on a small screen.
+
+### Not verified
+- Exporting on iOS: it builds and the app launches, but the export screen, share sheet and saving have not been tried.
+- What other apps do with a shared picture.
+
+### Known gaps
+- One piece at a time: no export of several pieces or of a whole collection. Stickers have at most 1280 px of detail (1600 unstyled);
+  larger canvases enlarge them.
 
 ## Next: Phase 3
 Text, drawing, sticky notes, shapes, tape, frames and grouping. The brief's photo adjustments (crop, flip, rounded corners,

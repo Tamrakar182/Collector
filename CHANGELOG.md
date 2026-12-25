@@ -2,6 +2,12 @@
 
 The release workflow copies a version's section into its release notes.
 
+## 0.3.0
+
+- Export a single photo or sticker: choose a background or none, the canvas size and a margin, then save or share it.
+  Exported pictures don't contain the location or other details stored in the original photo.
+- Diagnostics can be exported on iOS too.
+
 ## 0.2.0
 
 First public version.

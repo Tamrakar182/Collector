@@ -64,6 +64,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.cos
@@ -568,6 +569,27 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     }
 
     // endregion
+    // region Export
+
+    /** The export screen, when open. */
+    var exporting by mutableStateOf<ExportState?>(null)
+        private set
+
+    fun canExport(e: CanvasElement) = graph.exporter.canExport(graph.registry.decode(e))
+
+    fun startExport() {
+        val content = selected.singleOrNull()?.let(graph.registry::decode)?.takeIf(graph.exporter::canExport) ?: return
+        if (exporting != null) return
+        graph.analytics.track("export.opened", documentId = document.id) { "sticker" to (content is StickerContent) }
+        exporting = ExportState(graph, this, content)
+    }
+
+    fun endExport() {
+        exporting?.close()
+        exporting = null
+    }
+
+    // endregion
     // region Photos
 
     private var importJob: Job? = null
@@ -664,7 +686,7 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         dirtyCover = false
         val state = document
         graph.scope.launch {
-            kotlinx.coroutines.withContext(graph.storage) { graph.covers.save(state) }
+            withContext(graph.storage) { graph.covers.save(state) }
             graph.state.library.reload()
         }
     }
@@ -672,6 +694,7 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     fun close() {
         closed = true
         endCutout()
+        endExport()
         endSession(save = true)
         saveNow()
         graph.analytics.track("document.closed", documentId = document.id) { "elements" to document.elements.size }

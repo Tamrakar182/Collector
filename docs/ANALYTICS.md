@@ -25,6 +25,7 @@ it as JSON lines, clear it or switch it off in Settings.
 | `cutout.*`, `segmentation.*`                                                    | Model load, time to find things, each pick, and what was placed   |
 | `sticker.styled`, `sticker.rendered`                                            | Finish chosen and how long drawing it took                        |
 | `photo.captured`, `photos.received`                                             | Camera, and photos shared from other apps                         |
+| `export.opened`, `piece.export`, `piece.exported`                                | Size and time of an export; shape, background, saved or shared    |
 | `cover.render`, `checkpoint.written`                                            | Background work                                                   |
 
 `<name>.failed` is recorded automatically when a `span` throws. To send events elsewhere later,

@@ -7,6 +7,8 @@ stay on your device.
 
 - **Photos and camera.** Collector only sees photos you pick, take or share with it. It keeps its own copies in its
   private storage. Finding subjects in photos happens on the device.
+- **Exporting.** A photo or sticker leaves Collector only when you save or share it. The exported picture is a new file
+  without the location or other details stored in the original. On iOS, saving to Photos asks for permission to add to it.
 - **Network.** The Android app has no network permission, so it cannot send anything. MediaPipe, the library that finds
   subjects, would normally send usage statistics to Google; without that permission it can't. The iOS app has no
   networking code, and uses Apple's Vision framework on the device.
