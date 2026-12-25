@@ -1,0 +1,20 @@
+name: iOS
+
+# Only by hand: Actions > iOS > Run workflow. Mac runners are slow to get, and cost more than Linux ones in private repos.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    name: iOS simulator build
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: >
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme Collector -configuration Debug
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

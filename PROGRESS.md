@@ -67,8 +67,8 @@ iOS, and stickers that are touched by their shape. See `docs/SEGMENTATION.md`.
 
 ## Done: release preparation
 
-MIT licence, privacy policy, and Settings > About with the version, links and every licence. CI for tests, both Android
-builds and iOS, with checks on permissions and the licence list. Release signing and a workflow that publishes releases
+MIT licence, privacy policy, and Settings > About with the version, links and every licence. CI for tests and both Android
+builds, and an iOS build run by hand, with checks on permissions and the licence list. Release signing and a workflow that publishes releases
 (`docs/RELEASING.md`). An iOS privacy manifest.
 
 ### Verified

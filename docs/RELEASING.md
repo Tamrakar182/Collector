@@ -35,8 +35,9 @@ Without it, release builds are signed with the debug key: fine for testing, neve
    `MARKETING_VERSION` in the Xcode project.
 2. Add a `## <version>` section to `CHANGELOG.md`.
 3. Try cutouts in a release build on a real phone, and install it over the previous version.
-4. When CI is green on `main`, tag that commit `v<version>` and push the tag.
-5. The Release workflow tests, builds, checks the signature and permissions, and publishes a GitHub release with an APK,
+4. If shared or iOS code changed, run Actions > iOS by hand; CI does not build it.
+5. When CI is green on `main`, tag that commit `v<version>` and push the tag.
+6. The Release workflow tests, builds, checks the signature and permissions, and publishes a GitHub release with an APK,
    an app bundle, the ProGuard mapping and checksums.
 
 ## Stores
