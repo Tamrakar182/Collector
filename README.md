@@ -33,7 +33,7 @@ Everything stays on your device.
 | **Appearance** | Seven themes, in light, dark and AMOLED. |
 | **Private** | No account and no uploads. The Android app has no network permission. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
 
-Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.3.0, in active
+Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.4.0, in active
 development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is next.
 
 ## Requirements

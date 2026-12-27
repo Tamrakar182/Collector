@@ -21,7 +21,7 @@ jobs:
 
       - name: Check the tag and changelog
         run: |
-          version=$(sed -nE 's/^ *versionName = "(.*)"/\1/p' androidApp/build.gradle.kts)
+          version=$(sed -nE 's/^versionName=(.*)/\1/p' gradle.properties)
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::The tag is $GITHUB_REF_NAME but versionName is $version."; exit 1; }
           awk -v v="$version" '/^## /{on = index($0, "## " v) == 1; next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md has nothing about $version."; exit 1; }

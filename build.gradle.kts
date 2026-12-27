@@ -13,8 +13,10 @@ plugins {
     alias(libs.plugins.aboutlibraries) apply false
 }
 
+val javaTarget = JvmTarget.fromTarget(libs.versions.java.get())
+
 subprojects {
-    tasks.withType<KotlinJvmCompile>().configureEach { compilerOptions.jvmTarget = JvmTarget.JVM_17 }
+    tasks.withType<KotlinJvmCompile>().configureEach { compilerOptions.jvmTarget = javaTarget }
 }
 
 apply(from = "gradle/licences.gradle.kts")

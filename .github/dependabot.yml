@@ -8,6 +8,9 @@ updates:
       # These have to move together.
       kotlin-and-compose:
         patterns: ['org.jetbrains.*', 'com.android.*', 'androidx.*', 'app.cash.sqldelight*']
+    ignore:
+      - dependency-name: com.google.mediapipe:tasks-vision
+        versions: ['[1.5,1.6)']
   - package-ecosystem: github-actions
     directories: [/, /.github/actions/setup]
     schedule: { interval: monthly }

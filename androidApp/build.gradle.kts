@@ -14,14 +14,14 @@ val keystore = signing("storeFile", "COLLECTOR_KEYSTORE")
 
 android {
     namespace = "np.com.manjultamrakar.collector"
-    compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 1 } }
+    compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = libs.versions.compileSdkMinor.get().toInt() } }
     defaultConfig {
         applicationId = "np.com.manjultamrakar.collector"
         manifestPlaceholders["label"] = "Collector"
         minSdk = libs.versions.minSdk.get().toInt()
-        targetSdk = libs.versions.compileSdk.get().toInt()
-        versionCode = 3
-        versionName = "0.3.0"
+        targetSdk = libs.versions.targetSdk.get().toInt()
+        versionCode = providers.gradleProperty("versionCode").get().toInt()
+        versionName = providers.gradleProperty("versionName").get()
         ndk { abiFilters += "arm64-v8a" }
     }
     signingConfigs {
@@ -45,8 +45,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.toVersion(libs.versions.java.get())
+        targetCompatibility = JavaVersion.toVersion(libs.versions.java.get())
     }
     androidResources { noCompress += listOf("tflite", "task") }
     buildFeatures { compose = true; buildConfig = true }

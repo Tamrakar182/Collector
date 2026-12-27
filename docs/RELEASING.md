@@ -31,7 +31,7 @@ Without it, release builds are signed with the debug key: fine for testing, neve
 
 ## Each release
 
-1. Raise `versionCode` and `versionName` in `androidApp/build.gradle.kts`, and `CURRENT_PROJECT_VERSION` and
+1. Raise `versionCode` and `versionName` in `gradle.properties`, and `CURRENT_PROJECT_VERSION` and
    `MARKETING_VERSION` in the Xcode project.
 2. Add a `## <version>` section to `CHANGELOG.md`.
 3. Try cutouts in a release build on a real phone, and install it over the previous version.

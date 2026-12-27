@@ -2,7 +2,7 @@
 
 The release workflow copies a version's section into its release notes.
 
-## Unreleased
+## 0.4.0
 
 - The app ID is now `np.com.manjultamrakar.collector`. Android and iOS install it as a new app beside the old one, and it starts empty.
   Save anything you want to keep before removing the old app.
