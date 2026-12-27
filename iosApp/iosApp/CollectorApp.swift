@@ -3,9 +3,15 @@ import SwiftUI
 
 @main
 struct CollectorApp: App {
+    @Environment(\.scenePhase) private var phase
+
     var body: some Scene {
         WindowGroup {
-            ComposeView().ignoresSafeArea()
+            ComposeView().ignoresSafeArea().onOpenURL { Platform_iosKt.openCollection(url: $0) }
+        }
+        .onChange(of: phase) { next in
+            if next == .active { Platform_iosKt.appBecameActive() }
+            if next == .background { Platform_iosKt.appWentAway() }
         }
     }
 }

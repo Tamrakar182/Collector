@@ -1,0 +1,11 @@
+:root { --paper: #fffdf7; --ink: #1b1b1f; --main: #b02f0c; --on-main: #fff; }
+@media (prefers-color-scheme: dark) { :root { --paper: #17130f; --ink: #f5ece7; --main: #ffb59f; --on-main: #5b1600; } }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+#app { position: absolute; inset: 0; }
+#waiting { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 32px; text-align: center; pointer-events: none; }
+#waiting h1 { font-size: 40px; font-weight: 800; }
+#waiting p { max-width: 36ch; font-size: 17px; line-height: 1.45; }
+#trouble { position: absolute; z-index: 1; left: 50%; top: calc(12px + env(safe-area-inset-top)); translate: -50% 0; width: min(560px, calc(100% - 24px)); padding: 12px 20px; border-radius: 20px; background: var(--main); color: var(--on-main); font-weight: 600; line-height: 1.4; }
+[hidden] { display: none; }
+noscript { position: absolute; inset: auto 0 24px; text-align: center; }

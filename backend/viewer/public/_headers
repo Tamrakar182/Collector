@@ -1,0 +1,26 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/app/*
+  ! Content-Security-Policy
+  ! Cache-Control
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'sha256-Hm/tualSbYtFIS/krGDX1T6/lqsNMaVM5uCgDTlC8o4='; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/app/*.ttf
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/app/*.wasm
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/app/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

@@ -21,6 +21,7 @@ data class AppSettings(
     val diagnostics: Boolean = true,
     val inspector: Boolean = false,
     val listLayout: Boolean = false,
+    val name: String = "",
 ) {
     companion object {
         const val WALLPAPER = "wallpaper"

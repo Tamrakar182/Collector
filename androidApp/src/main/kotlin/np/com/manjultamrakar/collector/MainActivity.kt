@@ -7,6 +7,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import np.com.manjultamrakar.collector.app.CollectorApp
+import np.com.manjultamrakar.collector.app.openedLink
+import np.com.manjultamrakar.collector.app.sharedCollection
 import np.com.manjultamrakar.collector.app.sharedPhotos
 
 class MainActivity : ComponentActivity() {
@@ -27,7 +29,15 @@ class MainActivity : ComponentActivity() {
 
     private fun receive(intent: Intent) {
         val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        if (!fromHistory) sharedPhotos(this, intent).let { if (it.isNotEmpty()) graph.state.receive(it) }
+        if (fromHistory) return
+        sharedPhotos(this, intent).let { if (it.isNotEmpty()) graph.state.receive(it) }
+        openedLink(intent)?.let(graph.state.sharing::startOpening)
+        sharedCollection(this, intent)?.let(graph.state.sharing::import)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        graph.state.onStart()
     }
 
     override fun onStop() {

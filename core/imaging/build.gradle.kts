@@ -13,6 +13,8 @@ kotlin {
     }
     iosArm64()
     iosSimulatorArm64()
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs { browser() }
 
     sourceSets {
         commonMain.dependencies { api(projects.core.model); implementation(libs.kotlinx.coroutines.core) }

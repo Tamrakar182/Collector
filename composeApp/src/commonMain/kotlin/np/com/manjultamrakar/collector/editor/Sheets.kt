@@ -104,7 +104,7 @@ private fun Thumbnail(editor: EditorState, e: CanvasElement) {
         val longest = max(e.transform.width, e.transform.height)
         val camera = Camera(0.0, 0.0, size.width * .9 / longest, size.width.toDouble(), size.height.toDouble())
         drawIntoCanvas {
-            val scope = ElementScope(it, editor.images::get, colors.outlineVariant, colors.outline)
+            val scope = ElementScope(it, editor.images::get, colors.outlineVariant, colors.outline, colors.onSurface)
             editor.renderer.drawElement(scope, camera, e.copy(opacity = 1f), e.transform.copy(x = 0.0, y = 0.0, scale = 1.0, rotation = 0.0))
         }
     }

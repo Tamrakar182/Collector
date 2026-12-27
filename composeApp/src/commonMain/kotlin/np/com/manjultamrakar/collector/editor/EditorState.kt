@@ -16,10 +16,12 @@ import np.com.manjultamrakar.collector.analytics.track
 import np.com.manjultamrakar.collector.app.AppGraph
 import np.com.manjultamrakar.collector.app.PickedPhoto
 import np.com.manjultamrakar.collector.canvas.Camera
+import np.com.manjultamrakar.collector.canvas.Connectors
 import np.com.manjultamrakar.collector.canvas.Gesture
 import np.com.manjultamrakar.collector.canvas.Handle
 import np.com.manjultamrakar.collector.canvas.Rect
 import np.com.manjultamrakar.collector.canvas.SpatialIndex
+import np.com.manjultamrakar.collector.canvas.Strokes
 import np.com.manjultamrakar.collector.canvas.Target
 import np.com.manjultamrakar.collector.canvas.TransformSession
 import np.com.manjultamrakar.collector.canvas.Vec
@@ -27,6 +29,7 @@ import np.com.manjultamrakar.collector.canvas.bounds
 import np.com.manjultamrakar.collector.canvas.contains
 import np.com.manjultamrakar.collector.canvas.corners
 import np.com.manjultamrakar.collector.canvas.normalizeDegrees
+import np.com.manjultamrakar.collector.canvas.toLocal
 import np.com.manjultamrakar.collector.canvas.unionBounds
 import np.com.manjultamrakar.collector.model.AddSource
 import np.com.manjultamrakar.collector.model.AppearanceChanged
@@ -37,6 +40,7 @@ import np.com.manjultamrakar.collector.model.ContentChange
 import np.com.manjultamrakar.collector.model.ContentChanged
 import np.com.manjultamrakar.collector.model.DocumentAppearance
 import np.com.manjultamrakar.collector.model.DocumentRenamed
+import np.com.manjultamrakar.collector.model.DocumentState
 import np.com.manjultamrakar.collector.model.ElementAttributes
 import np.com.manjultamrakar.collector.model.ElementTransform
 import np.com.manjultamrakar.collector.model.ElementsAdded
@@ -53,7 +57,13 @@ import np.com.manjultamrakar.collector.model.OperationReducer
 import np.com.manjultamrakar.collector.model.OperationRole
 import np.com.manjultamrakar.collector.model.PhotoContent
 import np.com.manjultamrakar.collector.model.PhotoType
+import np.com.manjultamrakar.collector.model.StrokeContent
+import np.com.manjultamrakar.collector.model.LineContent
+import np.com.manjultamrakar.collector.model.LineType
+import np.com.manjultamrakar.collector.model.GroupChange
+import np.com.manjultamrakar.collector.model.GroupsChanged
 import np.com.manjultamrakar.collector.model.TransformChange
+import np.com.manjultamrakar.collector.sharing.LiveCanvas
 import np.com.manjultamrakar.collector.storage.Asset
 import np.com.manjultamrakar.collector.storage.OpenDocument
 import np.com.manjultamrakar.collector.storage.Viewport
@@ -82,10 +92,12 @@ enum class Haptic { SELECT, SNAP, LONG_PRESS, UNDO }
 class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     private val scope = CoroutineScope(graph.scope.coroutineContext + SupervisorJob(graph.scope.coroutineContext[Job]))
     private val history = opened.history
+    private val shared = opened.shared
     private val index = SpatialIndex<String>()
     val images get() = graph.images
     val renderer get() = graph.renderer
     val meter = FrameMeter(graph.analytics, opened.state.id)
+    val tools = CreativeTools(graph, this)
 
     var document by mutableStateOf(opened.state)
         private set
@@ -109,7 +121,11 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     var camera by mutableStateOf(opened.viewport?.let { Camera(it.x, it.y, it.zoom) } ?: Camera(zoom = 0.0))
         private set
     private var density = 1.0
+    val worldPerPoint get() = density / camera.zoom
     val zoomPercent get() = (camera.zoom / density * 100).toInt()
+
+    var pointer by mutableStateOf<Vec?>(null)
+        private set
 
     var session: TransformSession? = null
         private set
@@ -129,8 +145,39 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     var reducedMotion = false
     var haptic: (Haptic) -> Unit = {}
 
+    private val attachments = HashMap<String, LineContent>()
+
+    val live = shared?.let { LiveCanvas(graph, this, it, checkNotNull(opened.membership), scope) }
+
     init {
-        document.elements.values.forEach { index.put(it.id, it.transform.bounds()) }
+        document.elements.values.forEach { index.put(it.id, it.transform.bounds()); noteAttachments(it) }
+    }
+
+    private fun noteAttachments(e: CanvasElement) {
+        if (e.type != LineType.name) return
+        val line = graph.registry.decode(e) as? LineContent
+        if (line == null || (line.startId == null && line.endId == null)) attachments.remove(e.id) else attachments[e.id] = line
+    }
+
+    private fun follow(moved: Map<String, ElementTransform>): Map<String, ElementTransform> {
+        if (attachments.isEmpty()) return emptyMap()
+        val routed = HashMap<String, ElementTransform>()
+        for ((id, line) in attachments) {
+            if (id in moved || (line.startId !in moved && line.endId !in moved)) continue
+            val e = document.elements[id]?.takeIf { !it.locked } ?: continue
+            val next = Connectors.route(e.transform, line) { moved[it] ?: document.elements[it]?.transform }
+            if (next != e.transform) routed[id] = next
+        }
+        return routed
+    }
+
+    var following: Map<String, ElementTransform> = emptyMap()
+        private set
+
+    private fun OperationPayload.withFollowers(): OperationPayload {
+        if (this !is ElementsTransformed) return this
+        val routed = follow(changes.associate { it.id to it.after })
+        return if (routed.isEmpty()) this else copy(changes = changes + routed.map { (id, t) -> TransformChange(id, document.elements.getValue(id).transform, t) })
     }
 
     private var sceneFor: Any? = null
@@ -152,7 +199,7 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         return scene
     }
 
-    fun transformOf(element: CanvasElement): ElementTransform = session?.transforms?.get(element.id) ?: element.transform
+    fun transformOf(element: CanvasElement): ElementTransform = session?.transforms?.get(element.id) ?: following[element.id] ?: element.transform
 
     val selected: List<CanvasElement> get() = selection.mapNotNull { document.elements[it] }
 
@@ -174,7 +221,11 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         return c.map { Handle.SCALE to it } + (Handle.ROTATE to bottom + out * (ROTATE_OFFSET * density))
     }
 
+    fun near(world: Vec, reach: Double): List<CanvasElement> =
+        index.query(Rect(world.x - reach, world.y - reach, world.x + reach, world.y + reach)).mapNotNull { document.elements[it] }
+
     fun hit(at: Vec): Target {
+        if (tools.drawsOnSurface) return Target.Surface
         val handles = handles()
         val grip = handles.filter { (it.second - at).length <= HANDLE_TOUCH * density }.minByOrNull { (it.second - at).length }
         if (grip != null) {
@@ -196,8 +247,13 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     }
 
     private fun isTouched(e: CanvasElement, world: Vec, slop: Double): Boolean {
-        val content = graph.registry.decode(e) as? StickerContent ?: return true
         val t = e.transform
+        val content = when (val c = graph.registry.decode(e)) {
+            is StickerContent -> c
+            is StrokeContent -> return Strokes.touches(c.points, t.toLocal(world), c.width / 2 + slop / t.scale)
+            is LineContent -> return Strokes.touches(Strokes.arc(t.width, c.bend.toDouble()), t.toLocal(world), c.width / 2 + slop / t.scale)
+            else -> return true
+        }
         val a = -t.rotation * PI / 180
         val dx = world.x - t.x
         val dy = world.y - t.y
@@ -210,18 +266,35 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         return images.isSolid(content.pictureId, x, y, slop / w, slop / h) ?: t.contains(world, slop)
     }
 
+    private fun point(g: Gesture) {
+        if (live == null) return
+        pointer = when (g) {
+            is Gesture.StrokeStart -> camera.toWorld(g.at)
+            is Gesture.Stroke -> camera.toWorld(g.at)
+            is Gesture.Transform -> camera.toWorld(g.centroid)
+            Gesture.StrokeEnd, Gesture.StrokeCancel, Gesture.TransformEnd, Gesture.TransformCancel -> null
+            else -> return
+        }
+    }
+
     fun onGesture(g: Gesture) {
+        point(g)
         when (g) {
-            is Gesture.Tap -> tap(g.target)
+            is Gesture.StrokeStart, is Gesture.Stroke, Gesture.StrokeEnd, Gesture.StrokeCancel -> tools.onSurface(g)
+            is Gesture.Tap -> if (g.target == Target.Surface) tools.onSurface(g) else tap(g.target)
             is Gesture.DoubleTap -> when (val t = g.target) {
-                is Target.Element -> { select(setOf(t.id)); inspecting = true; count("inspector.opened") }
+                is Target.Element -> {
+                    select(setOf(t.id))
+                    val e = document.elements[t.id]
+                    if (e != null && tools.canWrite(e)) tools.edit(e) else { inspecting = true; count("inspector.opened") }
+                }
                 Target.Empty -> fitAll()
-                is Target.Grip -> Unit
+                is Target.Grip, Target.Surface -> Unit
             }
             is Gesture.LongPress -> {
                 haptic(Haptic.LONG_PRESS)
                 val id = (g.target as? Target.Element)?.id
-                if (id != null && id !in selection) select(if (multiSelect) selection + id else setOf(id))
+                if (id != null && id !in selection) select(if (multiSelect) selection + family(id) else family(id))
                 menuAt = g.at to id
                 graph.analytics.track("menu.opened", documentId = document.id) { "on_element" to (id != null) }
             }
@@ -234,6 +307,7 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
                 val about = camera.toWorld(g.centroid - g.pan)
                 val snapped = s.update(now(), about, g.pan / camera.zoom, g.zoom, g.rotation, SNAP * density / camera.zoom)
                 if (snapped) haptic(Haptic.SNAP)
+                following = follow(s.transforms)
                 sessionTick++
             }
             Gesture.TransformEnd -> endSession(save = true)
@@ -244,13 +318,31 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     private fun tap(target: Target) {
         when (target) {
             is Target.Element -> {
-                val next = if (!multiSelect) setOf(target.id) else if (target.id in selection) selection - target.id else selection + target.id
+                val family = family(target.id)
+                val next = if (!multiSelect) family else if (target.id in selection) selection - family else selection + family
                 if (next != selection) haptic(Haptic.SELECT)
                 select(next)
             }
             Target.Empty -> { select(emptySet()); multiSelect = false }
-            is Target.Grip -> Unit
+            is Target.Grip, Target.Surface -> Unit
         }
+    }
+
+    private fun family(id: String): Set<String> {
+        val group = document.elements[id]?.groupId ?: return setOf(id)
+        return document.elements.values.filter { it.groupId == group && it.visible }.mapTo(HashSet()) { it.id }
+    }
+
+    val isGroup: Boolean get() = selected.let { items -> items.size > 1 && items[0].groupId != null && items.all { it.groupId == items[0].groupId } }
+
+    fun toggleGroup() {
+        val target = if (isGroup) null else newId()
+        val changes = selected.map { GroupChange(it.id, it.groupId, target) }
+        if (changes.size < 2) return
+        apply(GroupsChanged(changes))
+        multiSelect = false
+        haptic(Haptic.SNAP)
+        graph.analytics.track("selection.grouped", documentId = document.id) { "on" to (target != null); "count" to changes.size }
     }
 
     private fun beginSession() {
@@ -270,8 +362,9 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     private fun endSession(save: Boolean) {
         val s = session ?: return
         val payload = if (save) s.finish(now()) else null
-        if (payload != null) apply(payload)
+        if (payload != null) apply(payload.withFollowers())
         session = null
+        following = emptyMap()
         interacting = false
         sessionTick++
         meter.end("transform")
@@ -360,28 +453,47 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         graph.scope.launch(graph.storage) { graph.documents.saveViewport(id, v) }
     }
 
+    fun commit(payload: OperationPayload) = apply(payload)
+
     private fun apply(payload: OperationPayload, role: OperationRole = OperationRole.EDIT, targetId: String? = null) {
         val op = graph.documents.operation(document, payload, role, targetId)
-        val result = OperationReducer.reduce(document, op)
+        val result = if (shared != null) shared.edit(op) else OperationReducer.reduce(document, op).also { history.observe(op) }
         document = result.state
-        history.observe(op)
         canUndo = history.canUndo
         canRedo = history.canRedo
-        result.removed.forEach(index::remove)
-        result.upserted.forEach { id -> index.put(id, document.elements.getValue(id).transform.bounds()) }
-        if (selection.any { it !in document.elements }) selection = selection.filterTo(HashSet()) { it in document.elements }
-        dirtyCover = true
-        if (!closed) {
-            coverSave?.cancel()
-            coverSave = scope.launch { delay(COVER_IDLE_MS); saveCover() }
-        }
+        result.removed.forEach { index.remove(it); attachments.remove(it) }
+        result.upserted.forEach { id -> val e = document.elements.getValue(id); index.put(id, e.transform.bounds()); noteAttachments(e) }
+        afterChange()
         graph.scope.launch(graph.storage) {
             try {
-                graph.documents.append(op, result)
+                if (shared != null) graph.documents.wait(op, result.state) else graph.documents.append(op, result)
             } catch (_: Exception) {
-                graph.scope.launch { saveFailed = true }
+                graph.scope.launch { failToSave() }
             }
         }
+        live?.changed()
+    }
+
+    fun failToSave() { saveFailed = true }
+
+    private fun afterChange() {
+        if (selection.any { it !in document.elements }) selection = selection.filterTo(HashSet()) { it in document.elements }
+        dirtyCover = true
+        if (closed) return
+        coverSave?.cancel()
+        coverSave = scope.launch { delay(COVER_IDLE_MS); saveCover() }
+    }
+
+    fun follow(next: DocumentState) {
+        val before = document.elements
+        document = next
+        canUndo = history.canUndo
+        canRedo = history.canRedo
+        if (before === next.elements) return
+        for (id in before.keys) if (id !in next.elements) { index.remove(id); attachments.remove(id) }
+        for ((id, e) in next.elements) if (before[id] !== e) { index.put(id, e.transform.bounds()); noteAttachments(e) }
+        session?.let { following = follow(it.transforms) }
+        afterChange()
     }
 
     fun undo(source: String = "button") {
@@ -413,12 +525,19 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         val shift = 24.0
         var z = document.topZ
         val at = now()
+        val groups = HashMap<String, String>()
         val copies = selected.sortedWith(CanvasElement.DrawOrder).map {
             z += 1
             it.copy(
-                id = newId(), z = z, locked = false, createdAt = at, modifiedAt = at,
+                id = newId(), z = z, groupId = it.groupId?.let { g -> groups.getOrPut(g) { newId() } }, locked = false, createdAt = at, modifiedAt = at,
                 transform = it.transform.copy(x = it.transform.x + shift, y = it.transform.y + shift),
             )
+        }.let { copied ->
+            val ids = selected.sortedWith(CanvasElement.DrawOrder).map { it.id }.zip(copied.map { it.id }).toMap()
+            copied.map { copy ->
+                val line = graph.registry.decode(copy) as? LineContent ?: return@map copy
+                copy.copy(content = LineType.encode(line.copy(startId = ids[line.startId], endId = ids[line.endId])))
+            }
         }
         if (copies.isEmpty()) return
         apply(ElementsAdded(copies, AddSource.DUPLICATE))
@@ -442,7 +561,14 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     var cutting by mutableStateOf<CutoutState?>(null)
         private set
 
-    fun canCut(e: CanvasElement) = !e.locked && graph.registry.decode(e).let { it is PhotoContent || it is StickerContent }
+    fun canCut(e: CanvasElement) = !e.locked && when (val content = graph.registry.decode(e)) {
+        is PhotoContent -> hasPicture(content.assetId)
+        is StickerContent -> hasPicture(content.sourceId)
+        else -> false
+    }
+
+    private fun hasPicture(id: String) = shared == null || graph.services.files.exists(graph.assets.original(id))
+    fun canStyle(e: CanvasElement) = !e.locked && (sticker(e) != null || tools.contentOf(e) != null)
     fun sticker(e: CanvasElement) = graph.registry.decode(e) as? StickerContent
 
     fun startCutout() {
@@ -482,7 +608,7 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     fun setTransform(id: String, change: (ElementTransform) -> ElementTransform) {
         val e = document.elements[id] ?: return
         val after = change(e.transform)
-        if (after != e.transform && !e.locked) apply(ElementsTransformed(listOf(TransformChange(id, e.transform, after))))
+        if (after != e.transform && !e.locked) apply(ElementsTransformed(listOf(TransformChange(id, e.transform, after))).withFollowers())
     }
 
     fun rotateTo(id: String, degrees: Double) = setTransform(id) { it.copy(rotation = normalizeDegrees(degrees)) }
@@ -634,9 +760,12 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
 
     fun close() {
         closed = true
+        tools.close()
+        tools.endWriting(save = true)
         endCutout()
         endExport()
         endSession(save = true)
+        live?.close()
         saveNow()
         graph.analytics.track("document.closed", documentId = document.id) { "elements" to document.elements.size }
         scope.cancel()
@@ -645,7 +774,7 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     private fun count(name: String) = graph.analytics.track(name, Level.INFO, document.id)
     private fun now() = Clock.System.now().toEpochMilliseconds()
 
-    private companion object {
+    companion object {
         const val TOUCH = 8.0
         const val HANDLE_TOUCH = 22.0
         const val ROTATE_OFFSET = 34.0

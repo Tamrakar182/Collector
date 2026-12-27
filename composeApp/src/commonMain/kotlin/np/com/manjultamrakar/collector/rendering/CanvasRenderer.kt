@@ -22,16 +22,25 @@ import np.com.manjultamrakar.collector.model.CanvasPattern
 import np.com.manjultamrakar.collector.model.ElementContent
 import np.com.manjultamrakar.collector.model.ElementRegistry
 import np.com.manjultamrakar.collector.model.ElementTransform
+import np.com.manjultamrakar.collector.model.LineType
+import np.com.manjultamrakar.collector.model.LinkType
+import np.com.manjultamrakar.collector.model.NoteContent
+import np.com.manjultamrakar.collector.model.NoteType
 import np.com.manjultamrakar.collector.model.PhotoContent
 import np.com.manjultamrakar.collector.model.PhotoType
+import np.com.manjultamrakar.collector.model.ShapeType
 import np.com.manjultamrakar.collector.model.StickerContent
 import np.com.manjultamrakar.collector.model.StickerType
+import np.com.manjultamrakar.collector.model.StrokeType
+import np.com.manjultamrakar.collector.model.TapeType
+import np.com.manjultamrakar.collector.model.TextType
 
 class ElementScope(
     val canvas: Canvas,
     val images: (assetId: String, pixels: Float) -> ImageBitmap?,
     val placeholder: Color,
     val outline: Color,
+    val ink: Color,
 ) {
     var width = 0f
         internal set
@@ -39,6 +48,9 @@ class ElementScope(
         internal set
     var alpha = 1f
         internal set
+    var unit = 1f
+        internal set
+    var prepared: Any? = null
 }
 
 interface ElementRenderer {
@@ -94,7 +106,14 @@ class StickerRenderer : ElementRenderer {
     }
 }
 
-fun builtInRenderers(): Map<String, ElementRenderer> = mapOf(PhotoType.name to PhotoRenderer(), StickerType.name to StickerRenderer())
+fun builtInRenderers(text: TextStage): Map<String, ElementRenderer> {
+    val writing = WritingRenderer(text)
+    return mapOf(
+        PhotoType.name to PhotoRenderer(), StickerType.name to StickerRenderer(),
+        TextType.name to writing, NoteType.name to writing, ShapeType.name to ShapeRenderer(),
+        LinkType.name to writing, LineType.name to LineRenderer(), TapeType.name to TapeRenderer(), StrokeType.name to StrokeRenderer(),
+    )
+}
 
 private object UnknownRenderer {
     private val fill = Paint()
@@ -116,13 +135,26 @@ class CanvasRenderer(
     private val registry: ElementRegistry,
     private val renderers: Map<String, ElementRenderer>,
 ) {
-    private val decoded = HashMap<String, Pair<CanvasElement, ElementContent?>>()
+    private class Decoded(val element: CanvasElement, val content: ElementContent?) {
+        var prepared: Any? = null
+        var stamp: Stamp? = null
+    }
 
-    private fun content(element: CanvasElement): ElementContent? {
+    private val stamps = Stamps()
+
+    fun beginFrame() = stamps.beginFrame()
+
+    private val decoded = HashMap<String, Decoded>()
+
+    private fun decode(element: CanvasElement): Decoded {
         val known = decoded[element.id]
-        if (known != null && known.first.content === element.content) return known.second
-        if (decoded.size > 20_000) decoded.clear()
-        return registry.decode(element).also { decoded[element.id] = element to it }
+        if (known != null && known.element.content === element.content) return known
+        stamps.drop(known?.stamp)
+        if (decoded.size > 20_000) {
+            decoded.values.forEach { stamps.drop(it.stamp) }
+            decoded.clear()
+        }
+        return Decoded(element, registry.decode(element)).also { decoded[element.id] = it }
     }
 
     fun drawElement(
@@ -137,6 +169,7 @@ class CanvasRenderer(
         val zoom = camera.zoom * transform.scale * pop
         scope.width = (transform.width * zoom).toFloat()
         scope.height = (transform.height * zoom).toFloat()
+        scope.unit = zoom.toFloat()
         if (scope.width < .5f && scope.height < .5f) return
         scope.alpha = element.opacity * min(1f, pop)
         if (lift == 0f && max(scope.width, scope.height) < TINY) return speck(scope, camera, element, transform)
@@ -144,9 +177,24 @@ class CanvasRenderer(
         canvas.translate(camera.screenX(transform.x).toFloat(), camera.screenY(transform.y).toFloat())
         if (transform.rotation != 0.0) canvas.rotate(transform.rotation.toFloat())
         val renderer = renderers[element.type]
-        val content = if (renderer != null) content(element) else null
-        if (lift > 0 && content !is StickerContent) shadow(scope, lift)
-        if (renderer != null && content != null) with(renderer) { scope.draw(content) } else UnknownRenderer.draw(scope)
+        val known = if (renderer != null) decode(element) else null
+        val content = known?.content
+        if (lift > 0 && (content == null || content is PhotoContent || content is NoteContent)) shadow(scope, lift)
+        if (renderer != null && known != null && content != null) {
+            scope.prepared = known.prepared
+            val stamp = if (lift > 0 || content is PhotoContent || content is StickerContent) null else {
+                stamps.obtain(known.stamp, scope) { with(renderer) { it.draw(content) } }
+            }
+            if (stamp != null) {
+                known.stamp = stamp
+                stamps.draw(stamp, scope)
+            } else {
+                with(renderer) { scope.draw(content) }
+            }
+            known.prepared = scope.prepared
+        } else {
+            UnknownRenderer.draw(scope)
+        }
         canvas.restore()
     }
 
@@ -157,10 +205,12 @@ class CanvasRenderer(
         val h = scope.height
         val left = camera.screenX(transform.x).toFloat() - w / 2
         val top = camera.screenY(transform.y).toFloat() - h / 2
-        val image = content(element)?.previewAssetId?.let { scope.images(it, TINY) }
+        val content = decode(element).content
+        val image = content?.previewAssetId?.let { scope.images(it, TINY) }
         if (image == null) {
-            speckPaint.color = scope.placeholder
-            speckPaint.alpha = min(1f, scope.placeholder.alpha * 2) * scope.alpha
+            val color = content?.previewColor?.let { Color(it) }
+            speckPaint.color = color ?: scope.placeholder
+            speckPaint.alpha = (color?.alpha ?: min(1f, scope.placeholder.alpha * 2)) * scope.alpha
             scope.canvas.drawRect(left, top, left + w, top + h, speckPaint)
         } else {
             speckPaint.color = Color.Black

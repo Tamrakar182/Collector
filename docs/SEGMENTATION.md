@@ -32,7 +32,7 @@ changes here on an Android 10 emulator, which has that limit.
 
 ## MediaPipe traps
 
-- It adds `INTERNET` and uploads usage statistics. `androidApp`'s manifest removes the permissions; its uploader then
-  fails quietly, which shows as `TransportRuntime` errors in logcat. Check with `aapt2 dump permissions` after updating.
+- It adds `INTERNET` and uploads usage statistics. `androidApp`'s manifest removes its uploader, because builds that
+  share by link need `INTERNET`. Logcat then says `Transport backend 'cct' is not registered`. CI checks this with `check-apk.sh`.
 - In minified builds nothing loads unless `com.google.common.flogger` is kept (`consumer-rules.pro`). Debug builds do not
   show this, so test cutouts in a release build.

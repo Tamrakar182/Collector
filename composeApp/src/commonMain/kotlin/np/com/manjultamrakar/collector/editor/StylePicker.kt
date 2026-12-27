@@ -45,8 +45,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
+import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.app.LocalGraph
 import np.com.manjultamrakar.collector.design.SectionLabel
 import np.com.manjultamrakar.collector.design.ValueSlider
@@ -70,7 +70,7 @@ private val Looks = listOf(
     Look("Pixel", StickerStyle(StickerFinish.PIXEL)),
 )
 
-private val Inks = listOf(0xFFFFFFFF, 0xFF16161A, 0xFFE5484D, 0xFFFF8A3D, 0xFFFFD166, 0xFF46A758, 0xFFA8DADC, 0xFF3E63DD, 0xFF8E4EC6, 0xFFFF7AB6)
+internal val Inks = listOf(0xFFFFFFFF, 0xFF16161A, 0xFFE5484D, 0xFFFF8A3D, 0xFFFFD166, 0xFF46A758, 0xFFA8DADC, 0xFF3E63DD, 0xFF8E4EC6, 0xFFFF7AB6)
 
 @Composable
 fun rememberStyled(cut: PixelImage?, style: StickerStyle): ImageBitmap? {
@@ -117,7 +117,7 @@ fun StylePicker(cut: PixelImage?, style: StickerStyle, onStyle: (StickerStyle) -
 private fun androidx.compose.ui.semantics.SemanticsPropertyReceiver.role(value: Role) { this[androidx.compose.ui.semantics.SemanticsProperties.Role] = value }
 
 @Composable
-private fun Ink(argb: Long, on: Boolean, onClick: () -> Unit) {
+internal fun Ink(argb: Long, on: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val shape = if (on) MaterialShapes.Cookie9Sided.toShape() else MaterialShapes.Circle.toShape()
     Box(
@@ -141,6 +141,7 @@ private fun Amount(label: String, value: Float, onDone: (Float) -> Unit) {
 fun StyleSheet(editor: EditorState, onDismiss: () -> Unit) {
     val graph = LocalGraph.current
     val content = editor.selected.firstNotNullOfOrNull(editor::sticker)
+    if (content == null && editor.selected.any { editor.tools.contentOf(it) != null }) return CreativeStyleSheet(editor, onDismiss)
     if (content == null) {
         LaunchedEffect(Unit) { onDismiss() }
         return

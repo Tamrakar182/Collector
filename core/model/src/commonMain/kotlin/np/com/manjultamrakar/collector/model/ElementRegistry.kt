@@ -17,6 +17,8 @@ interface ElementContent {
     val assetIds: Set<String> get() = emptySet()
 
     val previewAssetId: String? get() = null
+
+    val previewColor: Long? get() = null
 }
 
 class ElementType<T : ElementContent>(
@@ -68,4 +70,4 @@ data class PhotoContent(
 
 val PhotoType = ElementType("photo", version = 1, serializer = PhotoContent.serializer())
 
-val BuiltInTypes = listOf(PhotoType, StickerType)
+val BuiltInTypes = listOf(PhotoType, StickerType) + CreativeTypes

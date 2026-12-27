@@ -1,7 +1,7 @@
 # Contributing
 
 Bug reports and ideas are welcome as [issues](https://github.com/Tamrakar182/Collector/issues). For anything larger than
-a small fix, please open one before writing code; [PROGRESS.md](PROGRESS.md) shows what is planned.
+a small fix, please open one before writing code; [the roadmap](docs/ROADMAP.md) shows what is planned.
 
 1. Set up the project as described in the [README](README.md#getting-started).
 2. Read the rules in [AGENTS.md](AGENTS.md). They apply to people too, and most review comments come from them.

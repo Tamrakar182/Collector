@@ -23,15 +23,19 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.unit.dp
 import np.com.manjultamrakar.collector.design.AppTheme
 import np.com.manjultamrakar.collector.design.LocalThemeMode
+import np.com.manjultamrakar.collector.design.voices
 import np.com.manjultamrakar.collector.editor.EditorScreen
 import np.com.manjultamrakar.collector.editor.luminanceIsDark
 import np.com.manjultamrakar.collector.library.LibraryScreen
 import np.com.manjultamrakar.collector.settings.DiagnosticsScreen
 import np.com.manjultamrakar.collector.settings.LicencesScreen
 import np.com.manjultamrakar.collector.settings.SettingsScreen
+import np.com.manjultamrakar.collector.sharing.LinksScreen
+import np.com.manjultamrakar.collector.sharing.SharingDialogs
 
 val LocalGraph = staticCompositionLocalOf<AppGraph> { error("No AppGraph") }
 
@@ -42,6 +46,7 @@ fun CollectorApp(graph: AppGraph) {
         AppTheme(graph.settings.value) {
             val paper = (state.screen as? Screen.Editor)?.editor?.document?.appearance?.background
             SystemBarIcons(paper?.let { Color(it).luminanceIsDark() } ?: LocalThemeMode.current.dark)
+            graph.text.install(voices(), LocalFontFamilyResolver.current)
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
                 SharedTransitionLayout {
                     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -55,10 +60,12 @@ fun CollectorApp(graph: AppGraph) {
                             is Screen.Editor -> EditorScreen(screen.editor, this@SharedTransitionLayout, this)
                             Screen.Settings -> SettingsScreen()
                             Screen.Diagnostics -> DiagnosticsScreen()
+                            Screen.Links -> LinksScreen(state.sharing)
                             Screen.Licences -> LicencesScreen()
                         }
                     }
                 }
+                SharingDialogs(state.sharing)
                 val snackbars = remember { SnackbarHostState() }
                 LaunchedEffect(state.message) {
                     state.message?.let { snackbars.showSnackbar(it); state.messageShown() }

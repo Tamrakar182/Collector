@@ -1,7 +1,7 @@
 # Collector: guide for coding agents
 
 Offline-first infinite canvas for photos and found things. Kotlin Multiplatform + Compose Multiplatform;
-Android first, iOS second. Read `PROGRESS.md` for what works and what is next.
+Android first, iOS second, and a web app (Kotlin/Wasm). Read `PROGRESS.md` for what works and what is next.
 
 ## Commands
 
@@ -9,6 +9,8 @@ Android first, iOS second. Read `PROGRESS.md` for what works and what is next.
 ./gradlew jvmTest                       # all unit tests; fast, no device
 ./gradlew :androidApp:assembleDebug     # "Collector Debug", a separate app from the release one
 ./gradlew :androidApp:assembleRelease   # minified; debug key unless keystore.properties exists
+./gradlew :composeApp:wasmJsBrowserDistribution   # the web app; `npm run dev` in backend then serves it at /app/
+CHROME_BIN=... ./gradlew wasmJsBrowserTest          # the core tests in headless Chrome
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme Collector -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 
@@ -22,7 +24,13 @@ Needs JDK 21 or later and Android platform 37.1. `local.properties` points at th
 - `core/imaging`: masks, cutting, sticker styles, and the `SubjectSegmenter` contract. Pure Kotlin.
 - `segmentation/magic-touch`: the Android engine. Read `docs/SEGMENTATION.md` before touching it.
 - `core/storage`: SQLDelight databases, asset files.
+- `core/portable`: writes and reads `.collector` files, which are untrusted. See `docs/DOCUMENT_FORMAT.md` before changing any stored content.
+- `core/sync`: merges edits by several people and keeps unsent ones apart. Pure Kotlin; `core/storage` saves it, the app has no shared canvases yet; see `docs/SYNC.md`.
+- `core/links`: encrypts, uploads and opens shared links, and connects to rooms. `COLLECTOR_TEST_SERVER=http://localhost:8787` makes its tests use a running `npm run dev`. Its encryption must match `backend/viewer/src/seal.ts`.
+- `core/web`: moves bytes between Kotlin and JavaScript. Web only.
+- `backend`: the Cloudflare Worker and web page. Never deploy it without being asked. Run `npm test` there after a change.
 - `composeApp`: all UI and rendering, plus `app/Platform.kt`, the only place for expect/actual.
+- `composeApp/src/wasmJsMain`: the web app's entry point, page and pickers. Read "On the web" in `docs/ARCHITECTURE.md` before touching it.
 - `androidApp`, `iosApp`: entry points. `androidApp/src/debug` holds adb test hooks.
 
 ## Rules that hold the design together
@@ -38,7 +46,7 @@ Needs JDK 21 or later and Android platform 37.1. `local.properties` points at th
 6. **Nothing per frame may touch the database, decode an image or walk the whole document.** Read camera and gesture
    state only while drawing, so that moving things never recomposes.
 7. **Storage has one lane** (`AppGraph.storage`). That ordering is what makes the log a log.
-8. Only show tools that work. No permissions and no network on Android so far; keep it that way unless a feature needs it.
+8. Only show tools that work. Without `collector.server`, Android has no permissions; with it, only `INTERNET`. Links are the only network use.
    Libraries can add permissions by themselves: check the merged manifest after adding one.
 9. **Test release builds too.** Shrinking has broken a feature that worked in debug.
 

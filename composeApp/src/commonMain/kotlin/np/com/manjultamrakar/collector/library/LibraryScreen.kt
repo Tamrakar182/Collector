@@ -43,11 +43,14 @@ import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.FileOpen
 import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material3.AlertDialog
@@ -97,10 +100,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.app.LocalGraph
 import np.com.manjultamrakar.collector.app.PickedPhoto
 import np.com.manjultamrakar.collector.app.PlatformBackHandler
 import np.com.manjultamrakar.collector.app.Screen
+import np.com.manjultamrakar.collector.app.rememberCollectionPicker
 import np.com.manjultamrakar.collector.app.rememberPhotoPicker
 import np.com.manjultamrakar.collector.design.Choice
 import np.com.manjultamrakar.collector.design.CollectionTheme
@@ -118,7 +123,6 @@ import np.com.manjultamrakar.collector.model.CoverShape
 import np.com.manjultamrakar.collector.model.DocumentAppearance
 import np.com.manjultamrakar.collector.storage.DocumentSummary
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 import kotlin.time.Clock
@@ -132,6 +136,7 @@ fun LibraryScreen(state: LibraryState, shared: SharedTransitionScope, visibility
     var photos by remember { mutableStateOf<List<PickedPhoto>>(emptyList()) }
     var renaming by remember { mutableStateOf<DocumentSummary?>(null) }
     var deleting by remember { mutableStateOf<List<DocumentSummary>>(emptyList()) }
+    val filePicker = rememberCollectionPicker(graph.state.sharing::import)
     val picker = rememberPhotoPicker { photos = it; creating = true }
     val safe = WindowInsets.safeDrawing.asPaddingValues()
     val items = state.visible
@@ -181,6 +186,14 @@ fun LibraryScreen(state: LibraryState, shared: SharedTransitionScope, visibility
             if (picker != null) {
                 FloatingActionButtonMenuItem(
                     { menuOpen = false; picker() }, { Text("Import photos") }, { Icon(Icons.Rounded.AddPhotoAlternate, null) },
+                )
+            }
+            FloatingActionButtonMenuItem(
+                { menuOpen = false; filePicker() }, { Text("Open a Collector file") }, { Icon(Icons.Rounded.FileOpen, null) },
+            )
+            if (graph.state.sharing.canLink) {
+                FloatingActionButtonMenuItem(
+                    { menuOpen = false; graph.state.sharing.startOpening() }, { Text("Open a link") }, { Icon(Icons.Rounded.Link, null) },
                 )
             }
             FloatingActionButtonMenuItem(
@@ -381,6 +394,7 @@ private fun Cover(item: DocumentSummary) {
 
 @Composable
 private fun CardMenu(open: Boolean, close: () -> Unit, item: DocumentSummary, state: LibraryState, onRename: () -> Unit, onDelete: () -> Unit) {
+    val sharing = LocalGraph.current.state.sharing
     @Composable
     fun Entry(text: String, icon: ImageVector, action: () -> Unit) =
         DropdownMenuItem({ Text(text) }, { close(); action() }, leadingIcon = { Icon(icon, null) })
@@ -392,6 +406,7 @@ private fun CardMenu(open: Boolean, close: () -> Unit, item: DocumentSummary, st
             Entry(if (item.favorite) "Remove favourite" else "Favourite", if (item.favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder) { state.setFavorite(item.id, !item.favorite) }
             Entry("Rename", Icons.Rounded.Edit, onRename)
             Entry("Duplicate", Icons.Rounded.ContentCopy) { state.duplicate(item) }
+            if (sharing.canShare || sharing.canLink) Entry("Share", Icons.Rounded.Share) { sharing.start(item.id) }
             Entry(if (item.archived) "Unarchive" else "Archive", if (item.archived) Icons.Rounded.Unarchive else Icons.Rounded.Archive) { state.setArchived(item.id, !item.archived) }
             Entry("Move to trash", Icons.Rounded.Delete) { state.setTrashed(item.id, true) }
         }

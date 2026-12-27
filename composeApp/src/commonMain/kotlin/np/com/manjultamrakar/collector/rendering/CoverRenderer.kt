@@ -17,7 +17,7 @@ import okio.Path
 class CoverRenderer(private val graph: AppGraph) {
     private val folder = graph.services.root / "previews"
 
-    private val renderer = CanvasRenderer(graph.registry, builtInRenderers())
+    private val renderer = CanvasRenderer(graph.registry, builtInRenderers(graph.text))
 
     fun path(id: String): Path = folder / id
 
@@ -47,6 +47,7 @@ class CoverRenderer(private val graph: AppGraph) {
                     },
                     placeholder = Color.Gray.copy(alpha = .3f),
                     outline = Color.Gray,
+                    ink = state.appearance.background?.let { inkOn(Color(it)) } ?: Color(0xFF7A7A80),
                 )
                 shown.forEach { renderer.drawElement(scope, camera, it) }
                 graph.services.codec.encode(image, path(state.id))

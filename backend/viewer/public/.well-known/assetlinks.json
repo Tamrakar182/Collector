@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "np.com.manjultamrakar.collector",
+      "sha256_cert_fingerprints": [
+        "A2:78:6F:A4:49:49:AA:06:45:F9:63:9C:9D:2C:BF:08:4A:8D:AA:0C:B8:62:22:8D:B5:2D:0F:F6:87:62:A7:D6"
+      ]
+    }
+  }
+]

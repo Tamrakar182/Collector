@@ -1,0 +1,55 @@
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("/google_sans_flex.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+}
+:root { --paper: #fffdf7; --ink: #1b1b1f; --bar: #fff; --on-bar: #1b1b1f; --main: #b02f0c; --on-main: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #17130f; --ink: #fff; --bar: #2b2622; --on-bar: #f5ece7; --main: #ffb59f; --on-main: #5b1600; }
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: "Google Sans Flex", system-ui, sans-serif; color: var(--on-bar); background: var(--paper); }
+#stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; background-color: var(--paper); cursor: grab; outline-offset: -4px; }
+#stage:active { cursor: grabbing; }
+#stage[data-pattern="dots"] {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1.2px, transparent 1.6px);
+  background-size: var(--step) var(--step); background-position: calc(var(--x) - var(--step) / 2) calc(var(--y) - var(--step) / 2);
+}
+#stage[data-pattern="grid"], #stage[data-pattern="lines"] {
+  --rule: color-mix(in srgb, var(--ink) 12%, transparent);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: var(--step) var(--step); background-position: var(--x) var(--y);
+}
+#stage[data-pattern="lines"] { background-image: linear-gradient(var(--rule) 1px, transparent 1px); }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.piece { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+.piece > *, .note > div > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.piece img { max-width: none; user-select: none; }
+.piece svg { overflow: visible; pointer-events: none; }
+.words { line-height: 1.2; white-space: pre-wrap; overflow-wrap: anywhere; font-synthesis: none; }
+.text > .words { width: calc(100% + 1px); }
+.link { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 20px; text-decoration: none; font-variation-settings: "ROND" 100; }
+.link strong { font-size: 19px; font-weight: 750; }
+.link span { font-size: 14px; font-weight: 600; opacity: .7; }
+.link > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unknown { border: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 12px; }
+#bar {
+  position: absolute; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50% 0; width: min(680px, calc(100% - 24px));
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 10px 12px 10px 24px;
+  border-radius: 28px; background: var(--bar); box-shadow: 0 2px 12px rgb(0 0 0 / .18);
+}
+#bar > div:first-child { min-width: 0; flex: 1 1 160px; }
+#title { font-size: 18px; font-weight: 750; font-variation-settings: "ROND" 100; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#until { font-size: 13px; opacity: .75; }
+.tools { display: flex; gap: 4px; }
+button { font: inherit; font-weight: 650; min-width: 44px; height: 44px; padding: 0 14px; border: 0; border-radius: 22px; color: inherit; background: color-mix(in srgb, var(--on-bar) 8%, transparent); cursor: pointer; }
+button.main { color: var(--on-main); background: var(--main); }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+#waiting { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 32px; text-align: center; color: var(--ink); }
+#waiting h1 { font-size: 44px; font-weight: 850; font-variation-settings: "wdth" 125, "ROND" 100; }
+#waiting p { max-width: 34ch; font-size: 17px; line-height: 1.45; }
+[data-state="open"] #waiting, [data-state="loading"] #bar, [data-state="refused"] #bar, [data-state="refused"] progress { display: none; }
+noscript { position: absolute; inset: auto 0 24px; text-align: center; }

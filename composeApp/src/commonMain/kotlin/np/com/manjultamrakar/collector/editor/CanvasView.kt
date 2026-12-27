@@ -1,5 +1,9 @@
 package np.com.manjultamrakar.collector.editor
 
+import androidx.compose.ui.graphics.Paint
+import np.com.manjultamrakar.collector.rendering.asPen
+import np.com.manjultamrakar.collector.rendering.inkOn
+import np.com.manjultamrakar.collector.rendering.strokePath
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +65,7 @@ fun CanvasView(editor: EditorState, modifier: Modifier = Modifier) {
         modifier
             .semantics { contentDescription = "Canvas with $count pieces. Open Layers to reach each one." }
             .onSizeChanged { editor.onViewport(it.width, it.height, density) }
+            .wheelNavigation(editor)
             .pointerInput(machine) {
                 awaitEachGesture {
                     var lastTime = 0L
@@ -97,25 +102,32 @@ fun CanvasView(editor: EditorState, modifier: Modifier = Modifier) {
         drawPattern(camera, appearance.pattern, ink, density)
 
         editor.sessionTick
+        editor.tools.trailTick
         editor.images.version
         editor.images.beginFrame()
+        editor.renderer.beginFrame()
         val session = editor.session
         val view = camera.visible
         val arriving = editor.arriving
         val pop = if (arriving.isEmpty()) 1f else editor.arrival
         var drawn = 0
         drawIntoCanvas { canvas ->
-            val element = ElementScope(canvas, editor.images::get, colors.onSurface.copy(alpha = .1f), colors.outline)
+            val element = ElementScope(canvas, editor.images::get, colors.onSurface.copy(alpha = .1f), colors.outline, inkOn(background))
+            val erased = editor.tools.erased
             for (e in editor.visibleElements()) {
+                if (e.id in erased) continue
                 val held = session?.transforms?.get(e.id)
-                if (held == null && !e.transform.nearlyIn(view)) continue
+                val shown = held ?: editor.following[e.id] ?: e.transform
+                if (held == null && !shown.nearlyIn(view)) continue
                 editor.renderer.drawElement(
-                    element, camera, e, held ?: e.transform,
+                    element, camera, e, shown,
                     pop = if (e.id in arriving) .6f + .4f * pop else 1f,
                     lift = if (held != null) density else 0f,
                 )
                 drawn++
             }
+            editor.tools.preview?.let { editor.renderer.drawElement(element, camera, it) }
+            if (editor.tools.tool == CanvasTool.DRAW) drawTrail(canvas, editor, element.ink)
         }
         drawSelection(editor, colors.primary, colors.surface, density)
         session?.guides?.forEach { g ->
@@ -127,6 +139,17 @@ fun CanvasView(editor: EditorState, modifier: Modifier = Modifier) {
         editor.meter.total = editor.document.elements.size
         editor.meter.drawn(started)
     }
+}
+
+private val trailPaint = Paint()
+
+private fun DrawScope.drawTrail(canvas: androidx.compose.ui.graphics.Canvas, editor: EditorState, ink: Color) {
+    val trail = editor.tools.trail
+    if (trail.isEmpty()) return
+    val style = editor.tools.stroke
+    val camera = editor.camera
+    trailPaint.asPen(style.pen, style.color?.let { Color(it) } ?: ink, style.width * density, 1f)
+    canvas.drawPath(strokePath(trail.size, { camera.screenX(trail[it].x).toFloat() }, { camera.screenY(trail[it].y).toFloat() }), trailPaint)
 }
 
 private fun Vec.offset() = Offset(x.toFloat(), y.toFloat())
@@ -151,7 +174,7 @@ private fun DrawScope.drawSelection(editor: EditorState, color: Color, knob: Col
         drawPath(path, color, style = Stroke(width * density, pathEffect = effect))
     }
     val items = editor.selected
-    if (items.size > 1) for (e in items.take(200)) if (e.visible) outline(editor.transformOf(e).corners(), 1.25f)
+    if (items.size > 1 && !editor.isGroup) for (e in items.take(200)) if (e.visible) outline(editor.transformOf(e).corners(), 1.25f)
     val frame = editor.selectionCorners() ?: return
     val locked = items.all { it.locked }
     outline(frame, 2f, if (items.size > 1 || locked) PathEffect.dashPathEffect(floatArrayOf(8 * density, 6 * density)) else null)

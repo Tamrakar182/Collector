@@ -15,6 +15,8 @@ data class ImageInfo(val width: Int, val height: Int, val mime: String)
 
 data class Asset(val id: String, val width: Int, val height: Int, val isNew: Boolean)
 
+class StagedAsset(val id: String, val path: Path, val info: ImageInfo)
+
 class AssetStore(
     private val db: CollectorDatabase,
     private val files: FileSystem,
@@ -68,6 +70,25 @@ class AssetStore(
             return Asset(id, info.width, info.height, isNew = true)
         } finally {
             files.delete(temp, mustExist = false)
+        }
+    }
+
+    fun <T> adopt(staged: List<StagedAsset>, commit: () -> T): T {
+        val moved = ArrayList<String>()
+        try {
+            return db.transactionWithResult {
+                for (asset in staged) {
+                    if (!files.exists(original(asset.id))) {
+                        moved += asset.id
+                        files.atomicMove(asset.path, original(asset.id))
+                    }
+                    q.insertAsset(asset.id, asset.info.mime, asset.info.width.toLong(), asset.info.height.toLong(), files.metadata(original(asset.id)).size ?: 0, now())
+                }
+                commit()
+            }
+        } catch (e: Throwable) {
+            for (id in moved) if (q.asset(id).executeAsOneOrNull() == null) files.delete(original(id), mustExist = false)
+            throw e
         }
     }
 

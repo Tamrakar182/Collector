@@ -48,9 +48,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.analytics.Level
 import np.com.manjultamrakar.collector.analytics.StoredEvent
 import np.com.manjultamrakar.collector.analytics.track
@@ -114,6 +114,15 @@ fun SettingsScreen() {
                 Tile({ graph.state.show(Screen.Diagnostics) }) {
                     Text("View the log", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
+                }
+            }
+            if (graph.state.sharing.canLink) {
+                SectionLabel("Sharing")
+                Group {
+                    Tile({ graph.state.show(Screen.Links) }) {
+                        Text("Shared links", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
+                    }
                 }
             }
             SectionLabel("Storage")

@@ -1,0 +1,8 @@
+ALTER TABLE link ADD COLUMN edits INTEGER NOT NULL DEFAULT 0;
+
+CREATE TABLE membership (
+    document_id TEXT NOT NULL PRIMARY KEY REFERENCES document(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    server TEXT NOT NULL,
+    secret TEXT NOT NULL
+);

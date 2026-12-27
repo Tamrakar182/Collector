@@ -12,19 +12,29 @@ val models = listOf(
 val skia = Entry("bundled:skia", "Skia", "Google", "https://skia.org", "licenses/Skia-BSD.txt")
 val insideSkia = Entry("bundled:skia-third-party", "Inside Skia", "Libraries compiled into Skia", "", "licenses/Skia-third-party.txt")
 
+val web = listOf(
+    Entry("npm:sqlite-wasm", "SQLite Wasm", "The SQLite authors, Thomas Steiner", "https://github.com/sqlite/sqlite-wasm", "licenses/Apache-2.0.txt"),
+    Entry("npm:noble-ciphers", "noble-ciphers", "Paul Miller", "https://github.com/paulmillr/noble-ciphers", "licenses/noble-ciphers-MIT.txt"),
+    Entry("npm:fflate", "fflate", "Arjun Barrett", "https://github.com/101arrowz/fflate", "licenses/fflate-MIT.txt"),
+)
+
 val ownTexts = mapOf(
     "com.github.ajalt.colormath:colormath" to "licenses/colormath-MIT.txt",
     "com.materialkolor:material-kolor" to "licenses/MaterialKolor-MIT.txt",
     "com.materialkolor:material-color-utilities" to "licenses/MaterialKolor-MIT.txt",
     "com.google.protobuf:protobuf-javalite" to "licenses/protobuf-BSD.txt",
+    "io.github.alexzhirkevich:qrose-encoder-core" to "licenses/qrose-MIT.txt",
+    "io.github.alexzhirkevich:qrose-encoder-matrix" to "licenses/qrose-MIT.txt",
     "org.checkerframework:checker-compat-qual" to "licenses/checker-qual-MIT.txt",
     "org.codehaus.mojo:animal-sniffer-annotations" to "licenses/animal-sniffer-MIT.txt",
 )
 
 val notOnIos = Regex(
     "androidx\\.(activity|arch|autofill|concurrent|core|customview|emoji2|interpolator|profileinstaller|startup|tracing|versionedparcelable|window)[.:].*" +
-        "|.*[:-]android(-driver)?|com\\.google\\.guava:.*|androidx\\.sqlite:.*|.*:kotlinx-browser",
+        "|.*[:-]android(-driver)?|com\\.google\\.guava:.*|androidx\\.sqlite:.*|.*:kotlinx-browser|.*-wasm-js",
 )
+
+val notOnWeb = Regex(notOnIos.pattern.removeSuffix("|.*:kotlinx-browser|.*-wasm-js") + "|.*:ui-uikit|dev\\.whyoleg\\..*|com\\.squareup\\.okhttp3:.*|.*sqliter.*|.*:native-driver.*")
 
 fun titleOf(text: String) = when {
     "includes the libraries below" in text -> "Various"
@@ -67,5 +77,6 @@ tasks.register("updateLicences") {
         fun list(platform: String) = file("composeApp/src/${platform}Main/composeResources/files/libraries.json")
         write(found("androidApp"), list("android"), listOf(app, font) + models, null)
         write(found("composeApp"), list("ios"), listOf(app, font, skia, insideSkia), notOnIos)
+        write(found("composeApp"), list("wasmJs"), listOf(app, font, skia, insideSkia) + web, notOnWeb)
     }
 }

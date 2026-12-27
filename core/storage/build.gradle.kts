@@ -14,12 +14,15 @@ kotlin {
     }
     iosArm64()
     iosSimulatorArm64()
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs { browser() }
 
     compilerOptions { freeCompilerArgs.add("-Xexpect-actual-classes") }
 
     sourceSets {
         commonMain.dependencies {
             api(projects.core.model)
+            api(projects.core.sync)
             api(projects.core.analytics)
             api(libs.okio)
             implementation(libs.sqldelight.runtime)
@@ -27,6 +30,10 @@ kotlin {
         androidMain.dependencies { implementation(libs.sqldelight.android) }
         iosMain.dependencies { implementation(libs.sqldelight.native) }
         jvmMain.dependencies { implementation(libs.sqldelight.jvm) }
+        wasmJsMain.dependencies {
+            implementation(projects.core.web)
+            npm("@sqlite.org/sqlite-wasm", libs.versions.sqliteWasm.get())
+        }
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)

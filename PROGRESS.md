@@ -1,6 +1,7 @@
 # Progress
 
-Last updated 2026-12-25. Phases follow the product brief; this file separates what was tested from what was not.
+Last updated 2026-12-27. Phases follow the product brief and are listed in
+[docs/ROADMAP.md](docs/ROADMAP.md); this file separates what was tested from what was not.
 
 ## Done: Phase 0 and Phase 1 (Android)
 
@@ -26,7 +27,6 @@ on-device diagnostics.
 - Any physical phone, 120 Hz, haptics, TalkBack.
 - Choosing several photos in the system picker: single picks were tested; bulk import used the debug hook, which joins
   the same code just after the picker.
-- Database migrations: only schema version 1 exists. `schemas/1.db` is the baseline the first migration is checked against.
 
 ## Known gaps in Phase 1
 - No viewport bookmarks, minimap, align or distribute, or custom seed colours.
@@ -75,12 +75,14 @@ builds, and an iOS build run by hand, with checks on permissions and the licence
 - Android 17 emulator, minified release: the About section, the licence list, and opening licence texts.
 - Release signing with a throwaway key.
 - Cutting a subject out of a photo in that same release build.
+- On GitHub, CI passes on `main`, and the Release workflow has built, signed with the release key and published 0.2.0,
+  0.3.0 and 0.4.0.
 - iOS builds for the simulator with CI's command, and the app contains its licence list and privacy manifest.
 
 ### Not verified
-- The GitHub workflows, which have only been linted; they first run after a push.
+- The iOS workflow (`ios.yml`), which has never been started on GitHub.
 - The licence screen on iOS has not been opened; the app was only launched.
-- App Store submission. There is no Apple team, and no release key exists yet.
+- App Store submission. There is no Apple team.
 
 ## Done: exporting one piece
 
@@ -103,6 +105,121 @@ sheet, which also saves to Photos. PNG when anything is transparent, otherwise J
 - One piece at a time: no export of several pieces or of a whole collection. Stickers have at most 1280 px of detail (1600 unstyled);
   larger canvases enlarge them.
 
-## Next: Phase 3
-Text, drawing, sticky notes, shapes, tape, frames and grouping. The brief's photo adjustments (crop, flip, rounded corners,
-captions, colour) belong here too.
+## In progress: Phase 3
+
+Built: text, sticky notes, pen, highlighter, eraser, shapes, arrows and lines that stay attached, tape, links and groups.
+
+### Verified
+- Unit tests: storage of every new type, stroke thinning, drawing gestures, attached lines, groups in random undo sessions, link addresses.
+- Android 17 emulator, debug: adding each of them, editing and restyling a note, moving and duplicating a group, erasing and undo, an
+  arrow following its piece before and after a force-kill, the library cover. The log rebuilt the same document each time.
+- Android 10 emulator, minified release: note, pen and arrow, and the cover. Links and attached arrows came later and were not in that build.
+- iOS: compiles.
+
+### Measured (Android 17 emulator, debug build)
+- 700 pen strokes on screen, panning: median frame 16 ms, 101 ms before small pieces were cached.
+- About 2,700 mixed pieces on screen: median 38 to 53 ms, while other builds were running.
+
+### Not verified
+- Drawing by hand on a phone, a stylus, and the tools on iOS. Opening a link in a browser. Two-finger panning while drawing has unit tests only.
+
+### Left in Phase 3
+- Photo adjustments: crop, flip, rounded corners, frames, captions, colour. Checklists in notes, lasso selection, labels on lines,
+  bent-at-right-angles connectors, pressure, letter and line spacing.
+
+## Done: portable sharing (Phase 6)
+
+"Share" in a collection's menu makes a `.collector` file, with original photos and history as options. "Open a Collector file" in the library's
+add menu, or opening or sharing the file from another app, adds an editable copy. The format is in `docs/DOCUMENT_FORMAT.md`.
+
+### Verified
+- Unit tests: round trips of every type, groups, order, look and history, what is left out, and refusing damaged and hostile files.
+- Android 17 emulator, debug: export by default and with history, opening by intent, and trimming a sticker that came without its photo.
+  A JPEG with a made-up location came out without it, still upright; a GIF was redrawn.
+- Android 17 emulator, minified release: export, import with the file picker, from Files, and shared between the debug and release apps in both directions; undo of an
+  imported history; refusing a cut-off file and a file that isn't Collector's.
+- iPhone simulator: opening a file made on Android, and refusing a cut-off one.
+
+### Not verified
+- Any physical phone. Sending through mail or chat apps, which may rename the file or change its type.
+- On iOS: exporting, the share sheet and the file picker. They compile.
+- HEIC photos, very large collections, a full disk, and cancelling halfway.
+
+### Known gaps
+- Import takes about twice the file's size in free space while it runs.
+- If the app is killed at the moment an import is saved, a picture file can stay behind unused.
+- Files with the general type `application/octet-stream` also offer Collector, because many apps send `.collector` files that way.
+
+## Done: sharing by link (Phases 7 and 8)
+
+Share > Link uploads an encrypted copy and shows a QR code; the link opens in a browser or with "Open a link" in the library's add menu.
+Settings > Shared links lists them, to copy or turn off. All of it is hidden while `collector.server` is empty. The server and
+web page are in `backend/`, online since 2026-12-27 and not yet in a released version.
+
+### Verified, upgrading from 0.4.0
+- Android 17 emulator, debug builds: a 0.4.0 collection opens unchanged, its log still rebuilds it, and undo reaches steps made before.
+
+### Verified, against the live server
+- Android 17 emulator, minified release: open a link, make one, turn it off. That link opened in Chrome.
+- Refusing a stranger's request to delete. The domain's rate limiting rule blocked after about 100 requests in 10 seconds.
+
+### Verified, against the server running locally
+- Server tests: upload, publish, revoke, expiry, owner checks, wrong sizes, limits per visitor and in total.
+- App tests: retries, a lost answer, cancelling, refusals. The browser, JVM and iOS produce the same encrypted bytes.
+- Android 17 emulator, debug: make a link with a styled sticker, a 12 MP photo's cutout and 80 other pieces; read its QR code with macOS; open it
+  in Chrome and in the app; turn it off; being offline. Minified release with plain HTTP allowed for the test: open a link, make one, cut out a photo.
+- Chrome: every type of piece, dragging, wheel and pinch zoom, saving a copy, a phone-sized window, and incomplete, wrong and expired links.
+- iOS simulator: uploading, downloading and turning off through the real network code, in a test. The app builds.
+- MediaPipe can't send its statistics when the app has network access: its uploader is no longer registered.
+
+### Not verified
+- Cloudflare's daily limits, expiry on the live server, and many people at once.
+- Safari and Firefox, physical phones, slow or changing networks, the link screens on iOS, a collection near 50 MiB.
+- The upgrade from 0.4.0 on a physical phone or on iOS.
+
+### Known gaps
+- On iOS a tapped link opens the browser: it needs an Apple Developer team and an `apple-app-site-association` file.
+- On Android a tapped link opens the app only in builds signed with the release key. Tested with verification set by hand.
+- The web page uses its own paper colour when a collection has none chosen; in the app it follows the theme.
+- The upload stops if the app is closed.
+
+## Editing together in the app (Phase 10)
+
+More > Edit together, or Share > Together, makes a shared canvas; others paste its link under "Open a link". The badge at the top opens the
+people, the link and Stop sharing or Leave.
+
+Checked, against a local server:
+
+- Two Android 17 emulators, debug: invite, join, photos both ways, undo that leaves the other person's work alone, edits made while the server
+  was down and after a forced stop, leaving right after an edit, someone else's selection, ending the share and keeping a copy.
+- Unit tests for the checks on received edits, leaving and joining in storage, and who is here.
+- The iOS app builds.
+
+Not checked: real phones, iOS screens, two versions of the app in one canvas, many people at once, a full room in the app, Cloudflare's cost of presence.
+
+## Done: the web app
+
+The app itself in a browser, at `/app/` on the links server. Deployed on 27 December 2026. How it stores things is in `docs/ARCHITECTURE.md`.
+
+### Verified, headless Chrome on macOS against the server running locally, production build
+- Creating a collection, importing a turned JPEG and a transparent PNG, text with Devanagari and an emoji, moving a piece; all there after a reload.
+- Exporting a piece, a `.collector` file out and in again, making a link, opening it in the viewer and with "Open a link".
+- Undo, wheel panning and zooming, browser back and Escape, a phone-sized window.
+- A second tab waits and opens once the first is gone. A full disk, simulated, shows a warning until saving works again.
+- The core tests, including saved data over three visits and the same encrypted bytes as the other platforms.
+- A room with two people editing and one watching: 120 edits in the same order for all, in a one-off test. A wrong key and a deleted room are told apart.
+
+### Verified, editing together
+- Two browsers and an Android 17 emulator on one canvas, against a local server: pieces, a photo and names arrive everywhere.
+- A piece deleted while the server was down reached the others after the page was left and opened again.
+- On the live server, two browsers: inviting, joining, editing, reloading and Stop sharing.
+
+### Not verified
+- Safari, Firefox, a real phone's browser, a touch screen, a screen reader, very large collections, and a disk that is really full.
+- The font route's cache on Cloudflare.
+
+### Known gaps
+- No automatic cutouts and no camera. HEIC photos can't be opened.
+- Everything runs on one thread, so large photos and exports freeze the page for a moment.
+- Safari deletes a site's data after about seven days of use without a visit to it, unless it agrees to keep it.
+- Sharing a file says "Share" but downloads it.

@@ -1,8 +1,8 @@
 package np.com.manjultamrakar.collector.imaging
 
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
+import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.analytics.Analytics
 import np.com.manjultamrakar.collector.analytics.Level
 import np.com.manjultamrakar.collector.analytics.error
@@ -56,6 +56,8 @@ class PhotoImporter(
         if (thumbnails) thumbnails(asset)
         asset
     }
+
+    suspend fun prepare(assets: List<Asset>) = assets.forEach { withContext(dispatcher) { thumbnails(it) } }
 
     private fun thumbnails(asset: Asset) {
         for (level in ImageCache.LAST_THUMBNAIL downTo 0) {

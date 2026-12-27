@@ -6,6 +6,7 @@ enum class Handle { SCALE, ROTATE }
 
 sealed interface Target {
     data object Empty : Target
+    data object Surface : Target
     data class Element(val id: String, val movable: Boolean) : Target
 
     data class Grip(val handle: Handle, val center: Vec) : Target
@@ -27,6 +28,11 @@ sealed interface Gesture {
     data class Transform(val pan: Vec, val centroid: Vec, val zoom: Double, val rotation: Double) : Gesture
     data object TransformEnd : Gesture
     data object TransformCancel : Gesture
+
+    data class StrokeStart(val at: Vec) : Gesture
+    data class Stroke(val at: Vec) : Gesture
+    data object StrokeEnd : Gesture
+    data object StrokeCancel : Gesture
 }
 
 class GestureMachine(
@@ -34,7 +40,7 @@ class GestureMachine(
     private val hit: (Vec) -> Target,
     private val emit: (Gesture) -> Unit,
 ) {
-    private enum class Mode { IDLE, PRESSED, CAMERA, TRANSFORM, GRIP, SPENT }
+    private enum class Mode { IDLE, PRESSED, CAMERA, TRANSFORM, GRIP, STROKE, SPENT }
 
     private var mode = Mode.IDLE
     private var target: Target = Target.Empty
@@ -47,7 +53,7 @@ class GestureMachine(
     private val trail = ArrayDeque<Pair<Long, Vec>>()
     private var travelled = Vec.Zero
 
-    val deadline: Long? get() = if (mode == Mode.PRESSED && peak == 1) startedAt + LONG_PRESS_MS else null
+    val deadline: Long? get() = if (mode == Mode.PRESSED && peak == 1 && target != Target.Surface) startedAt + LONG_PRESS_MS else null
 
     val isIdle get() = mode == Mode.IDLE
 
@@ -71,10 +77,22 @@ class GestureMachine(
                     peak = pointers.size
                     if (peak == 2 && !target.isMovable) hit(pointers.last().position).let { if (it.isMovable) target = it }
                 }
-                if (pointers.any { (it.position - origins.getValue(it.id)).length > slop }) begin(pointers)
+                val reach = if (target == Target.Surface && pointers.size == 1) slop * STROKE_SLOP else slop
+                if (pointers.any { (it.position - origins.getValue(it.id)).length > reach }) begin(pointers)
+            }
+            Mode.STROKE -> if (pointers.size > 1) {
+                if (time - startedAt <= SECOND_FINGER_MS) {
+                    emit(Gesture.StrokeCancel)
+                    emit(Gesture.PanStart)
+                    mode = Mode.CAMERA
+                } else {
+                    emit(Gesture.StrokeEnd)
+                    mode = Mode.SPENT
+                }
             }
             else -> Unit
         }
+        if (mode == Mode.STROKE) pointers.first().let { p -> if (previous.none { it == p }) emit(Gesture.Stroke(p.position)) }
         if (mode == Mode.CAMERA || mode == Mode.TRANSFORM || mode == Mode.GRIP) advance(time, pointers)
         previous = pointers
         origins.keys.retainAll(pointers.mapTo(HashSet()) { it.id })
@@ -91,6 +109,7 @@ class GestureMachine(
         when (mode) {
             Mode.CAMERA -> emit(Gesture.PanEnd(Vec.Zero))
             Mode.TRANSFORM, Mode.GRIP -> emit(Gesture.TransformCancel)
+            Mode.STROKE -> emit(Gesture.StrokeCancel)
             else -> Unit
         }
         reset()
@@ -102,10 +121,17 @@ class GestureMachine(
         val t = target
         mode = when {
             t is Target.Grip && pointers.size == 1 -> Mode.GRIP
+            t is Target.Surface && pointers.size == 1 -> Mode.STROKE
             t.isMovable -> Mode.TRANSFORM
             else -> Mode.CAMERA
         }
-        emit(if (mode == Mode.CAMERA) Gesture.PanStart else Gesture.TransformStart)
+        emit(
+            when (mode) {
+                Mode.CAMERA -> Gesture.PanStart
+                Mode.STROKE -> Gesture.StrokeStart(origins.getValue(pointers.first().id))
+                else -> Gesture.TransformStart
+            },
+        )
         previous = pointers.map { Pointer(it.id, origins.getValue(it.id)) }
     }
 
@@ -154,6 +180,7 @@ class GestureMachine(
             Mode.PRESSED -> tap(time)
             Mode.CAMERA -> emit(Gesture.PanEnd(velocity(time)))
             Mode.TRANSFORM, Mode.GRIP -> emit(Gesture.TransformEnd)
+            Mode.STROKE -> emit(Gesture.StrokeEnd)
             else -> Unit
         }
         reset()
@@ -164,7 +191,7 @@ class GestureMachine(
         when {
             peak == 2 -> if (time - startedAt <= TWO_FINGER_TAP_MS) emit(Gesture.TwoFingerTap)
             peak > 2 -> Unit
-            time - lastTapAt <= DOUBLE_TAP_MS && (at - lastTap).length <= slop * 4 -> {
+            target != Target.Surface && time - lastTapAt <= DOUBLE_TAP_MS && (at - lastTap).length <= slop * 4 -> {
                 lastTapAt = Long.MIN_VALUE / 2
                 emit(Gesture.DoubleTap(at, target))
             }
@@ -203,5 +230,7 @@ class GestureMachine(
         const val DOUBLE_TAP_MS = 280L
         const val TWO_FINGER_TAP_MS = 260L
         const val VELOCITY_MS = 90L
+        const val SECOND_FINGER_MS = 220L
+        const val STROKE_SLOP = .2
     }
 }

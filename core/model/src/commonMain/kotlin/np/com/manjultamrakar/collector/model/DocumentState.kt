@@ -39,6 +39,7 @@ object OperationReducer {
             }
             is ContentChanged -> patch(next, op, p.changes, { it.id }) { e, c -> e.copy(content = c.after) }
             is LayersChanged -> patch(next, op, p.changes, { it.id }) { e, c -> e.copy(z = c.after) }
+            is GroupsChanged -> patch(next, op, p.changes, { it.id }) { e, c -> e.copy(groupId = c.after) }
             is AppearanceChanged -> Reduction(next.copy(appearance = p.after), emptySet(), emptySet())
             is DocumentRenamed -> Reduction(next.copy(title = p.after), emptySet(), emptySet())
         }

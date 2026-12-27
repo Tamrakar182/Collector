@@ -7,12 +7,12 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.analytics.error
 import np.com.manjultamrakar.collector.analytics.track
 import np.com.manjultamrakar.collector.app.AppGraph
@@ -33,6 +33,7 @@ class ExportState(private val graph: AppGraph, private val editor: EditorState, 
 
     val canSave = graph.services.saveImage != null
     val canShare = graph.services.shareFile != null
+    val downloads = graph.services.downloads
 
     var source by mutableStateOf<ExportSource?>(null)
         private set

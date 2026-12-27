@@ -39,6 +39,8 @@ sealed interface OperationPayload {
     fun inverse(): OperationPayload
 
     val kind: String
+
+    val isEmpty: Boolean get() = elementIds.isEmpty()
 }
 
 @Serializable
@@ -119,10 +121,22 @@ data class LayersChanged(val changes: List<LayerChange>) : OperationPayload {
 }
 
 @Serializable
+data class GroupChange(val id: String, val before: String?, val after: String?)
+
+@Serializable
+@SerialName("grouped")
+data class GroupsChanged(val changes: List<GroupChange>) : OperationPayload {
+    override val elementIds get() = changes.map { it.id }
+    override fun inverse() = GroupsChanged(changes.map { GroupChange(it.id, it.after, it.before) })
+    override val kind get() = "groups_changed"
+}
+
+@Serializable
 @SerialName("appearance")
 data class AppearanceChanged(val before: DocumentAppearance, val after: DocumentAppearance) : OperationPayload {
     override val elementIds get() = emptyList<String>()
     override fun inverse() = AppearanceChanged(after, before)
+    override val isEmpty get() = before == after
     override val kind get() = "appearance_changed"
 }
 
@@ -131,6 +145,7 @@ data class AppearanceChanged(val before: DocumentAppearance, val after: Document
 data class DocumentRenamed(val before: String, val after: String) : OperationPayload {
     override val elementIds get() = emptyList<String>()
     override fun inverse() = DocumentRenamed(after, before)
+    override val isEmpty get() = before == after
     override val kind get() = "document_renamed"
 }
 

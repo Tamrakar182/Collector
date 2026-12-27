@@ -42,6 +42,7 @@ Without it, release builds are signed with the debug key: fine for testing, neve
 
 ## Stores
 
-- **Google Play:** upload the `.aab`. The privacy policy is `PRIVACY.md`; for Data safety, the app collects and shares
-  nothing.
+- **Google Play:** upload the `.aab`. Google signs it again with its own key, so add the SHA-256 fingerprint under
+  Test and release > App integrity to `backend/viewer/public/.well-known/assetlinks.json`, or links open the browser instead of the app. The privacy policy is `PRIVACY.md`; for Data safety, the app collects and shares
+  nothing while `collector.server` is empty. With links on, answer again: people can upload encrypted copies.
 - **App Store:** not set up. It needs an Apple Developer team in Xcode, and automatic cutouts tested on an iPhone.

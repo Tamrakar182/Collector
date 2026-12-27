@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.AddPhotoAlternate
@@ -35,6 +36,10 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CenterFocusStrong
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ContentCut
+import androidx.compose.material.icons.rounded.Draw
+import androidx.compose.material.icons.rounded.Group
+import androidx.compose.material.icons.rounded.GroupWork
+import androidx.compose.material.icons.rounded.Workspaces
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Home
@@ -74,6 +79,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -89,7 +95,8 @@ import np.com.manjultamrakar.collector.design.SpringWeightText
 import np.com.manjultamrakar.collector.library.RenameDialog
 import kotlinx.coroutines.delay
 
-private enum class Sheet { LAYERS, APPEARANCE, STYLE }
+private enum class Sheet { LAYERS, APPEARANCE, STYLE, LIVE }
+private enum class Bar { MAIN, CREATE, SELECTION }
 
 @Composable
 fun EditorScreen(editor: EditorState, shared: SharedTransitionScope, visibility: AnimatedVisibilityScope) {
@@ -101,6 +108,7 @@ fun EditorScreen(editor: EditorState, shared: SharedTransitionScope, visibility:
 
     PlatformBackHandler {
         when {
+            editor.tools.back() -> Unit
             editor.selection.isNotEmpty() || editor.multiSelect -> { editor.select(emptySet()); if (editor.multiSelect) editor.toggleMultiSelect() }
             else -> graph.state.show(Screen.Library)
         }
@@ -114,7 +122,8 @@ fun EditorScreen(editor: EditorState, shared: SharedTransitionScope, visibility:
                     .sharedBounds(rememberSharedContentState("collection-${editor.document.id}"), visibility, clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(32.dp))),
             ) {
                 CanvasView(editor, Modifier.fillMaxSize())
-                if (editor.document.elements.isEmpty() && editor.importing == null) EmptyHint(Modifier.align(Alignment.Center), picker)
+                editor.live?.let { PeopleOverlay(editor, it) }
+                if (editor.document.elements.isEmpty() && editor.importing == null && !editor.tools.open) EmptyHint(Modifier.align(Alignment.Center), picker)
 
                 Box(Modifier.fillMaxSize().safeDrawingPadding()) {
                     AnimatedVisibility(
@@ -129,13 +138,22 @@ fun EditorScreen(editor: EditorState, shared: SharedTransitionScope, visibility:
                         exit = slideOutVertically(motion.defaultSpatialSpec()) { it * 2 } + fadeOut(motion.fastEffectsSpec()),
                     ) {
                         AnimatedContent(
-                            editor.selection.isNotEmpty(),
+                            if (editor.selection.isNotEmpty()) Bar.SELECTION else if (editor.tools.open) Bar.CREATE else Bar.MAIN,
                             transitionSpec = {
                                 (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.defaultSpatialSpec(), .8f)) togetherWith
                                     (fadeOut(motion.fastEffectsSpec()) + scaleOut(motion.defaultSpatialSpec(), .8f))
                             },
                             contentAlignment = Alignment.Center,
-                        ) { selecting -> if (selecting) SelectionBar(editor) { sheet = Sheet.STYLE } else MainBar(editor, picker, camera) { sheet = it } }
+                        ) { bar ->
+                            when (bar) {
+                                Bar.SELECTION -> SelectionBar(editor) { sheet = Sheet.STYLE }
+                                Bar.CREATE -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    ToolOptions(editor)
+                                    CreateBar(editor)
+                                }
+                                Bar.MAIN -> MainBar(editor, picker, camera) { sheet = it }
+                            }
+                        }
                     }
                     ZoomBadge(editor, Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp))
                     editor.importing?.let { ImportBadge(it, Modifier.align(Alignment.TopCenter).padding(top = 76.dp)) }
@@ -155,12 +173,17 @@ fun EditorScreen(editor: EditorState, shared: SharedTransitionScope, visibility:
                     editor.exporting,
                     transitionSpec = { (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.defaultSpatialSpec(), .92f)) togetherWith fadeOut(motion.fastEffectsSpec()) },
                 ) { if (it != null) ExportScreen(editor, it) }
+                AnimatedContent(
+                    editor.tools.writing,
+                    transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
+                ) { if (it != null) WritingScreen(editor, it) }
             }
         }
         when (sheet) {
             Sheet.LAYERS -> LayersSheet(editor) { sheet = null }
             Sheet.APPEARANCE -> AppearanceSheet(editor) { sheet = null }
             Sheet.STYLE -> StyleSheet(editor) { sheet = null }
+            Sheet.LIVE -> editor.live?.let { LiveSheet(editor, it) { sheet = null } }
             null -> Unit
         }
         if (editor.inspecting) InspectorSheet(editor) { editor.inspecting = false }
@@ -185,6 +208,7 @@ private fun TopBar(editor: EditorState, onRename: () -> Unit, open: (Sheet) -> U
                 )
             }
         } }
+        editor.live?.let { LiveBadge(it) { open(Sheet.LIVE) } }
         Surface(shape = pill, color = container, shadowElevation = 2.dp) {
             Row {
                 MorphIconButton(Icons.AutoMirrored.Rounded.Undo, "Undo", { editor.undo() }, enabled = editor.canUndo)
@@ -192,6 +216,11 @@ private fun TopBar(editor: EditorState, onRename: () -> Unit, open: (Sheet) -> U
                 Box {
                     MorphIconButton(Icons.Rounded.MoreVert, "More", { menu = true })
                     DropdownMenu(menu, { menu = false }, shape = RoundedCornerShape(24.dp)) {
+                        val sharing = graph.state.sharing
+                        if (sharing.canLink) Entry(if (editor.live == null) "Edit together" else "People and link", Icons.Rounded.Group) {
+                            menu = false
+                            if (editor.live == null) sharing.start(editor.document.id, together = true) else open(Sheet.LIVE)
+                        }
                         Entry("Rename", Icons.Rounded.Edit) { menu = false; onRename() }
                         Entry("Colours and background", Icons.Rounded.Palette) { menu = false; open(Sheet.APPEARANCE) }
                         Entry("Layers", Icons.Rounded.Layers) { menu = false; open(Sheet.LAYERS) }
@@ -220,7 +249,7 @@ private fun MainBar(editor: EditorState, picker: (() -> Unit)?, camera: (() -> U
         IconToggleButton(editor.multiSelect, { editor.toggleMultiSelect() }, IconButtonDefaults.toggleableShapes(), colors = IconButtonDefaults.filledIconToggleButtonColors(containerColor = androidx.compose.ui.graphics.Color.Transparent)) {
             Icon(Icons.Rounded.LibraryAddCheck, "Select several")
         }
-        MorphIconButton(Icons.Rounded.Layers, "Layers", { open(Sheet.LAYERS) })
+        MorphIconButton(Icons.Rounded.Draw, "Write and draw", { editor.tools.show() })
         if (picker != null) {
             FilledIconButton(picker, IconButtonDefaults.shapes(), Modifier.padding(horizontal = 4.dp).size(72.dp, 52.dp)) {
                 Icon(Icons.Rounded.AddPhotoAlternate, "Add photos", Modifier.size(28.dp))
@@ -234,6 +263,7 @@ private fun MainBar(editor: EditorState, picker: (() -> Unit)?, camera: (() -> U
 
 @Composable
 private fun SelectionBar(editor: EditorState, onStyle: () -> Unit) {
+    val graph = LocalGraph.current
     val items = editor.selected
     val locked = items.isNotEmpty() && items.all { it.locked }
     HorizontalFloatingToolbar(
@@ -245,12 +275,21 @@ private fun SelectionBar(editor: EditorState, onStyle: () -> Unit) {
         items.singleOrNull()?.takeIf(editor::canCut)?.let {
             MorphIconButton(Icons.Rounded.ContentCut, if (editor.sticker(it) == null) "Cut out" else "Edit cutout", { editor.startCutout() })
         }
-        if (items.any { !it.locked && editor.sticker(it) != null }) MorphIconButton(Icons.Rounded.AutoAwesome, "Style", onStyle)
+        items.singleOrNull()?.takeIf(editor.tools::canWrite)?.let { MorphIconButton(Icons.Rounded.Edit, "Edit text", { editor.tools.edit(it) }) }
+        items.singleOrNull()?.let(editor.tools::linkOf)?.let { link ->
+            val browser = LocalUriHandler.current
+            MorphIconButton(Icons.AutoMirrored.Rounded.OpenInNew, "Open ${link.host}", {
+                editor.tools.opened()
+                try { browser.openUri(link.url) } catch (_: IllegalArgumentException) { graph.state.say("Nothing on this device can open that link") }
+            })
+        }
+        if (items.any(editor::canStyle)) MorphIconButton(Icons.Rounded.AutoAwesome, "Style", onStyle)
         MorphIconButton(Icons.Rounded.ContentCopy, "Duplicate", { editor.duplicate() })
         MorphIconButton(Icons.Rounded.VerticalAlignTop, "Bring to front", { editor.moveLayer(LayerMove.FRONT) })
         MorphIconButton(Icons.Rounded.VerticalAlignBottom, "Send to back", { editor.moveLayer(LayerMove.BACK) })
-        if (editor.multiSelect || locked) MorphIconButton(if (locked) Icons.Rounded.Lock else Icons.Rounded.LockOpen, if (locked) "Unlock" else "Lock", { editor.toggleLock() })
-        if (!editor.multiSelect) MorphIconButton(Icons.Rounded.Tune, "Adjust", { editor.inspecting = true })
+        if (items.size > 1) MorphIconButton(if (editor.isGroup) Icons.Rounded.Workspaces else Icons.Rounded.GroupWork, if (editor.isGroup) "Ungroup" else "Group", { editor.toggleGroup() })
+        if (locked) MorphIconButton(if (locked) Icons.Rounded.Lock else Icons.Rounded.LockOpen, if (locked) "Unlock" else "Lock", { editor.toggleLock() })
+        if (items.size == 1 && !editor.multiSelect) MorphIconButton(Icons.Rounded.Tune, "Adjust", { editor.inspecting = true })
         MorphIconButton(Icons.Rounded.Delete, "Delete", { editor.delete() }, enabled = !locked)
     }
 }
@@ -268,6 +307,8 @@ private fun ContextMenu(editor: EditorState, picker: (() -> Unit)?, onStyle: () 
                     Entry(if (sticker) "Edit cutout" else "Cut out", Icons.Rounded.ContentCut) { close(); editor.startCutout() }
                     if (sticker) Entry("Style", Icons.Rounded.AutoAwesome) { close(); onStyle() }
                 }
+                if (editor.selected.any(editor::canStyle) && editor.selected.none { editor.sticker(it) != null }) Entry("Style", Icons.Rounded.AutoAwesome) { close(); onStyle() }
+                if (editor.selected.size > 1) Entry(if (editor.isGroup) "Ungroup" else "Group", Icons.Rounded.GroupWork) { close(); editor.toggleGroup() }
                 Entry("Duplicate", Icons.Rounded.ContentCopy) { close(); editor.duplicate() }
                 Entry("Bring forward", Icons.Rounded.VerticalAlignTop) { close(); editor.moveLayer(LayerMove.FORWARD) }
                 Entry("Send backward", Icons.Rounded.VerticalAlignBottom) { close(); editor.moveLayer(LayerMove.BACKWARD) }

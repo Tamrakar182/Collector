@@ -425,6 +425,14 @@
             "licence": "licenses/MaterialKolor-MIT.txt"
         },
         {
+            "id": "com.squareup.okhttp3:okhttp",
+            "name": "okhttp",
+            "version": "5.5.1",
+            "by": "Square, Inc.",
+            "url": "https://lysine.dev/okhttp/",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
             "id": "com.squareup.okio:okio",
             "name": "okio",
             "version": "3.19.0",
@@ -439,6 +447,86 @@
             "by": "Drew Hamilton",
             "url": "https://github.com/drewhamilton/Poko",
             "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-bigint",
+            "name": "cryptography-bigint",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-core",
+            "name": "cryptography-core",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-provider-base",
+            "name": "cryptography-provider-base",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-provider-cryptokit",
+            "name": "cryptography-provider-cryptokit",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-random",
+            "name": "cryptography-random",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-serialization-asn1",
+            "name": "cryptography-serialization-asn1",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-serialization-asn1-modules",
+            "name": "cryptography-serialization-asn1-modules",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "dev.whyoleg.cryptography:cryptography-serialization-pem",
+            "name": "cryptography-serialization-pem",
+            "version": "0.6.0",
+            "by": "Oleg Yukhnevich",
+            "url": "https://github.com/whyoleg/cryptography-kotlin",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "io.github.alexzhirkevich:qrose-encoder-core",
+            "name": "QRose",
+            "version": "1.3.1",
+            "by": "Alexander Zhirkevich",
+            "url": "https://github.com/alexzhirkevich/qrose",
+            "licence": "licenses/qrose-MIT.txt"
+        },
+        {
+            "id": "io.github.alexzhirkevich:qrose-encoder-matrix",
+            "name": "QRose",
+            "version": "1.3.1",
+            "by": "Alexander Zhirkevich",
+            "url": "https://github.com/alexzhirkevich/qrose",
+            "licence": "licenses/qrose-MIT.txt"
         },
         {
             "id": "org.jetbrains.androidx.graphics:graphics-shapes",
@@ -715,7 +803,7 @@
         {
             "id": "org.jetbrains.kotlinx:atomicfu",
             "name": "atomicfu",
-            "version": "0.28.0",
+            "version": "0.32.1",
             "by": "JetBrains Team",
             "url": "https://github.com/Kotlin/kotlinx.atomicfu",
             "licence": "licenses/Apache-2.0.txt"
@@ -742,6 +830,22 @@
             "version": "0.7.1",
             "by": "JetBrains Team",
             "url": "https://github.com/Kotlin/kotlinx-datetime",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-io-bytestring",
+            "name": "kotlinx-io-bytestring",
+            "version": "0.9.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx-io",
+            "licence": "licenses/Apache-2.0.txt"
+        },
+        {
+            "id": "org.jetbrains.kotlinx:kotlinx-io-core",
+            "name": "kotlinx-io-core",
+            "version": "0.9.0",
+            "by": "JetBrains Team",
+            "url": "https://github.com/Kotlin/kotlinx-io",
             "licence": "licenses/Apache-2.0.txt"
         },
         {
@@ -821,6 +925,10 @@
         "licenses/colormath-MIT.txt": {
             "name": "MIT License",
             "text": "Copyright 2021 AJ Alt\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+        },
+        "licenses/qrose-MIT.txt": {
+            "name": "MIT License",
+            "text": "MIT License\n\nCopyright (c) 2023 Alexander Zhirkevich\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
         }
     }
 }

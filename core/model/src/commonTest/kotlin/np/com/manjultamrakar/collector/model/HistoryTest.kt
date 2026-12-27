@@ -70,7 +70,7 @@ class HistoryTest {
             val start = log.state.content()
             repeat(120) { step ->
                 val ids = log.state.elements.keys.toList()
-                when (random.nextInt(8)) {
+                when (random.nextInt(9)) {
                     0, 1 -> log.append(ElementsAdded(listOf(element("e$step", step.toDouble()))))
                     2 -> if (ids.isNotEmpty()) log.append(ElementsRemoved(listOf(log.state.elements.getValue(ids.random(random)))))
                     3 -> if (ids.isNotEmpty()) {
@@ -84,6 +84,10 @@ class HistoryTest {
                     5 -> log.append(AppearanceChanged(log.state.appearance, log.state.appearance.copy(background = random.nextLong(100))))
                     6 -> log.undo()
                     7 -> log.redo()
+                    8 -> if (ids.isNotEmpty()) {
+                        val e = log.state.elements.getValue(ids.random(random))
+                        log.append(GroupsChanged(listOf(GroupChange(e.id, e.groupId, if (e.groupId == null) "g$step" else null))))
+                    }
                 }
             }
             val json = log.ops.map { CollectorJson.encodeToString(CanvasOperation.serializer(), it) }

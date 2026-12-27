@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Collector</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/viewer.css">
+<script type="module" src="/viewer.js"></script>
+</head>
+<body data-state="loading">
+<main id="stage" tabindex="0" aria-label="Collection. Drag to move, pinch or use plus and minus to zoom."><div id="world"></div></main>
+<section id="waiting" aria-live="polite">
+<h1>Collector</h1>
+<p id="message">Opening the collection…</p>
+<progress id="progress" max="1" value="0" aria-label="Download"></progress>
+</section>
+<footer id="bar">
+<div><h1 id="title"></h1><p id="until"></p></div>
+<div class="tools">
+<button id="farther" type="button" aria-label="Zoom out">−</button>
+<button id="fit" type="button">Fit</button>
+<button id="closer" type="button" aria-label="Zoom in">+</button>
+<button id="save" type="button">Save a copy</button>
+<button id="edit" type="button" class="main">Edit a copy</button>
+</div>
+</footer>
+<noscript><p>This page needs JavaScript, because the collection is decrypted in your browser.</p></noscript>
+</body>
+</html>

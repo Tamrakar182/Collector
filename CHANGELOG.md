@@ -2,6 +2,20 @@
 
 The release workflow copies a version's section into its release notes.
 
+## Unreleased
+
+- Write and draw on the canvas: text, sticky notes, pen, highlighter and eraser, twelve shapes, arrows and lines, tape, and links.
+- Arrows drawn from one piece to another stay attached when you move either piece.
+- Group pieces so they select and move together. What you draw in one go is a group.
+- Share a whole collection as a `.collector` file, and open one from the library or another app. It arrives as an editable copy.
+  Hidden and deleted pieces and the photos behind your stickers are left out unless you include them. Photo locations are always
+  left out.
+- Edit a canvas together: invite people with a link or QR code, see who is there and what they've selected, and keep working offline.
+- Tapping a Collector link on Android opens it in the app.
+- Share a collection by link or QR code: an encrypted copy that opens in any browser for 1, 7 or 30 days or as long as it's used, and that you can turn off.
+- Collector on the web: the same canvas in a browser, with collections kept in that browser. Without automatic cutouts.
+- Move the canvas with a mouse wheel or trackpad; hold Ctrl to zoom.
+
 ## 0.4.0
 
 - The app ID is now `np.com.manjultamrakar.collector`. Android and iOS install it as a new app beside the old one, and it starts empty.

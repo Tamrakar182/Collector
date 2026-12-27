@@ -6,9 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.analytics.Analytics
 import np.com.manjultamrakar.collector.analytics.Level
 import np.com.manjultamrakar.collector.analytics.track
@@ -51,6 +51,11 @@ class ImageCache(
     val budget get() = services.imageCacheBytes
 
     fun beginFrame() { frame++ }
+
+    fun renew(assetId: String) {
+        for ((id, entry) in images) if (id.startsWith(assetId)) entry.failed.fill(false)
+        version++
+    }
 
     fun get(assetId: String, pixels: Float): ImageBitmap? {
         val want = levelFor(pixels)

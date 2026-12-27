@@ -94,7 +94,7 @@ private fun PreviewArea(state: ExportState, modifier: Modifier) = Box(modifier.p
 @Composable
 private fun Actions(state: ExportState) = Row(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(12.dp)) {
     val ready = state.source != null && state.frame != null && !state.busy
-    if (state.canShare) FilledTonalButton({ state.share() }, ButtonDefaults.shapes(), Modifier.weight(1f), ready) { Label(Icons.Rounded.IosShare, "Share") }
+    if (state.canShare) FilledTonalButton({ state.share() }, ButtonDefaults.shapes(), Modifier.weight(1f), ready) { if (state.downloads) Label(Icons.Rounded.SaveAlt, "Download") else Label(Icons.Rounded.IosShare, "Share") }
     if (state.canSave) Button({ state.save() }, ButtonDefaults.shapes(), Modifier.weight(1f), ready) { Label(Icons.Rounded.SaveAlt, "Save") }
 }
 

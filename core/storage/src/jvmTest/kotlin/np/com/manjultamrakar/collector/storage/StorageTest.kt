@@ -72,7 +72,7 @@ class StorageTest {
     @Test fun hugeOperationIsSplitAndRestored() {
         val id = store.create("Big", DocumentAppearance())
         val state = store.edit(store.open(id)!!.state, ElementsAdded(List(5_000) { photo("e$it") }))
-        val longest = db.collectorQueries.operationParts(id, 0).executeAsList()
+        val longest = db.collectorQueries.operationParts(id, 0, 0).executeAsList()
         assertTrue(longest.size > 1 && longest.all { it.data_.length <= DocumentStore.PART })
         restart()
         assertEquals(state, store.rebuild(id))
@@ -150,6 +150,19 @@ class StorageTest {
         for (kept in listOf(source, mask, old, new)) assertTrue(FileSystem.SYSTEM.exists(assets.original(kept)))
         store.delete(id)
         assertEquals(4, assets.collectOrphans())
+    }
+
+    @Test fun linksOutliveTheirCollectionButNotTheirExpiry() {
+        val document = store.create("Trip", DocumentAppearance())
+        val links = LinkStore(db) { clock }
+        links.add(SavedLink("a", document, "Trip", "https://x.test", "secret", "owner", clock, clock + 100))
+        store.delete(document)
+        restart()
+        assertEquals(listOf("a"), LinkStore(db) { clock }.all().map { it.id })
+        clock += 200
+        assertTrue(LinkStore(db) { clock }.all().isEmpty())
+        clock -= 200
+        assertTrue(LinkStore(db) { clock }.all().isEmpty())
     }
 
     @Test fun analyticsAreCappedExportedAndSeparate() {

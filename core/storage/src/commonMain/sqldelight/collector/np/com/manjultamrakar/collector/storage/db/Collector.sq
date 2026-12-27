@@ -32,7 +32,8 @@ CREATE TABLE operation (
     version INTEGER NOT NULL,
     role TEXT NOT NULL,
     kind TEXT NOT NULL,
-    target_id TEXT
+    target_id TEXT,
+    waiting INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX operation_document ON operation(document_id, seq);
 
@@ -70,6 +71,33 @@ CREATE TABLE asset (
 CREATE TABLE setting (
     key TEXT NOT NULL PRIMARY KEY,
     value TEXT NOT NULL
+);
+
+CREATE TABLE link (
+    id TEXT NOT NULL PRIMARY KEY,
+    document_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    server TEXT NOT NULL,
+    secret TEXT NOT NULL,
+    owner TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL,
+    edits INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE room (
+    document_id TEXT NOT NULL PRIMARY KEY REFERENCES document(id) ON DELETE CASCADE,
+    number INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    appearance TEXT NOT NULL,
+    lamport INTEGER NOT NULL
+);
+
+CREATE TABLE membership (
+    document_id TEXT NOT NULL PRIMARY KEY REFERENCES document(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    server TEXT NOT NULL,
+    secret TEXT NOT NULL
 );
 
 documents:
@@ -112,8 +140,8 @@ deleteElement:
 DELETE FROM element WHERE document_id = ? AND id = ?;
 
 insertOperation:
-INSERT INTO operation(id, document_id, actor_id, lamport, timestamp, version, role, kind, target_id)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+INSERT INTO operation(id, document_id, actor_id, lamport, timestamp, version, role, kind, target_id, waiting)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 lastRowId:
 SELECT last_insert_rowid();
@@ -130,16 +158,61 @@ SELECT count(*) FROM operation WHERE id = ?;
 operationParts:
 SELECT operation.seq, part, data FROM operation
 JOIN operation_part ON operation_part.seq = operation.seq
-WHERE document_id = :document AND operation.seq > :after
+WHERE document_id = :document AND operation.seq > :after AND waiting = :waiting
 ORDER BY operation.seq, part;
+
+operationSeqs:
+SELECT seq FROM operation WHERE document_id = ? AND waiting = 0 ORDER BY seq;
+
+operationData:
+SELECT data FROM operation_part WHERE seq = ? ORDER BY part;
 
 recentStart:
 SELECT coalesce(min(seq), 0) FROM (
-    SELECT seq FROM operation WHERE document_id = ? ORDER BY seq DESC LIMIT ?
+    SELECT seq FROM operation WHERE document_id = ? AND waiting = 0 ORDER BY seq DESC LIMIT ?
 );
 
 operationCount:
-SELECT count(*) FROM operation WHERE document_id = ? AND seq > ?;
+SELECT count(*) FROM operation WHERE document_id = ? AND seq > ? AND waiting = 0;
+
+deleteAgreed:
+DELETE FROM operation WHERE document_id = ? AND waiting = 0;
+
+deleteElements:
+DELETE FROM element WHERE document_id = ?;
+
+deleteCheckpoints:
+DELETE FROM checkpoint WHERE document_id = ?;
+
+deleteWaiting:
+DELETE FROM operation WHERE id = ? AND waiting = 1;
+
+waitingSeq:
+SELECT seq FROM operation WHERE id = ? AND waiting = 1;
+
+deleteOperationParts:
+DELETE FROM operation_part WHERE seq = ?;
+
+room:
+SELECT * FROM room WHERE document_id = ?;
+
+putRoom:
+INSERT OR REPLACE INTO room(document_id, number, title, appearance, lamport) VALUES (?, ?, ?, ?, ?);
+
+deleteRoom:
+DELETE FROM room WHERE document_id = ?;
+
+membership:
+SELECT * FROM membership WHERE document_id = ?;
+
+memberOf:
+SELECT document_id FROM membership WHERE id = ?;
+
+insertMembership:
+INSERT INTO membership(document_id, id, server, secret) VALUES (?, ?, ?, ?);
+
+deleteMembership:
+DELETE FROM membership WHERE document_id = ?;
 
 insertCheckpoint:
 INSERT OR REPLACE INTO checkpoint(document_id, seq, part, data) VALUES (?, ?, ?, ?);
@@ -165,6 +238,18 @@ DELETE FROM asset WHERE id = ?;
 
 assetBytes:
 SELECT coalesce(sum(bytes), 0) FROM asset;
+
+links:
+SELECT * FROM link WHERE expires_at > ? ORDER BY created_at DESC;
+
+insertLink:
+INSERT INTO link(id, document_id, title, server, secret, owner, created_at, expires_at, edits) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteLink:
+DELETE FROM link WHERE id = ?;
+
+deleteExpiredLinks:
+DELETE FROM link WHERE expires_at <= ?;
 
 setting:
 SELECT value FROM setting WHERE key = ?;

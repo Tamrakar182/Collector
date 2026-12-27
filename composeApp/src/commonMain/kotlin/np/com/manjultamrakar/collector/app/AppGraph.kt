@@ -3,7 +3,6 @@ package np.com.manjultamrakar.collector.app
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -22,10 +21,12 @@ import np.com.manjultamrakar.collector.model.BuiltInTypes
 import np.com.manjultamrakar.collector.model.ElementRegistry
 import np.com.manjultamrakar.collector.rendering.CanvasRenderer
 import np.com.manjultamrakar.collector.rendering.CoverRenderer
+import np.com.manjultamrakar.collector.rendering.TextStage
 import np.com.manjultamrakar.collector.rendering.builtInRenderers
 import np.com.manjultamrakar.collector.settings.SettingsStore
 import np.com.manjultamrakar.collector.storage.AssetStore
 import np.com.manjultamrakar.collector.storage.DocumentStore
+import np.com.manjultamrakar.collector.storage.LinkStore
 import np.com.manjultamrakar.collector.storage.SqlAnalyticsStore
 import np.com.manjultamrakar.collector.storage.newId
 
@@ -45,12 +46,14 @@ class AppGraph(val services: PlatformServices) {
     private val database = services.databases.collector()
     val documents = DocumentStore(database, registry, analytics)
     val assets = AssetStore(database, services.files, services.root / "assets", analytics)
+    val links = LinkStore(database)
     val settings = SettingsStore(documents, scope, storage)
     val pictures = StickerPictures(assets, services, analytics)
     val images = ImageCache(assets, services, analytics, scope, pictures)
     val importer = PhotoImporter(assets, services, analytics)
     val exporter = PieceExporter(assets, pictures, services, analytics)
-    val renderer = CanvasRenderer(registry, builtInRenderers())
+    val text = TextStage()
+    val renderer = CanvasRenderer(registry, builtInRenderers(text))
     val covers = CoverRenderer(this)
     val state = AppState(this)
 

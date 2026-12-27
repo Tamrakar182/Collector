@@ -8,8 +8,8 @@ import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
+import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.analytics.Analytics
 import np.com.manjultamrakar.collector.analytics.span
 import np.com.manjultamrakar.collector.app.PlatformServices
@@ -53,7 +53,7 @@ class PieceExporter(
     suspend fun export(source: ExportSource, look: ExportLook, documentId: String): ExportedPiece = withContext(dispatcher) {
         analytics.span("piece.export", documentId, { "width" to look.frame.width; "height" to look.frame.height }) {
             val picture = draw(source, look)
-            val image = services.codec.portable(picture, transparent = look.background == null && !isSolid(picture))
+            val image = services.codec.portable(picture, transparent = look.background == null && !picture.isSolid())
             services.files.createDirectories(folder)
             removeOld()
             val path = folder / "collector-${newId().take(8)}.${image.extension}"
@@ -76,17 +76,6 @@ class PieceExporter(
         return picture
     }
 
-    private fun isSolid(image: ImageBitmap): Boolean {
-        val rows = 64
-        val strip = IntArray(image.width * rows)
-        for (y in 0 until image.height step rows) {
-            val count = min(rows, image.height - y)
-            image.readPixels(strip, 0, y, image.width, count)
-            for (i in 0 until count * image.width) if (strip[i] ushr 24 != 255) return false
-        }
-        return true
-    }
-
     private fun removeOld() {
         val limit = Clock.System.now().toEpochMilliseconds() - KEEP_MS
         for (file in services.files.list(folder)) {
@@ -98,4 +87,15 @@ class PieceExporter(
         const val PREVIEW_SIDE = 1024
         const val KEEP_MS = 60L * 60 * 1000
     }
+}
+
+internal fun ImageBitmap.isSolid(): Boolean {
+    val rows = 64
+    val strip = IntArray(width * rows)
+    for (y in 0 until height step rows) {
+        val count = min(rows, height - y)
+        readPixels(strip, 0, y, width, count)
+        for (i in 0 until count * width) if (strip[i] ushr 24 != 255) return false
+    }
+    return true
 }

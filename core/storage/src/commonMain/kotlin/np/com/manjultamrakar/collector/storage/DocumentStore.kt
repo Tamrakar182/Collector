@@ -24,6 +24,9 @@ import np.com.manjultamrakar.collector.model.OperationRole
 import np.com.manjultamrakar.collector.model.Reduction
 import np.com.manjultamrakar.collector.storage.db.CollectorDatabase
 import np.com.manjultamrakar.collector.storage.db.Document
+import np.com.manjultamrakar.collector.sync.Agreement
+import np.com.manjultamrakar.collector.sync.SharedDocument
+import np.com.manjultamrakar.collector.sync.settledOn
 import kotlinx.serialization.SerializationException
 import kotlin.time.Clock
 import kotlin.uuid.ExperimentalUuidApi
@@ -44,7 +47,9 @@ data class DocumentSummary(
     val previewVersion: Long,
 )
 
-class OpenDocument(val state: DocumentState, val history: HistoryManager, val viewport: Viewport?)
+class Membership(val id: String, val server: String, val secret: String)
+
+class OpenDocument(val state: DocumentState, val history: HistoryManager, val viewport: Viewport?, val shared: SharedDocument? = null, val membership: Membership? = null)
 
 @OptIn(ExperimentalUuidApi::class)
 fun newId(): String = Uuid.random().toString()
@@ -75,9 +80,18 @@ class DocumentStore(
     fun open(id: String): OpenDocument? = analytics.span("document.open", id) {
         val row = q.document(id).executeAsOneOrNull() ?: return@span null
         val elements = q.elements(id).executeAsList().map { CollectorJson.decodeFromString(CanvasElement.serializer(), it) }
-        val state = DocumentState(id, row.title, row.decodeAppearance(), elements.associateBy { it.id }, row.lamport)
         val from = q.recentStart(id, HISTORY_WINDOW).executeAsOne()
-        OpenDocument(state, HistoryManager(operations(id, after = from - 1)), row.viewport())
+        val recent = operations(id, after = from - 1)
+        val room = q.room(id).executeAsOneOrNull()
+        if (room == null) {
+            val state = DocumentState(id, row.title, row.decodeAppearance(), elements.associateBy { it.id }, row.lamport)
+            return@span OpenDocument(state, HistoryManager(recent), row.viewport())
+        }
+        val agreed = DocumentState(id, room.title, decodeAppearance(room.appearance), elements.associateBy { it.id }, room.lamport)
+        val waiting = operations(id, waiting = true)
+        val history = HistoryManager(recent + waiting, actorId)
+        val shared = SharedDocument(agreed, room.number, waiting, history)
+        OpenDocument(shared.shown, history, row.viewport(), shared, membership(id))
     }
 
     fun operation(
@@ -110,41 +124,190 @@ class DocumentStore(
             analytics.span("operation.append", op.documentId, { token("kind", op.payload.kind) }) {
                 db.transaction {
                     if (q.operationExists(op.id).executeAsOne() > 0) return@transaction
-                    q.insertOperation(
-                        op.id, op.documentId, op.actorId, op.lamport, op.timestamp,
-                        op.version.toLong(), op.role.name, op.payload.kind, op.targetId,
-                    )
-                    val seq = q.lastRowId().executeAsOne()
-                    encode(CanvasOperation.serializer(), op).chunked(PART).forEachIndexed { i, part ->
-                        q.insertOperationPart(seq, i.toLong(), part)
-                    }
-                    op.assetIds.forEach { q.insertOperationAsset(seq, it) }
-
+                    check(q.room(op.documentId).executeAsOneOrNull() == null) { "Shared documents only log agreed operations" }
+                    val seq = log(op)
                     val state = result.state
                     result.removed.forEach { q.deleteElement(op.documentId, it) }
                     result.upserted.forEach { id ->
                         q.upsertElement(op.documentId, id, encode(CanvasElement.serializer(), state.elements.getValue(id)))
                     }
-                    q.updateProjection(
-                        state.title, encode(DocumentAppearance.serializer(), state.appearance),
-                        state.lamport, state.elements.size.toLong(), op.timestamp, op.documentId,
-                    )
-                    val last = q.latestCheckpointSeq(op.documentId, Long.MAX_VALUE).executeAsOne().max ?: 0
-                    if (q.operationCount(op.documentId, last).executeAsOne() >= CHECKPOINT_EVERY) writeCheckpoint(state, seq)
+                    project(state, op.timestamp)
+                    checkpointIfDue(state, seq)
                 }
             }
-            analytics.track("operation.saved", documentId = op.documentId, operationId = op.id) {
-                token("kind", op.payload.kind)
-                "role" to op.role
-                "elements" to op.payload.elementIds.size
-            }
+            trackSaved(op)
         } catch (e: Exception) {
             analytics.error("operation.lost", e, op.documentId)
             throw e
         }
     }
 
-    fun operations(id: String, after: Long = 0): List<CanvasOperation> {
+    private fun membership(id: String) = q.membership(id) { _, room, server, secret -> Membership(room, server, secret) }.executeAsOneOrNull()
+
+    fun memberOf(room: String): String? = q.memberOf(room).executeAsList().firstOrNull()
+
+    fun share(id: String, membership: Membership, number: Long = 0) = db.transaction {
+        val state = checkNotNull(open(id)).also { check(it.shared == null) { "Already shared" } }.state
+        q.putRoom(id, number, state.title, encode(DocumentAppearance.serializer(), state.appearance), state.lamport)
+        q.insertMembership(id, membership.id, membership.server, membership.secret)
+    }
+
+    fun leave(id: String) {
+        db.transaction {
+            var state = checkNotNull(open(id)?.shared) { "Not shared" }.agreed
+            var seq = 0L
+            for (op in operations(id, waiting = true)) {
+                val settled = op.settledOn(state)
+                val result = OperationReducer.reduce(state, settled)
+                state = result.state
+                q.deleteWaiting(op.id)
+                seq = log(settled)
+                result.removed.forEach { q.deleteElement(id, it) }
+                result.upserted.forEach { q.upsertElement(id, it, encode(CanvasElement.serializer(), state.elements.getValue(it))) }
+            }
+            project(state, now())
+            q.deleteRoom(id)
+            q.deleteMembership(id)
+            if (seq > 0) checkpointIfDue(state, seq)
+        }
+        analytics.track("document.left", documentId = id)
+    }
+
+    fun wait(op: CanvasOperation, shown: DocumentState) {
+        try {
+            db.transaction {
+                if (q.operationExists(op.id).executeAsOne() > 0) return@transaction
+                checkNotNull(q.room(op.documentId).executeAsOneOrNull()) { "Not shared" }
+                log(op, waiting = true)
+                project(shown, op.timestamp)
+            }
+            trackSaved(op)
+        } catch (e: Exception) {
+            analytics.error("operation.lost", e, op.documentId)
+            throw e
+        }
+    }
+
+    fun agree(agreement: Agreement) {
+        val agreed = agreement.agreed
+        db.transaction {
+            val saved = checkNotNull(q.room(agreed.id).executeAsOneOrNull()) { "Not shared" }.number
+            if (agreement.number <= saved) return@transaction
+            check(agreement.number - agreement.settled.size == saved) { "Agreements must be saved in order" }
+            var seq = 0L
+            for (op in agreement.settled) {
+                q.deleteWaiting(op.id)
+                seq = log(op)
+            }
+            for (id in agreement.touched) {
+                val element = agreed.elements[id]
+                if (element == null) q.deleteElement(agreed.id, id)
+                else q.upsertElement(agreed.id, id, encode(CanvasElement.serializer(), element))
+            }
+            agreement.revised?.let(::rewrite)
+            q.putRoom(agreed.id, agreement.number, agreed.title, encode(DocumentAppearance.serializer(), agreed.appearance), agreed.lamport)
+            project(agreement.shown, now())
+            checkpointIfDue(agreed, seq)
+        }
+    }
+
+    fun join(state: DocumentState, number: Long, membership: Membership): String = db.transactionWithResult {
+        val id = newId()
+        val at = now()
+        q.insertDocument(id, state.title, encode(DocumentAppearance.serializer(), state.appearance), at, at)
+        val agreed = state.copy(id = id)
+        restore(agreed, number, shown = agreed)
+        q.insertMembership(id, membership.id, membership.server, membership.secret)
+        id
+    }.also { analytics.track("document.joined", documentId = it) { "elements" to state.elements.size } }
+
+    fun restore(agreed: DocumentState, number: Long, shown: DocumentState) = db.transaction {
+        q.deleteAgreed(agreed.id)
+        q.deleteElements(agreed.id)
+        q.deleteCheckpoints(agreed.id)
+        val empty = agreed.copy(elements = emptyMap(), lamport = 0)
+        writeCheckpoint(empty, seq = 0)
+        val everything = operation(empty, ElementsAdded(agreed.drawOrder(), AddSource.RESTORE), OperationRole.META).copy(lamport = agreed.lamport)
+        log(everything)
+        for ((id, element) in agreed.elements) q.upsertElement(agreed.id, id, encode(CanvasElement.serializer(), element))
+        q.putRoom(agreed.id, number, agreed.title, encode(DocumentAppearance.serializer(), agreed.appearance), agreed.lamport)
+        project(shown, now())
+    }
+
+    fun forget(id: String, operation: String, revised: CanvasOperation?, shown: DocumentState) = db.transaction {
+        q.deleteWaiting(operation)
+        revised?.let(::rewrite)
+        project(shown, now())
+    }
+
+    private fun rewrite(op: CanvasOperation) {
+        val seq = q.waitingSeq(op.id).executeAsOne()
+        q.deleteOperationParts(seq)
+        writeParts(seq, op)
+    }
+
+    private fun project(state: DocumentState, at: Long) = q.updateProjection(
+        state.title, encode(DocumentAppearance.serializer(), state.appearance), state.lamport, state.elements.size.toLong(), at, state.id,
+    )
+
+    private fun checkpointIfDue(state: DocumentState, seq: Long) {
+        val last = q.latestCheckpointSeq(state.id, Long.MAX_VALUE).executeAsOne().max ?: 0
+        if (q.operationCount(state.id, last).executeAsOne() >= CHECKPOINT_EVERY) writeCheckpoint(state, seq)
+    }
+
+    private fun trackSaved(op: CanvasOperation) = analytics.track("operation.saved", documentId = op.documentId, operationId = op.id) {
+        token("kind", op.payload.kind)
+        "role" to op.role
+        "elements" to op.payload.elementIds.size
+    }
+
+    private fun writeParts(seq: Long, op: CanvasOperation) =
+        encode(CanvasOperation.serializer(), op).chunked(PART).forEachIndexed { i, part -> q.insertOperationPart(seq, i.toLong(), part) }
+
+    private fun log(op: CanvasOperation, waiting: Boolean = false): Long {
+        q.insertOperation(
+            op.id, op.documentId, op.actorId, op.lamport, op.timestamp,
+            op.version.toLong(), op.role.name, op.payload.kind, op.targetId, if (waiting) 1 else 0,
+        )
+        val seq = q.lastRowId().executeAsOne()
+        writeParts(seq, op)
+        op.assetIds.forEach { q.insertOperationAsset(seq, it) }
+        return seq
+    }
+
+    fun receive(start: DocumentState, forEach: ((CanvasOperation) -> Unit) -> Unit): DocumentState {
+        val (state, count) = db.transactionWithResult {
+            val at = now()
+            q.insertDocument(start.id, start.title, encode(DocumentAppearance.serializer(), start.appearance), at, at)
+            writeCheckpoint(start, seq = 0)
+            var state = start
+            var count = 0
+            var seq = 0L
+            forEach { op ->
+                seq = log(op)
+                state = OperationReducer.reduce(state, op).state
+                count++
+            }
+            for ((id, element) in state.elements) q.upsertElement(state.id, id, encode(CanvasElement.serializer(), element))
+            project(state, at)
+            if (count >= CHECKPOINT_EVERY) writeCheckpoint(state, seq)
+            state to count
+        }
+        analytics.track("document.received", documentId = state.id) { "elements" to state.elements.size; "operations" to count }
+        return state
+    }
+
+    fun forEachOperation(id: String, use: (String) -> Unit) {
+        for (seq in q.operationSeqs(id).executeAsList()) use(q.operationData(seq).executeAsList().joinToString(""))
+        var state = open(id)?.shared?.agreed ?: return
+        for (op in operations(id, waiting = true)) {
+            val settled = op.settledOn(state)
+            state = OperationReducer.reduce(state, settled).state
+            use(encode(CanvasOperation.serializer(), settled))
+        }
+    }
+
+    fun operations(id: String, after: Long = 0, waiting: Boolean = false): List<CanvasOperation> {
         val out = ArrayList<CanvasOperation>()
         val text = StringBuilder()
         var current = -1L
@@ -157,7 +320,7 @@ class DocumentStore(
             }
             text.clear()
         }
-        q.operationParts(id, after).executeAsList().forEach {
+        q.operationParts(id, after, if (waiting) 1 else 0).executeAsList().forEach {
             if (it.seq != current) finish()
             current = it.seq
             text.append(it.data_)
@@ -179,10 +342,11 @@ class DocumentStore(
     fun saveViewport(id: String, viewport: Viewport) = q.setCamera(viewport.x, viewport.y, viewport.zoom, id)
 
     fun rename(id: String, title: String) {
-        val state = open(id)?.state ?: return
+        val opened = open(id) ?: return
+        val state = opened.state
         if (state.title == title) return
         val op = operation(state, DocumentRenamed(state.title, title), OperationRole.META)
-        append(op, OperationReducer.reduce(state, op))
+        if (opened.shared == null) append(op, OperationReducer.reduce(state, op)) else wait(op, opened.shared.edit(op).state)
     }
 
     fun duplicate(id: String, title: String): String? {
@@ -236,7 +400,9 @@ class DocumentStore(
         return Viewport(camera_x ?: return null, camera_y ?: return null, camera_zoom ?: return null)
     }
 
-    private fun Document.decodeAppearance() = CollectorJson.decodeFromString(DocumentAppearance.serializer(), appearance)
+    private fun Document.decodeAppearance() = decodeAppearance(appearance)
+
+    private fun decodeAppearance(json: String) = CollectorJson.decodeFromString(DocumentAppearance.serializer(), json)
 
     private fun Document.summary() = DocumentSummary(
         id, title, decodeAppearance(), element_count.toInt(), created_at, modified_at,

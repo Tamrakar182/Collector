@@ -12,16 +12,22 @@ val signing = Properties().apply {
 fun signing(key: String, variable: String): String? = signing.getProperty(key) ?: System.getenv(variable)?.ifEmpty { null }
 val keystore = signing("storeFile", "COLLECTOR_KEYSTORE")
 
+val server = providers.gradleProperty("collector.server").getOrElse("").trim()
+val serverAddress = uri(server.ifEmpty { "https://localhost" })
+
 android {
     namespace = "np.com.manjultamrakar.collector"
     compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = libs.versions.compileSdkMinor.get().toInt() } }
     defaultConfig {
         applicationId = "np.com.manjultamrakar.collector"
         manifestPlaceholders["label"] = "Collector"
+        manifestPlaceholders["linkScheme"] = serverAddress.scheme
+        manifestPlaceholders["linkHost"] = serverAddress.host
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = providers.gradleProperty("versionCode").get().toInt()
         versionName = providers.gradleProperty("versionName").get()
+        buildConfigField("String", "SERVER", "\"$server\"")
         ndk { abiFilters += "arm64-v8a" }
     }
     signingConfigs {
@@ -50,6 +56,10 @@ android {
     }
     androidResources { noCompress += listOf("tflite", "task") }
     buildFeatures { compose = true; buildConfig = true }
+}
+
+androidComponents {
+    onVariants { it.sources.manifests.addStaticManifestFile(if (server.isEmpty()) "src/offline/AndroidManifest.xml" else "src/online/AndroidManifest.xml") }
 }
 
 dependencies {

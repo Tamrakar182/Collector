@@ -4,11 +4,55 @@
 <dict>
     <key>CADisableMinimumFrameDurationOnPhone</key>
     <true/>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Collector collection</string>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>np.com.manjultamrakar.collector.collection</string>
+            </array>
+        </dict>
+    </array>
+    <key>CollectorServer</key>
+    <string>$(COLLECTOR_SERVER)</string>
+    <key>LSSupportsOpeningDocumentsInPlace</key>
+    <false/>
     <key>NSCameraUsageDescription</key>
     <string>Take photos to put on your canvas and cut stickers from.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>Save photos and stickers from your canvas to Photos.</string>
     <key>UILaunchScreen</key>
     <dict/>
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>np.com.manjultamrakar.collector.collection</string>
+            <key>UTTypeDescription</key>
+            <string>Collector collection</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.data</string>
+                <string>public.content</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>collector</string>
+                </array>
+                <key>public.mime-type</key>
+                <array>
+                    <string>application/vnd.np.com.manjultamrakar.collector+zip</string>
+                </array>
+            </dict>
+        </dict>
+    </array>
 </dict>
 </plist>

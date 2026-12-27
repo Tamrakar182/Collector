@@ -243,4 +243,97 @@ class GestureMachineTest {
         machine.onFrame(0, at(0.0 to 0.0)); machine.onFrame(16, at(40.0 to 0.0)); machine.cancel()
         assertEquals(Gesture.TransformCancel, out.last()); assertTrue(machine.isIdle)
     }
+
+    private fun strokes() = out.filter { it is Gesture.StrokeStart || it is Gesture.Stroke }
+
+    @Test fun oneFingerOnTheSurfaceDrawsFromWhereItLanded() {
+        target = Target.Surface
+        machine.onFrame(0, at(5.0 to 5.0)); machine.onFrame(16, at(9.0 to 5.0)); machine.onFrame(32, at(20.0 to 8.0)); machine.onFrame(48, emptyList())
+        assertEquals(listOf(Gesture.StrokeStart(Vec(5.0, 5.0)), Gesture.Stroke(Vec(9.0, 5.0)), Gesture.Stroke(Vec(20.0, 8.0)), Gesture.StrokeEnd), out)
+        assertNull(machine.deadline)
+    }
+
+    @Test fun anEarlySecondFingerTurnsAStrokeIntoAPan() {
+        target = Target.Surface
+        machine.onFrame(0, at(0.0 to 0.0)); machine.onFrame(16, at(9.0 to 0.0)); machine.onFrame(60, at(9.0 to 0.0, 100.0 to 0.0))
+        machine.onFrame(80, at(29.0 to 0.0, 120.0 to 0.0)); machine.onFrame(90, emptyList())
+        assertTrue(Gesture.StrokeCancel in out && Gesture.StrokeEnd !in out)
+        near(20.0, panned().x)
+    }
+
+    @Test fun aLateSecondFingerKeepsTheStroke() {
+        target = Target.Surface
+        machine.onFrame(0, at(0.0 to 0.0)); machine.onFrame(16, at(9.0 to 0.0)); machine.onFrame(600, at(60.0 to 0.0)); machine.onFrame(620, at(60.0 to 0.0, 100.0 to 0.0))
+        machine.onFrame(700, emptyList())
+        assertEquals(Gesture.StrokeEnd, out.last())
+        assertEquals(3, strokes().size)
+    }
+
+    @Test fun quickTapsOnTheSurfaceAreAllTaps() {
+        target = Target.Surface
+        for (t in listOf(0L, 100L)) { machine.onFrame(t, at(0.0 to 0.0)); machine.onFrame(t + 20, emptyList()) }
+        assertEquals(2, out.count { it is Gesture.Tap })
+    }
+}
+
+class StrokesTest {
+    private val wave = List(400) { Vec(1e6 + it * .5, 50 * kotlin.math.sin(it / 40.0)) }
+
+    @Test fun simplifyingStaysWithinTheTolerance() {
+        val kept = Strokes.simplify(wave, .5)
+        assertTrue(kept.size < 60, "kept ${kept.size}")
+        for (p in wave) assertTrue(kept.zipWithNext().any { (a, b) -> Strokes.distanceToSegment(p, a, b) <= .5 + 1e-9 })
+        assertEquals(wave.first(), kept.first()); assertEquals(wave.last(), kept.last())
+    }
+
+    @Test fun placedStrokeIsCentredAndTouchableAlongItself() {
+        val placed = assertNotNull(Strokes.place(wave, 4.0, .5))
+        val t = placed.transform
+        for (p in wave) assertTrue(Strokes.touches(placed.points, t.toLocal(p), 1.0))
+        assertFalse(Strokes.touches(placed.points, Vec(t.width / 2, -t.height / 2), 4.0))
+        near(199.5 + 4, t.width, 1e-6)
+    }
+
+    @Test fun aDotHasTheSizeOfThePen() {
+        val dot = assertNotNull(Strokes.place(listOf(Vec(3.0, 4.0)), 6.0, 1.0))
+        assertEquals(ElementTransform(3.0, 4.0, 6.0, 6.0), dot.transform)
+        assertTrue(Strokes.touches(dot.points, Vec.Zero, 1.0))
+    }
+
+    @Test fun tinyStrokesKeepTheirShape() {
+        val tiny = wave.map { Vec((it.x - 1e6) * 1e-3, it.y * 1e-3) }
+        val placed = assertNotNull(Strokes.place(tiny, .004, .0005))
+        for (p in tiny) assertTrue(Strokes.touches(placed.points, placed.transform.toLocal(p), .002))
+    }
+
+    @Test fun spanRunsFromOneEndToTheOther() {
+        val c = Strokes.span(Vec(10.0, 10.0), Vec(10.0, 110.0), 20.0).corners()
+        near(Vec(10.0, 10.0), (c[0] + c[3]) / 2.0)
+        near(Vec(10.0, 110.0), (c[1] + c[2]) / 2.0)
+    }
+}
+
+class ConnectorsTest {
+    private val line = Strokes.span(Vec(0.0, 0.0), Vec(100.0, 0.0), 10.0)
+    private val box = ElementTransform(300.0, 0.0, 100.0, 40.0)
+
+    @Test fun endsAreTheMiddlesOfTheShortSides() {
+        val (a, b) = Connectors.ends(Strokes.span(Vec(5.0, 5.0), Vec(5.0, 65.0), 8.0))
+        near(Vec(5.0, 5.0), a); near(Vec(5.0, 65.0), b)
+    }
+
+    @Test fun anAttachedEndStopsShortOfTheBox() {
+        val (a, b) = Connectors.ends(Connectors.route(line, null, box, 6.0) { 10.0 })
+        near(Vec(0.0, 0.0), a); near(Vec(244.0, 0.0), b)
+    }
+
+    @Test fun bothEndsFollowAndKeepTheScale() {
+        val scaled = line.copy(width = 50.0, scale = 2.0)
+        val routed = Connectors.route(scaled, box.copy(x = 0.0, rotation = 90.0), box, 0.0) { 10.0 }
+        val (a, b) = Connectors.ends(routed)
+        near(Vec(20.0, 0.0), a); near(Vec(250.0, 0.0), b); near(2.0, routed.scale)
+    }
+
+    @Test fun overlappingBoxesLeaveTheLineAlone() =
+        assertEquals(line, Connectors.route(line, box, box.copy(x = 310.0), 6.0) { 10.0 })
 }

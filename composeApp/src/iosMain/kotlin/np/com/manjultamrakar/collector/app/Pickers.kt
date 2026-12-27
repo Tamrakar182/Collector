@@ -17,12 +17,15 @@ import okio.Source
 import okio.ForwardingSource
 import platform.Foundation.NSItemProvider
 import platform.Foundation.NSTemporaryDirectory
+import platform.Foundation.NSURL
 import platform.PhotosUI.PHPickerConfiguration
 import platform.PhotosUI.PHPickerConfigurationSelectionOrdered
 import platform.PhotosUI.PHPickerFilter
 import platform.PhotosUI.PHPickerResult
 import platform.PhotosUI.PHPickerViewController
 import platform.PhotosUI.PHPickerViewControllerDelegateProtocol
+import platform.UIKit.UIDocumentPickerDelegateProtocol
+import platform.UIKit.UIDocumentPickerViewController
 import platform.UIKit.UIImage
 import platform.UIKit.UIImageJPEGRepresentation
 import platform.UIKit.UIImagePickerController
@@ -31,6 +34,8 @@ import platform.UIKit.UIImagePickerControllerOriginalImage
 import platform.UIKit.UIImagePickerControllerSourceType
 import platform.UIKit.UINavigationControllerDelegateProtocol
 import platform.Foundation.writeToFile
+import platform.UniformTypeIdentifiers.UTType
+import platform.UniformTypeIdentifiers.exportedTypeWithIdentifier
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
@@ -93,6 +98,30 @@ private class PhotoPickerDelegate(private val onPicked: (List<PickedPhoto>) -> U
 }
 
 @Composable
+actual fun rememberCollectionPicker(onPicked: (PickedFile) -> Unit): () -> Unit {
+    val host = LocalUIViewController.current
+    val callback by rememberUpdatedState(onPicked)
+    val delegate = remember { FilePickerDelegate { callback(it) } }
+    return remember(host, delegate) {
+        {
+            val type = UTType.exportedTypeWithIdentifier(COLLECTION_TYPE)
+            val picker = UIDocumentPickerViewController(forOpeningContentTypes = listOf(type), asCopy = true)
+            picker.delegate = delegate
+            host.presentViewController(picker, animated = true, completion = null)
+        }
+    }
+}
+
+private const val COLLECTION_TYPE = "np.com.manjultamrakar.collector.collection"
+
+private class FilePickerDelegate(private val onPicked: (PickedFile) -> Unit) : NSObject(), UIDocumentPickerDelegateProtocol {
+    override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) {
+        val path = (didPickDocumentsAtURLs.firstOrNull() as? NSURL)?.path?.toPath() ?: return
+        onPicked(PickedFile { temporarySource(path) })
+    }
+}
+
+@Composable
 actual fun rememberCamera(onCaptured: (PickedPhoto) -> Unit): (() -> Unit)? {
     val host = LocalUIViewController.current
     val callback by rememberUpdatedState(onCaptured)
@@ -123,7 +152,7 @@ private class CameraDelegate(private val onCaptured: (PickedPhoto) -> Unit) :
 
 private fun temporaryFile() = NSTemporaryDirectory().toPath() / "import-${newId()}"
 
-private fun temporarySource(path: Path): Source = object : ForwardingSource(FileSystem.SYSTEM.source(path)) {
+internal fun temporarySource(path: Path): Source = object : ForwardingSource(FileSystem.SYSTEM.source(path)) {
     override fun close() {
         super.close()
         FileSystem.SYSTEM.delete(path, mustExist = false)

@@ -1,9 +1,12 @@
 package np.com.manjultamrakar.collector.app
 
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -45,6 +48,7 @@ import np.com.manjultamrakar.collector.analytics.Level
 import np.com.manjultamrakar.collector.analytics.track
 import np.com.manjultamrakar.collector.imaging.PixelImage
 import np.com.manjultamrakar.collector.imaging.SubjectSegmenter
+import np.com.manjultamrakar.collector.links.LinkAddress
 import np.com.manjultamrakar.collector.storage.DatabaseFactory
 import np.com.manjultamrakar.collector.storage.ImageInfo
 import okio.FileSystem
@@ -56,7 +60,11 @@ import java.io.File
 import java.io.IOException
 import kotlin.math.max
 
-fun androidServices(context: Context, engineNotice: (() -> String)? = null, segmenter: ((Analytics) -> SubjectSegmenter)? = null): PlatformServices {
+actual val Dispatchers.IO: CoroutineDispatcher get() = Dispatchers.IO
+
+actual val WHEEL_STEP = 64f
+
+fun androidServices(context: Context, server: String? = null, engineNotice: (() -> String)? = null, segmenter: ((Analytics) -> SubjectSegmenter)? = null): PlatformServices {
     val app = context.applicationContext
     val memory = (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).memoryClass
     return PlatformServices(
@@ -69,12 +77,24 @@ fun androidServices(context: Context, engineNotice: (() -> String)? = null, segm
         version = app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: "?",
         segmenter = segmenter,
         engineNotice = engineNotice,
+        links = LinkAddress.serverOf(server)?.let { address ->
+            LinkTools(
+                address,
+                copy = { app.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Link", it)) },
+                share = { link ->
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
+                    app.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                },
+            )
+        },
         shareFile = { path, mime ->
             val uri = FileProvider.getUriForFile(app, app.packageName + ".files", path.toFile())
             val send = Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             send.clipData = ClipData.newRawUri(null, uri)
-            app.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            val chooser = Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            app.packageManager.getLaunchIntentForPackage(app.packageName)?.component?.let { chooser.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(it)) }
+            app.startActivity(chooser)
         },
         saveImage = { path, mime -> saveToGallery(app, path, mime) },
     )
@@ -197,6 +217,16 @@ actual fun rememberPhotoPicker(onPicked: (List<PickedPhoto>) -> Unit): (() -> Un
 }
 
 @Composable
+actual fun rememberCollectionPicker(onPicked: (PickedFile) -> Unit): () -> Unit {
+    val context = LocalContext.current.applicationContext
+    val callback by rememberUpdatedState(onPicked)
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) callback(PickedFile { context.contentResolver.openInputStream(uri)?.source() })
+    }
+    return remember(launcher) { { launcher.launch(arrayOf("*/*")) } }
+}
+
+@Composable
 actual fun rememberCamera(onCaptured: (PickedPhoto) -> Unit): (() -> Unit)? {
     val context = LocalContext.current.applicationContext
     val callback by rememberUpdatedState(onCaptured)
@@ -224,6 +254,7 @@ actual fun rememberCamera(onCaptured: (PickedPhoto) -> Unit): (() -> Unit)? {
 
 fun sharedPhotos(context: Context, intent: Intent): List<PickedPhoto> {
     if (intent.action != Intent.ACTION_SEND && intent.action != Intent.ACTION_SEND_MULTIPLE) return emptyList()
+    if (intent.type?.startsWith("image/") != true) return emptyList()
     val app = context.applicationContext
     val clip = intent.clipData
     @Suppress("DEPRECATION")
@@ -233,6 +264,22 @@ fun sharedPhotos(context: Context, intent: Intent): List<PickedPhoto> {
     return uris.filterNotNull()
         .filter { it.scheme == "content" && it.authority?.substringAfter('@')?.startsWith(app.packageName) == false }
         .map { uri -> PickedPhoto { app.contentResolver.openInputStream(uri)?.source() } }
+}
+
+fun openedLink(intent: Intent): String? =
+    intent.takeIf { it.action == Intent.ACTION_VIEW }?.data?.takeIf { it.scheme == "https" || it.scheme == "http" }?.toString()
+
+fun sharedCollection(context: Context, intent: Intent): PickedFile? {
+    val app = context.applicationContext
+    @Suppress("DEPRECATION")
+    val uri = when (intent.action) {
+        Intent.ACTION_VIEW -> intent.data
+        Intent.ACTION_SEND -> if (intent.type?.startsWith("image/") == true) null else intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+        else -> null
+    }
+    val authority = uri?.takeIf { it.scheme == "content" }?.authority?.substringAfter('@') ?: return null
+    if (app.packageManager.resolveContentProvider(authority, 0)?.packageName == app.packageName) return null
+    return PickedFile { app.contentResolver.openInputStream(uri)?.source() }
 }
 
 @Composable

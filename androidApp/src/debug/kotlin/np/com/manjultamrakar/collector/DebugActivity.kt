@@ -15,6 +15,14 @@ import np.com.manjultamrakar.collector.app.Screen
 import np.com.manjultamrakar.collector.model.AddSource
 import np.com.manjultamrakar.collector.model.CanvasElement
 import np.com.manjultamrakar.collector.model.ElementTransform
+import np.com.manjultamrakar.collector.model.LineContent
+import np.com.manjultamrakar.collector.model.NoteContent
+import np.com.manjultamrakar.collector.model.ShapeContent
+import np.com.manjultamrakar.collector.model.ShapeKind
+import np.com.manjultamrakar.collector.model.StrokeContent
+import np.com.manjultamrakar.collector.model.TapeContent
+import np.com.manjultamrakar.collector.model.TextContent
+import np.com.manjultamrakar.collector.model.encodeCreative
 import np.com.manjultamrakar.collector.storage.newId
 import okio.Buffer
 import okio.source
@@ -39,6 +47,31 @@ class DebugActivity : Activity() {
                             newId(), "debug.swatch", 1,
                             ElementTransform(random.nextDouble(-spread, spread), random.nextDouble(-spread, spread), 60.0, 40.0, random.nextDouble(360.0)),
                             z = i.toDouble(), content = JsonObject(emptyMap()), createdAt = 0, modifiedAt = 0,
+                        )
+                    },
+                    AddSource.CREATE,
+                )
+            }
+            "creative" -> {
+                val random = Random(2)
+                val only = intent.getIntExtra("kind", -1)
+                val spread = 90.0 * kotlin.math.sqrt(n.toDouble())
+                editor.add(
+                    List(n) { i ->
+                        val kind = if (only < 0) i % 6 else only
+                        val content = when (kind) {
+                            0 -> TextContent("Piece $i")
+                            1 -> NoteContent("Remember number $i")
+                            2 -> ShapeContent(ShapeKind.entries[i / 6 % ShapeKind.entries.size], 0xFF3E63DD)
+                            3 -> LineContent(bend = .2f)
+                            4 -> TapeContent()
+                            else -> StrokeContent(List(120) { k -> if (k % 2 == 0) k - 60f else 25 * kotlin.math.sin(k / 6f) })
+                        }
+                        val encoded = encodeCreative(content)!!
+                        CanvasElement(
+                            newId(), encoded.type.name, encoded.type.version,
+                            ElementTransform(random.nextDouble(-spread, spread), random.nextDouble(-spread, spread), 130.0, if (kind == 4) 30.0 else 90.0, random.nextDouble(-20.0, 20.0)),
+                            z = i.toDouble(), content = encoded.json, createdAt = 0, modifiedAt = 0,
                         )
                     },
                     AddSource.CREATE,

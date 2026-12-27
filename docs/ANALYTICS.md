@@ -1,6 +1,6 @@
 # Analytics
 
-For debugging, on the device only. Nothing is sent anywhere; there is no network code. The user can
+For debugging, on the device only. Nothing is sent anywhere. The user can
 view the log, export
 it as JSON lines, clear it or switch it off in Settings.
 
@@ -24,8 +24,16 @@ it as JSON lines, clear it or switch it off in Settings.
 | `photos.imported`, `asset.*`, `image.*`                                         | Import results, deduplication, slow decodes, evictions            |
 | `cutout.*`, `segmentation.*`                                                    | Model load, time to find things, each pick, and what was placed   |
 | `sticker.styled`, `sticker.rendered`                                            | Finish chosen and how long drawing it took                        |
+| `creative.added`, `creative.styled`, `stroke.erased`                             | Type of text, note, shape, line, tape, stroke or link; how many strokes were erased |
+| `selection.grouped`, `link.opened`                                              | Grouping on or off and its size; that a link was opened, never which |
 | `photo.captured`, `photos.received`                                             | Camera, and photos shared from other apps                         |
 | `export.opened`, `piece.export`, `piece.exported`                                | Size and time of an export; shape, background, saved or shared    |
+| `collection.exported`, `collection.imported`, `document.received`               | Size and time of a `.collector` file, and whether it had originals or history |
+| `collection.refused`, `collection.failed`, `collection.cancelled`               | Why a file wasn't made or opened, as a fixed word                 |
+| `link.created`, `link.received`, `link.revoked`                                  | Size, chosen days and time of sharing by link; never the address or key |
+| `link.refused`                                                                  | Why the server or a link was refused, as a fixed word            |
+| `room.opened`, `document.joined`, `document.left`, `room.restored`               | Editing together: pieces, photos and days; never the address, key or names |
+| `room.ended`, `room.failed`, `room.save_failed`, `room.unreadable_edit`, `room.photo_missing` | Why a shared canvas stopped or something was skipped, as a fixed word |
 | `cover.render`, `checkpoint.written`                                            | Background work                                                   |
 
 `<name>.failed` is recorded automatically when a `span` throws. To send events elsewhere later,

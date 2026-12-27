@@ -31,7 +31,9 @@ Everything stays on your device.
 | **Library** | Search, favourites, archive and trash, with real previews. |
 | **History** | Undo and redo survive closing the app. |
 | **Appearance** | Seven themes, in light, dark and AMOLED. |
-| **Private** | No account and no uploads. The Android app has no network permission. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
+| **Together** | Invite people to a canvas and edit it at the same time, end-to-end encrypted. Changes made offline are merged when you're back. |
+| **Sharing** | Send a whole collection as a file that opens as an editable copy. Or send an encrypted link that opens in any browser, ends when it's no longer used, and can be turned off. |
+| **Private** | No account. Nothing leaves the device unless you share it, and the network is used only for links. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
 
 Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.4.0, in active
 development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is next.
@@ -70,6 +72,15 @@ xcodebuild -project iosApp/iosApp.xcodeproj -scheme Collector \
 
 Automatic cutouts do not run in the iOS simulator; the brushes do.
 
+**Web:** needs Node 22.22 or later for the server. Then open http://localhost:8787/app/ in a recent Chrome, Edge, Firefox or Safari.
+
+```bash
+./gradlew :composeApp:wasmJsBrowserDistribution
+cd backend && npm install && npm run dev
+```
+
+Collections stay in that browser. There are no automatic cutouts and no camera on the web.
+
 **Tests**, no device needed:
 
 ```bash
@@ -84,19 +95,26 @@ Automatic cutouts do not run in the iOS simulator; the brushes do.
 | `core/canvas` | Camera, geometry, spatial index, gestures, snapping |
 | `core/imaging` | Masks, cutting, sticker styles |
 | `core/storage` | SQLDelight databases and asset files |
+| `core/portable` | `.collector` files |
+| `core/links` | Encrypting, uploading and opening links |
+| `core/sync` | Merging edits by several people |
 | `core/analytics` | On-device diagnostics |
 | `segmentation/magic-touch` | Android subject segmentation, on MediaPipe |
 | `composeApp` | Shared UI and rendering |
 | `androidApp`, `iosApp` | App entry points |
+| `backend` | Cloudflare Worker and web page for links |
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md): the operation log, rendering and gestures
+- [Document format](docs/DOCUMENT_FORMAT.md): the `.collector` file
+- [Links](backend/README.md): the server, the web page and what they can see
+- [Live editing](docs/SYNC.md): how it works and what is left
 - [Segmentation](docs/SEGMENTATION.md): how cutouts and stickers work
 - [Analytics](docs/ANALYTICS.md): what is recorded, and how to read it
 - [AGENTS.md](AGENTS.md): design rules for anyone changing the code, person or AI
 - [Releasing](docs/RELEASING.md): signing, versions and the release workflow
-- [Changelog](CHANGELOG.md) and [progress](PROGRESS.md)
+- [Roadmap](docs/ROADMAP.md), [progress](PROGRESS.md) and [changelog](CHANGELOG.md)
 
 ## Contributing
 

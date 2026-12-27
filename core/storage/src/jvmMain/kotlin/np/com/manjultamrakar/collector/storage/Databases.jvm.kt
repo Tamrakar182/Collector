@@ -28,9 +28,8 @@ actual class DatabaseFactory(private val directory: String? = null) {
             c.next()
             app.cash.sqldelight.db.QueryResult.Value(c.getLong(0) ?: 0L)
         }, 0).value
-        if (version == 0L) {
-            create(driver)
-            driver.execute(null, "PRAGMA user_version = ${this.version}", 0)
-        }
+        if (version == this.version) return
+        if (version == 0L) create(driver) else migrate(driver, version, this.version)
+        driver.execute(null, "PRAGMA user_version = ${this.version}", 0)
     }
 }

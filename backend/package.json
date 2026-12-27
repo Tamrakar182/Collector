@@ -1,0 +1,22 @@
+{
+  "name": "collector-backend",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.22" },
+  "scripts": {
+    "build": "node viewer/build.mjs",
+    "build:app": "cd .. && ./gradlew :composeApp:wasmJsBrowserDistribution",
+    "check": "tsc -p tsconfig.json && tsc -p viewer/tsconfig.json",
+    "test": "npm run build && vitest run",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build:app && node viewer/build.mjs --with-app && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261223.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}
