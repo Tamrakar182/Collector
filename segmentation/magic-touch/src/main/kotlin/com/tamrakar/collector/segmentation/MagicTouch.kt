@@ -15,11 +15,6 @@ import com.tamrakar.collector.imaging.MaskOps
 import com.tamrakar.collector.imaging.Prompt
 import java.nio.ByteOrder
 
-/**
- * MediaPipe Magic Touch v2, adapted from CutOut. The encoder runs once per image in [use]; each
- * [segment] after that only runs the small decoder, so more taps on the same photo are cheap.
- * On the CPU, which Google measures as the faster delegate for this model.
- */
 internal class MagicTouch(context: Context) : AutoCloseable {
     private val segmenter = InteractiveSegmenter.createFromOptions(
         context,
@@ -27,7 +22,6 @@ internal class MagicTouch(context: Context) : AutoCloseable {
             BaseOptions.builder()
                 .setModelAssetPath("segment.task")
                 .setDelegate(Delegate.CPU)
-                // CutOut measured 2 threads as faster than 4, 6 or 8: the decoder is memory bound.
                 .setDelegateOptions(BaseOptions.DelegateOptions.CpuOptions.builder().setNumThreads(2).setUseXnnpack(true).build())
                 .build(),
         ).build(),
@@ -38,14 +32,12 @@ internal class MagicTouch(context: Context) : AutoCloseable {
     fun use(image: Bitmap) {
         if (image === source) return
         current?.close()
-        // Closing an MPImage recycles its bitmap, so MediaPipe gets a copy of its own.
         val copy = BitmapImageBuilder(image.copy(Bitmap.Config.ARGB_8888, false)).build()
         segmenter.setImage(copy)
         current = copy
         source = image
     }
 
-    /** Probability per pixel of the image in [use]. */
     fun segment(prompts: List<Prompt>): FloatArray {
         val image = checkNotNull(source)
         val strokes = prompts.groupBy { it.keep }.map { (keep, points) ->

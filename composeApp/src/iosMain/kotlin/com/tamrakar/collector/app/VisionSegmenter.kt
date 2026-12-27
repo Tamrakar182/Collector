@@ -39,10 +39,6 @@ import platform.Vision.VNInstanceMaskObservation
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
 
-/**
- * Apple's own subject lifting (iOS 17). It finds whole foreground objects by itself; a tap chooses
- * among those, so unlike Magic Touch it cannot cut out an arbitrary part.
- */
 internal class VisionSegmenter : SubjectSegmenter {
     override val capabilities = SegmenterCapabilities(anyPoint = true, negativePrompts = false)
     private val lane = Dispatchers.IO.limitedParallelism(1)
@@ -77,7 +73,6 @@ internal class VisionSegmenter : SubjectSegmenter {
         val problem = alloc<ObjCObjectVar<NSError?>>()
         var request = VNGenerateForegroundInstanceMaskRequest()
         if (!handler.performRequests(listOf(request), problem.ptr)) {
-            // Some devices, and simulators, cannot run it on the neural engine.
             request = VNGenerateForegroundInstanceMaskRequest()
             @Suppress("DEPRECATION")
             request.usesCPUOnly = true

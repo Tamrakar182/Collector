@@ -17,7 +17,6 @@ import com.tamrakar.collector.app.wallpaperScheme
 import com.tamrakar.collector.settings.AppSettings
 import com.tamrakar.collector.settings.Brightness
 
-/** A curated theme. The seed is only a starting point; every surface uses a generated role. */
 class CollectorTheme(val id: String, val label: String, val seed: Color, val style: PaletteStyle)
 
 val CuratedThemes = listOf(
@@ -47,7 +46,6 @@ fun themeMode(settings: AppSettings): ThemeMode {
     return ThemeMode(dark, settings.brightness == Brightness.AMOLED)
 }
 
-/** The full scheme for a curated theme in the current brightness. */
 @Composable
 fun schemeFor(id: String): ColorScheme {
     val mode = LocalThemeMode.current
@@ -71,7 +69,6 @@ fun AppTheme(settings: AppSettings, content: @Composable () -> Unit) {
     }
 }
 
-/** Recolours part of the app, such as one collection's card or canvas. */
 @Composable
 fun CollectionTheme(id: String, content: @Composable () -> Unit) =
     MaterialExpressiveTheme(

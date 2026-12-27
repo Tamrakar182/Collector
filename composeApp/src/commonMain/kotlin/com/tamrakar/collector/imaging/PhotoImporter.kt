@@ -16,13 +16,11 @@ import kotlin.time.TimeSource
 
 class ImportResult(val assets: List<Asset>, val failed: Int)
 
-/** Copies picked photos in and prepares their thumbnails. */
 class PhotoImporter(
     private val assets: AssetStore,
     private val services: PlatformServices,
     private val analytics: Analytics,
 ) {
-    // One at a time: full-size decodes are the largest allocations in the app.
     private val dispatcher = Dispatchers.IO.limitedParallelism(1)
 
     suspend fun import(photos: List<PickedPhoto>, onProgress: (Int) -> Unit = {}): ImportResult {
@@ -52,7 +50,6 @@ class PhotoImporter(
         null
     }
 
-    /** Keeps a picture this app made. [thumbnails] is for those that will be drawn. */
     suspend fun keep(image: PixelImage, lossless: Boolean, thumbnails: Boolean): Asset = withContext(dispatcher) {
         val bytes = services.codec.bytes(image, lossless)
         val asset = assets.import(okio.Buffer().write(bytes), services.codec::inspect) ?: error("Unreadable after encoding")

@@ -32,7 +32,6 @@ val CoverShape.polygon: RoundedPolygon
         CoverShape.GEM -> MaterialShapes.Gem
     }
 
-/** A shape part of the way between two polygons, stretched to fill whatever it is applied to. */
 class MorphShape(private val morph: Morph, private val progress: Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val path: Path = morph.toPath(progress)
@@ -47,7 +46,6 @@ class MorphShape(private val morph: Morph, private val progress: Float) : Shape 
     }
 }
 
-/** Springs from [rest] towards [active] while [on]. */
 @Composable
 fun morphingShape(rest: RoundedPolygon, active: RoundedPolygon, on: Boolean): Shape {
     val morph = remember(rest, active) { Morph(rest, active) }

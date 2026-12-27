@@ -51,10 +51,6 @@ class MaskOpsTest {
         for (y in 0 until h) for (x in 4 until w - 4) assertEquals(ramp[y * w + x], back[y * w + x], .02f)
     }
 
-    /**
-     * A soft, slightly misplaced mask (what upscaling the 512 px model output gives) next to a
-     * sharp photo edge should come out sharper and pulled onto that edge.
-     */
     @Test fun guidedFilterSnapsMaskToImageEdge() {
         val w = 64
         val h = 32

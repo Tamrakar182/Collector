@@ -3,7 +3,6 @@ package com.tamrakar.collector.imaging
 import kotlin.math.max
 import kotlin.math.min
 
-/** Upright image as straight (not premultiplied) ARGB, row by row. */
 class PixelImage(val width: Int, val height: Int, val argb: IntArray) {
     init { require(argb.size == width * height && width > 0 && height > 0) }
 
@@ -13,7 +12,6 @@ class PixelImage(val width: Int, val height: Int, val argb: IntArray) {
         return PixelImage(box.width, box.height, out)
     }
 
-    /** Box-averaged so that the longer side is at most [maxSide]. Transparent pixels do not tint their neighbours. */
     fun shrunk(maxSide: Int): PixelImage {
         val longest = max(width, height)
         if (longest <= maxSide) return this
@@ -41,13 +39,11 @@ class PixelImage(val width: Int, val height: Int, val argb: IntArray) {
         return PixelImage(w, h, out)
     }
 
-    /** Brightness from 0 to 1. */
     fun luma() = FloatArray(argb.size) { luma(argb[it]) }
 }
 
 internal fun luma(c: Int) = ((c shr 16 and 255) * .299f + (c shr 8 and 255) * .587f + (c and 255) * .114f) / 255f
 
-/** How much of each pixel is wanted, 0 to 255. */
 class Mask(val width: Int, val height: Int, val alpha: ByteArray) {
     init { require(alpha.size == width * height) }
 
@@ -56,7 +52,6 @@ class Mask(val width: Int, val height: Int, val alpha: ByteArray) {
 
     fun resized(w: Int, h: Int) = if (w == width && h == height) this else of(w, h, MaskOps.resample(floats(), width, height, w, h))
 
-    /** White with the mask as transparency: how masks are stored. */
     fun toImage() = PixelImage(width, height, IntArray(alpha.size) { (alpha[it].toInt() and 255 shl 24) or 0xFFFFFF })
 
     companion object {
@@ -65,29 +60,21 @@ class Mask(val width: Int, val height: Int, val alpha: ByteArray) {
     }
 }
 
-/** A cutout and where in the photo it came from. */
 class Cut(val image: PixelImage, val box: Box)
 
 object Cutter {
-    /**
-     * Applies [mask] to [photo] and trims to what is left; null when nothing is. Pixels that were
-     * cut away are written as zero, so the result cannot give away the background.
-     */
     fun cut(photo: PixelImage, mask: Mask, refine: Boolean): Cut? {
         val w = photo.width
         val h = photo.height
         require(mask.width == w && mask.height == h)
         var alpha = mask.floats()
         if (refine) {
-            // The filter holds about 14 working copies, so they are kept to 640 px on the longer side:
-            // phones may give an app no more than 100 to 200 MB.
             val side = max(w, h)
             alpha = MaskOps.tighten(
                 MaskOps.guidedFilter(photo.luma(), alpha, w, h, radius = max(3, side / 128), eps = 1.5e-3f, subsample = (side + 639) / 640),
             )
         }
         val solid = MaskOps.bounds(alpha, w, h) ?: return null
-        // Room for the soft edge just outside the half-way line.
         val box = Box(max(0, solid.left - 2), max(0, solid.top - 2), min(w, solid.right + 2), min(h, solid.bottom + 2))
         val out = IntArray(box.width * box.height)
         for (y in 0 until box.height) for (x in 0 until box.width) {
@@ -100,10 +87,6 @@ object Cutter {
         return Cut(PixelImage(box.width, box.height, out), box)
     }
 
-    /**
-     * Half-transparent edge pixels are a mix of subject and background, which shows as a dark or
-     * pale fringe on new paper. They take their colour from the solid pixels next to them instead.
-     */
     private fun clean(argb: IntArray, w: Int, h: Int) {
         val r = max(4, max(w, h) / 100)
         val solid = FloatArray(argb.size) { if (argb[it] ushr 24 >= SOLID) 1f else 0f }

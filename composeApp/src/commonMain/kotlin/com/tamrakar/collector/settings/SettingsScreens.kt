@@ -106,7 +106,6 @@ fun SettingsScreen() {
             SectionLabel("Diagnostics")
             Group {
                 Toggle("Keep a diagnostic log", "Timings, actions and errors, stored only on this device. Never names, text or photos.", settings.diagnostics) { on ->
-                    // Leave a mark on whichever side of the change is still recording.
                     if (!on) graph.analytics.track("diagnostics.enabled") { "on" to false }
                     graph.analytics.enabled = on
                     if (on) graph.analytics.track("diagnostics.enabled") { "on" to true }
@@ -150,7 +149,6 @@ fun SettingsScreen() {
     }
 }
 
-/** Rows joined into one rounded card, with a thin gap between them. */
 @Composable
 private fun Group(modifier: Modifier = Modifier, content: @Composable () -> Unit) =
     Column(modifier.clip(RoundedCornerShape(24.dp)), Arrangement.spacedBy(2.dp)) { content() }

@@ -3,13 +3,11 @@ package com.tamrakar.collector.canvas
 import kotlin.math.abs
 import kotlin.math.round
 
-/** A line to show while something is aligned. [at] is on the axis it fixes; from/to on the other. */
 data class Guide(val vertical: Boolean, val at: Double, val from: Double, val to: Double)
 
 data class Snap(val move: Vec, val guides: List<Guide>)
 
 object Snapping {
-    /** Nudge that lines [moving]'s edges or centre up with the nearest of [others]. World units. */
     fun align(moving: Rect, others: List<Rect>, tolerance: Double): Snap {
         var dx = Double.NaN
         var dy = Double.NaN
@@ -38,7 +36,6 @@ object Snapping {
         )
     }
 
-    /** Correction in degrees that brings [angle] to a multiple of [step], or null if not close. */
     fun rotation(angle: Double, step: Double = 45.0, tolerance: Double = 3.5): Double? {
         val d = round(angle / step) * step - angle
         return if (abs(d) <= tolerance) d else null

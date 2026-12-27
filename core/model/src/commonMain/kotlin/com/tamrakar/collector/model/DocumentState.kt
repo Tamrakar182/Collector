@@ -2,7 +2,6 @@ package com.tamrakar.collector.model
 
 import kotlinx.serialization.Serializable
 
-/** A document at one point in its history. */
 @Serializable
 data class DocumentState(
     val id: String,
@@ -15,13 +14,8 @@ data class DocumentState(
     val topZ get() = elements.values.maxOfOrNull { it.z } ?: 0.0
 }
 
-/** [upserted] and [removed] let storage and the spatial index update only what changed. */
 class Reduction(val state: DocumentState, val upserted: Set<String>, val removed: Set<String>)
 
-/**
- * Pure and total: the same operations in the same order always give the same document, and an
- * operation about an element that no longer exists is ignored rather than failing.
- */
 object OperationReducer {
     fun reduce(state: DocumentState, op: CanvasOperation): Reduction {
         val next = state.copy(lamport = maxOf(state.lamport, op.lamport))

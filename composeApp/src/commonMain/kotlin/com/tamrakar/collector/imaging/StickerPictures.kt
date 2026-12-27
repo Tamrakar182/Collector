@@ -10,12 +10,9 @@ import kotlinx.coroutines.sync.withLock
 import okio.Path
 import kotlin.time.TimeSource
 
-/** Finds or makes the file behind a `StickerContent.pictureId`. Never on the main thread. */
 class StickerPictures(private val assets: AssetStore, private val services: PlatformServices, private val analytics: Analytics) {
-    // One at a time: the same picture is often asked for in two sizes at once, and each is large.
     private val making = Mutex()
 
-    /** Null when the cutout itself cannot be read. */
     suspend fun file(pictureId: String): Path? {
         val cut = pictureId.substringBefore(SEPARATOR)
         val key = pictureId.substringAfter(SEPARATOR, "")

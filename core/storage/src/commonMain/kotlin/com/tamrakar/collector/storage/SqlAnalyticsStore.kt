@@ -37,7 +37,6 @@ class SqlAnalyticsStore(private val db: AnalyticsDatabase) : AnalyticsStore {
     fun count(): Long = q.count().executeAsOne()
     fun clear() { q.clear() }
 
-    /** One JSON object per line, oldest first. */
     fun export(sink: BufferedSink) {
         var after = 0L
         while (true) {

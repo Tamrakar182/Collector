@@ -9,10 +9,8 @@ import com.google.mediapipe.tasks.core.Delegate
 import com.google.mediapipe.tasks.vision.objectdetector.ObjectDetector
 import kotlin.math.max
 
-/** A detected object, in image pixels. */
 internal class Subject(val box: RectF, val score: Float)
 
-/** EfficientDet-Lite2 through MediaPipe, adapted from CutOut. Finds where to point Magic Touch. */
 internal class SubjectDetector(context: Context) : AutoCloseable {
     private val detector = ObjectDetector.createFromOptions(
         context,
@@ -24,7 +22,6 @@ internal class SubjectDetector(context: Context) : AutoCloseable {
     )
 
     fun detect(image: Bitmap): List<Subject> {
-        // The model sees 448 px, so a smaller copy loses nothing.
         val k = minOf(1f, 640f / max(image.width, image.height))
         val copy = if (k < 1f) Bitmap.createScaledBitmap(image, max(1, (image.width * k).toInt()), max(1, (image.height * k).toInt()), true)
         else image.copy(Bitmap.Config.ARGB_8888, false)

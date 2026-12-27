@@ -34,10 +34,6 @@ import com.tamrakar.collector.rendering.ElementScope
 import com.tamrakar.collector.rendering.drawPattern
 import kotlin.math.max
 
-/**
- * The drawing surface. Camera, selection and gesture state are read only while drawing, so moving
- * things redraws this one node and recomposes nothing.
- */
 @Composable
 fun CanvasView(editor: EditorState, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
@@ -86,7 +82,6 @@ fun CanvasView(editor: EditorState, modifier: Modifier = Modifier) {
                             if (event.changes.none { it.pressed }) break
                         }
                     } finally {
-                        // Reached with fingers still down only when the system takes the gesture away.
                         if (!machine.isIdle) machine.cancel()
                     }
                 }
@@ -138,7 +133,6 @@ private fun Vec.offset() = Offset(x.toFloat(), y.toFloat())
 
 internal fun Color.luminanceIsDark() = red * .3f + green * .59f + blue * .11f < .5f
 
-/** Cheap rejection using the bounding circle, which needs no trigonometry. */
 private fun com.tamrakar.collector.model.ElementTransform.nearlyIn(view: com.tamrakar.collector.canvas.Rect): Boolean {
     val r = (scaledWidth + scaledHeight) / 2
     return x + r >= view.left && x - r <= view.right && y + r >= view.top && y - r <= view.bottom
@@ -161,7 +155,6 @@ private fun DrawScope.drawSelection(editor: EditorState, color: Color, knob: Col
     val frame = editor.selectionCorners() ?: return
     val locked = items.all { it.locked }
     outline(frame, 2f, if (items.size > 1 || locked) PathEffect.dashPathEffect(floatArrayOf(8 * density, 6 * density)) else null)
-    // Handles would only be in the way while the fingers are already doing the work.
     if (editor.session != null) return
     val handles = editor.handles()
     val rotate = handles.firstOrNull { it.first == Handle.ROTATE }?.second

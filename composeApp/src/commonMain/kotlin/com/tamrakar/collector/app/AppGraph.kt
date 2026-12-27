@@ -29,9 +29,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Hand-wired dependencies, created once per process. */
 class AppGraph(val services: PlatformServices) {
-    /** One thread at a time, in order: this is what keeps an operation log a log. */
     val storage = Dispatchers.IO.limitedParallelism(1)
     private val diagnostics = Dispatchers.IO.limitedParallelism(1)
 
@@ -39,7 +37,6 @@ class AppGraph(val services: PlatformServices) {
     private val background = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val analytics = AnalyticsRecorder(events, newId(), background, diagnostics)
 
-    /** Outlives screens, so saving finishes even if the user leaves straight away. */
     val scope = CoroutineScope(
         SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> analytics.error("app.background_failure", e) },
     )
@@ -57,13 +54,11 @@ class AppGraph(val services: PlatformServices) {
     val covers = CoverRenderer(this)
     val state = AppState(this)
 
-    /** Loads nothing until it is first asked for something. */
     val segmenter by lazy { services.segmenter?.invoke(analytics) }
 
     init {
         analytics.enabled = settings.value.diagnostics
         analytics.track("app.started") { "debug" to services.debug }
-        // Housekeeping, well clear of startup: storage has one lane and the library needs it first.
         scope.launch { delay(CLEANUP_DELAY_MS); withContext(storage) { assets.collectOrphans() } }
     }
 

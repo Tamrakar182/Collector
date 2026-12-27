@@ -23,12 +23,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
-/** Proportions of the exported picture; no [ratio] means the piece's own, or whatever is typed. */
 enum class ExportShape(val label: String, val ratio: Double? = null) {
     ORIGINAL("Original"), SQUARE("Square", 1.0), PORTRAIT("4:5", 4 / 5.0), STORY("9:16", 9 / 16.0), WIDE("16:9", 16 / 9.0), CUSTOM("Custom")
 }
 
-/** The export screen for one piece. Main thread only. Nothing here changes the document. */
 class ExportState(private val graph: AppGraph, private val editor: EditorState, content: ElementContent) {
     private val scope = CoroutineScope(graph.scope.coroutineContext + SupervisorJob(graph.scope.coroutineContext[Job]))
     private val documentId = editor.document.id
@@ -36,13 +34,11 @@ class ExportState(private val graph: AppGraph, private val editor: EditorState, 
     val canSave = graph.services.saveImage != null
     val canShare = graph.services.shareFile != null
 
-    /** Null until the picture has been read. */
     var source by mutableStateOf<ExportSource?>(null)
         private set
     var shape by mutableStateOf(ExportShape.ORIGINAL)
         private set
 
-    /** As typed, so either can be empty or out of range for a moment. */
     var width by mutableStateOf("")
         private set
     var height by mutableStateOf("")
@@ -79,7 +75,6 @@ class ExportState(private val graph: AppGraph, private val editor: EditorState, 
     fun choose(next: ExportShape) {
         shape = next
         val s = source ?: return
-        // Custom starts from whatever was there.
         val frame = ExportFrame.around(s.width, s.height, ratio() ?: return)
         width = frame.width.toString()
         height = frame.height.toString()

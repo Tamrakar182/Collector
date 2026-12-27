@@ -4,23 +4,16 @@ import kotlin.time.TimeSource
 
 enum class Level { DEBUG, INFO, WARN, ERROR }
 
-/**
- * One diagnostic record. It never leaves the device unless the user exports it, and it cannot hold
- * user content: attributes are numbers, flags or short lowercase tokens (see [Attributes]).
- */
 class AnalyticsEvent(
     val name: String,
     val level: Level = Level.INFO,
     val attributes: Map<String, String> = emptyMap(),
     val durationMs: Double? = null,
     val documentId: String? = null,
-    /** Links to the persistent canvas operation this event is about. */
     val operationId: String? = null,
-    /** Exception class names and code locations only; messages may contain paths. */
     val stack: String? = null,
 )
 
-/** The only way to put values on an event; there is deliberately no overload for free text. */
 class Attributes {
     internal val values = LinkedHashMap<String, String>()
 
@@ -28,7 +21,6 @@ class Attributes {
     infix fun String.to(value: Boolean) { values[this] = value.toString() }
     infix fun String.to(value: Enum<*>) { values[this] = value.name.lowercase() }
 
-    /** For fixed identifiers written in code. Anything that is not token-shaped is dropped. */
     fun token(key: String, value: String) {
         values[key] = if (TOKEN.matches(value)) value else "invalid"
     }
@@ -60,7 +52,6 @@ fun Analytics.track(
 fun Analytics.error(name: String, error: Throwable, documentId: String? = null, attributes: Attributes.() -> Unit = {}) =
     record(AnalyticsEvent(name, Level.ERROR, Attributes().apply(attributes).values, documentId = documentId, stack = error.safeStack()))
 
-/** Times [block]. A failure is recorded as `<name>.failed` and rethrown. */
 inline fun <T> Analytics.span(
     name: String,
     documentId: String? = null,
@@ -80,7 +71,6 @@ inline fun <T> Analytics.span(
     return result
 }
 
-/** Class names and frames of the whole cause chain, with every message removed. */
 fun Throwable.safeStack(): String = buildString {
     var current: Throwable? = this@safeStack
     var depth = 0
@@ -89,7 +79,6 @@ fun Throwable.safeStack(): String = buildString {
         appendLine(current::class.simpleName ?: "Throwable")
         current.stackTraceToString().lineSequence()
             .map { it.trim() }
-            // JVM frames start with "at "; Kotlin/Native frames start with a frame number.
             .filter { it.startsWith("at ") || FRAME.containsMatchIn(it) }
             .take(16)
             .forEach { appendLine("  $it") }

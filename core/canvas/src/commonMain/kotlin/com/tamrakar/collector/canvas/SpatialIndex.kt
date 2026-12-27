@@ -6,11 +6,6 @@ import kotlin.math.log2
 import kotlin.math.max
 import kotlin.math.pow
 
-/**
- * Hierarchical grid. Each item goes in one cell, on the level whose cell size is at least the
- * item's own size, so inserts and moves are constant time and a query looks at a handful of cells
- * per level. It has no bounds to outgrow, which suits an infinite canvas.
- */
 class SpatialIndex<T : Any> {
     private data class Cell(val x: Long, val y: Long)
     private class Entry<T>(val key: T, var bounds: Rect, var level: Int, var cell: Cell)
@@ -50,7 +45,6 @@ class SpatialIndex<T : Any> {
     fun query(area: Rect, into: MutableCollection<T> = ArrayList()): MutableCollection<T> {
         for ((level, cells) in levels) {
             val size = 2.0.pow(level)
-            // Items are at most one cell wide and filed by centre, so they reach half a cell out.
             val x0 = floor(area.left / size - .5).toLong()
             val x1 = floor(area.right / size + .5).toLong()
             val y0 = floor(area.top / size - .5).toLong()

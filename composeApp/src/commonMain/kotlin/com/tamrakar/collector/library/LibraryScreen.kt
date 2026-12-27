@@ -284,7 +284,6 @@ private fun Empty(state: LibraryState, onCreate: () -> Unit) {
     }
 }
 
-/** One paper cut-out of the empty state; it drops into place once and then stays still. */
 @Composable
 private fun Piece(shape: androidx.graphics.shapes.RoundedPolygon, color: Color, size: Int, x: Int, y: Int, tilt: Float) {
     var landed by remember { mutableStateOf(false) }
@@ -309,7 +308,6 @@ private fun CollectionCard(
     val source = remember { MutableInteractionSource() }
     var menu by remember { mutableStateOf(false) }
     val rest = item.appearance.cover.polygon
-    // Uneven heights, but the same ones every time for a given collection.
     val tall = remember(item.id) { listOf(1f, .8f, .92f)[abs(item.id.hashCode()) % 3] }
     val cover = @Composable { m: Modifier ->
         Box(m.clip(pressShape(rest, if (item.appearance.cover == CoverShape.SQUIRCLE) MaterialShapes.Cookie4Sided else MaterialShapes.Square, source))
@@ -436,7 +434,6 @@ private fun CreateSheet(photoCount: Int, onDismiss: () -> Unit, onCreate: (Strin
     }
 }
 
-/** The chosen cover shape, morphing from whatever was chosen before. */
 @Composable
 private fun CoverMark(cover: CoverShape, modifier: Modifier) {
     var from by remember { mutableStateOf(cover) }

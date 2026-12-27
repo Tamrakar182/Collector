@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Checks promises that a library update could quietly break: no Android permissions, and notices included.
 set -euo pipefail
 apk=$1
 sdk=${ANDROID_HOME:-$HOME/Library/Android/sdk}

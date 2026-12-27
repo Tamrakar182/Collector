@@ -16,7 +16,6 @@ import kotlinx.coroutines.withContext
 enum class Shelf(val label: String) { ALL("All"), FAVORITES("Favourites"), ARCHIVE("Archive"), TRASH("Trash") }
 
 class LibraryState(private val graph: AppGraph, private val app: AppState) {
-    /** Null until the first load finishes, so an empty state never flashes at startup. */
     var collections by mutableStateOf<List<DocumentSummary>?>(null)
         private set
     var shelf by mutableStateOf(Shelf.ALL)

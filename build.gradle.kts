@@ -13,7 +13,6 @@ plugins {
     alias(libs.plugins.aboutlibraries) apply false
 }
 
-// Otherwise the bytecode version follows whichever JDK happens to run Gradle.
 subprojects {
     tasks.withType<KotlinJvmCompile>().configureEach { compilerOptions.jvmTarget = JvmTarget.JVM_17 }
 }

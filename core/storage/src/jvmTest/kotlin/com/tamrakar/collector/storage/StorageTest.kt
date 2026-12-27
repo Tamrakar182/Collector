@@ -18,7 +18,6 @@ class StorageTest {
     private lateinit var store: DocumentStore
     private lateinit var assets: AssetStore
 
-    /** What a new process does. */
     private fun restart() {
         db = DatabaseFactory(dir.path).collector()
         store = DocumentStore(db, registry, now = { clock++ })
@@ -50,7 +49,6 @@ class StorageTest {
         assertEquals(state, opened.state)
         assertEquals(Viewport(1e9, -4.0, 2.5), opened.viewport)
 
-        // Undo still works on edits made before the restart.
         val (op, payload) = opened.history.nextUndo()!!
         val undone = store.edit(opened.state, payload, OperationRole.UNDO, op.id)
         assertEquals(0.0, undone.elements.getValue("a").transform.rotation)

@@ -11,10 +11,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** Draws a [StickerStyle] around a cutout. Pure and repeatable: same input, same pixels. */
 object StickerStyler {
 
-    /** The result is larger than [cut] by exactly the style's insets. */
     fun render(cut: PixelImage, style: StickerStyle): PixelImage {
         val side = max(cut.width, cut.height)
         val insets = style.insets
@@ -61,7 +59,6 @@ object StickerStyler {
 
     private val Backed = setOf(StickerFinish.OUTLINE, StickerFinish.PATTERN, StickerFinish.HOLO, StickerFinish.POLAROID, StickerFinish.STAMP)
 
-    /** [rgb] at [alpha] on top of straight-alpha [below]. */
     internal fun over(below: Int, rgb: Int, alpha: Float): Int {
         if (alpha <= 0f) return below
         val ba = (below ushr 24) / 255f
@@ -80,7 +77,6 @@ object StickerStyler {
         val src = cut.argb
         return when (finish) {
             StickerFinish.MONO -> IntArray(src.size) {
-                // A little more contrast than plain grey, or photos look washed out.
                 val l = luma(src[it])
                 val v = ((l * l * (3 - 2 * l) * .5f + l * .5f) * 255).toInt().coerceIn(0, 255)
                 (src[it] and (255 shl 24)) or (v shl 16) or (v shl 8) or v
@@ -92,7 +88,6 @@ object StickerStyler {
                     val x1 = min(w, bx + cell)
                     val y1 = min(h, by + cell)
                     val c = cut.crop(Box(bx, by, x1, y1)).shrunk(1).argb[0]
-                    // Whole blocks or nothing, so the outline is blocky too.
                     if (c ushr 24 > 110) for (y in by until y1) out.fill(c or (255 shl 24), y * w + bx, y * w + x1)
                 }
                 out
@@ -103,7 +98,6 @@ object StickerStyler {
                 IntArray(src.size) { i ->
                     val x = (i % w).toFloat()
                     val y = (i / w).toFloat()
-                    // A grid turned 45 degrees, as in print.
                     val u = (x + y) * .70711f / pitch
                     val v = (y - x) * .70711f / pitch
                     val du = u - floor(u) - .5f
@@ -117,7 +111,6 @@ object StickerStyler {
         }
     }
 
-    /** Exact distance in pixels to the nearest solid pixel (Felzenszwalb and Huttenlocher). */
     internal fun distances(image: IntArray, w: Int, h: Int): FloatArray {
         val far = 1e12f
         val d = FloatArray(w * h) { if (image[it] ushr 24 > 127) 0f else far }
@@ -183,7 +176,6 @@ object StickerStyler {
             val py = y - glow + .5f
             val i = y * w + x
             base[i] = if (stamp) {
-                // Holes sit on the edge itself, evenly spaced, one at each corner.
                 val hx = (px / cw * nx).roundToInt() * cw.toFloat() / nx
                 val hy = (py / ch * ny).roundToInt() * ch.toFloat() / ny
                 val edgeX = min(px, cw - px)
@@ -201,14 +193,12 @@ object StickerStyler {
         }
     }
 
-    /** White cards get a pale window, or a white sticker would vanish into its own frame. */
     private fun tint(c: Int) = if (c and 0xFFFFFF == 0xFFFFFF) 0xFFE9E4DA.toInt() else c
 
     private fun stripes(x: Int, y: Int, side: Int, color: Int): Int {
         val pitch = side * .045f
         val t = (x + y) / pitch
         val soft = (abs(t - floor(t) - .5f) - .25f) * pitch
-        // White on white would be no pattern at all.
         val ink = if (color and 0xFFFFFF == 0xFFFFFF) 0xFFE5484D.toInt() else color
         return over(0xFFFFFFFF.toInt(), ink, (soft + .5f).coerceIn(0f, 1f))
     }

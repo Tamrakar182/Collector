@@ -66,7 +66,6 @@ import kotlinx.coroutines.delay
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** Front to back, including hidden and locked elements that the canvas itself cannot reach. */
 @Composable
 fun LayersSheet(editor: EditorState, onDismiss: () -> Unit) {
     val layers = remember(editor.document) { editor.document.drawOrder().asReversed() }
@@ -150,7 +149,6 @@ internal fun Paper(argb: Long?, on: Boolean, automatic: String = "Auto", automat
     }
 }
 
-/** Exact, one-handed control of everything the two-finger gestures do. */
 @Composable
 fun InspectorSheet(editor: EditorState, onDismiss: () -> Unit) {
     val e = editor.selected.singleOrNull()
@@ -165,7 +163,6 @@ fun InspectorSheet(editor: EditorState, onDismiss: () -> Unit) {
                 if (editor.canExport(e)) MorphIconButton(Icons.Rounded.IosShare, "Export", { onDismiss(); editor.startExport() }, tonal = true)
                 MorphIconButton(if (e.locked) Icons.Rounded.Lock else Icons.Rounded.LockOpen, if (e.locked) "Unlock" else "Lock", { editor.toggleLock() }, tonal = true)
             }
-            // Saved when the thumb is let go, so one drag is one step of history.
             Adjust("Opacity", "%", e.opacity * 100, 5f..100f, e.id, !e.locked) { v -> editor.setAttributes(setOf(e.id)) { it.copy(opacity = v / 100) } }
             Adjust("Rotation", "°", e.transform.rotation.toFloat(), -180f..180f, e.id, !e.locked) { editor.rotateTo(e.id, it.toDouble()) }
             Adjust("Size", "%", (e.transform.scale * 100).toFloat(), 10f..400f, e.id, !e.locked) { v -> editor.setTransform(e.id) { it.copy(scale = v / 100.0) } }
@@ -183,7 +180,6 @@ private fun Adjust(label: String, unit: String, value: Float, range: ClosedFloat
     Slider(shown.coerceIn(range), { shown = it }, Modifier.semantics { contentDescription = label }, enabled, valueRange = range, onValueChangeFinished = { onDone(shown) })
 }
 
-/** Live numbers for this canvas. Refreshes twice a second so that it does not disturb what it measures. */
 @Composable
 fun DebugInspector(editor: EditorState, modifier: Modifier) {
     val graph = LocalGraph.current
@@ -200,7 +196,6 @@ fun DebugInspector(editor: EditorState, modifier: Modifier) {
         "hits ${i.hits * 100 / lookups}%", "loading ${i.pendingCount}",
         "x ${editor.camera.x.roundToInt()}  y ${editor.camera.y.roundToInt()}", "zoom ${editor.zoomPercent}%",
     )
-    // A plain box, unlike a Surface, lets touches through to the canvas.
     Box(modifier.padding(8.dp).clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = .78f))) {
         Text(lines.joinToString("\n"), Modifier.padding(10.dp), Color.White, style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace))
     }

@@ -4,27 +4,22 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
-/** One meaningful edit. Immutable once written; the ordered list of these is the document. */
 @Serializable
 data class CanvasOperation(
     val id: String,
     val documentId: String,
     val actorId: String,
-    /** Lamport clock: greater than that of every operation this actor had seen. */
     val lamport: Long,
     val timestamp: Long,
     val payload: OperationPayload,
     val role: OperationRole = OperationRole.EDIT,
-    /** For UNDO and REDO: the EDIT whose effect is being taken back or reapplied. */
     val targetId: String? = null,
     val version: Int = CURRENT_VERSION,
-    /** Assets this operation needs in order to be replayed, even after its elements are gone. */
     val assetIds: Set<String> = emptySet(),
 ) {
     companion object {
         const val CURRENT_VERSION = 1
 
-        /** Total order that does not depend on wall clocks agreeing. */
         val Order: Comparator<CanvasOperation> =
             compareBy({ it.lamport }, { it.actorId }, { it.id })
     }
@@ -34,19 +29,15 @@ data class CanvasOperation(
 enum class OperationRole {
     EDIT, UNDO, REDO,
 
-    /** Recorded in history but not something undo should walk through, such as a rename. */
     META,
 }
 
 @Serializable
 sealed interface OperationPayload {
-    /** Elements touched, in no particular order. */
     val elementIds: List<String>
 
-    /** The payload that takes this one back. */
     fun inverse(): OperationPayload
 
-    /** Short stable name, used for storage and analytics. */
     val kind: String
 }
 
@@ -61,7 +52,6 @@ data class ElementsAdded(val elements: List<CanvasElement>, val source: AddSourc
 @Serializable
 enum class AddSource { CREATE, IMPORT, DUPLICATE, RESTORE }
 
-/** Carries the full elements, so history can bring them back and replay can show them leave. */
 @Serializable
 @SerialName("removed")
 data class ElementsRemoved(val elements: List<CanvasElement>) : OperationPayload {
@@ -73,10 +63,6 @@ data class ElementsRemoved(val elements: List<CanvasElement>) : OperationPayload
 @Serializable
 data class TransformChange(val id: String, val before: ElementTransform, val after: ElementTransform)
 
-/**
- * A finished move, rotate or resize. [path] is a thinned recording of the gesture for replay;
- * the result never depends on it.
- */
 @Serializable
 @SerialName("transformed")
 data class ElementsTransformed(
@@ -102,10 +88,6 @@ data class AttributesChanged(val changes: List<AttributeChange>) : OperationPayl
     override val kind get() = "attributes_changed"
 }
 
-/**
- * One set of elements takes the place of another in a single step, such as a photo becoming the
- * stickers cut from it. An id may be on both sides, which keeps that element's identity.
- */
 @Serializable
 @SerialName("replaced")
 data class ElementsReplaced(val before: List<CanvasElement>, val after: List<CanvasElement>) : OperationPayload {
@@ -117,7 +99,6 @@ data class ElementsReplaced(val before: List<CanvasElement>, val after: List<Can
 @Serializable
 data class ContentChange(val id: String, val before: JsonObject, val after: JsonObject)
 
-/** Changes what an element is, not where it is. Both sides use the element's current schema version. */
 @Serializable
 @SerialName("content")
 data class ContentChanged(val changes: List<ContentChange>) : OperationPayload {
@@ -153,10 +134,8 @@ data class DocumentRenamed(val before: String, val after: String) : OperationPay
     override val kind get() = "document_renamed"
 }
 
-/** Cumulative gesture transform about a fixed pivot, sampled over time. */
 @Serializable
 data class MotionPath(val pivotX: Double, val pivotY: Double, val samples: List<MotionSample>) {
-    /** Plays the same journey backwards, expressed relative to where it ended. */
     fun reversed(): MotionPath {
         val end = samples.lastOrNull() ?: return this
         return MotionPath(
@@ -168,6 +147,5 @@ data class MotionPath(val pivotX: Double, val pivotY: Double, val samples: List<
     }
 }
 
-/** [t] is milliseconds from the start; the rest is relative to the start. */
 @Serializable
 data class MotionSample(val t: Long, val dx: Double, val dy: Double, val scale: Double = 1.0, val rotation: Double = 0.0)

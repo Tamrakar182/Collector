@@ -24,18 +24,14 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/** Magic Touch v2 for "this thing here", EfficientDet to find things unasked. Adapted from CutOut. */
 class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : SubjectSegmenter {
     private val context = context.applicationContext
     override val capabilities = SegmenterCapabilities(anyPoint = true, negativePrompts = true)
 
-    // The models are not thread safe. The thread goes away when it has been idle for a while.
     private val thread = ThreadPoolExecutor(1, 1, 20, TimeUnit.SECONDS, LinkedBlockingQueue()) {
         Thread(it, "segmenter")
     }.apply { allowCoreThreadTimeOut(true) }.asCoroutineDispatcher()
 
-    // Two instances: one keeps the whole photo encoded, the other takes close-ups, so a close-up
-    // never throws away the encoding every other tap relies on.
     private var whole: MagicTouch? = null
     private var close: MagicTouch? = null
     private var detector: SubjectDetector? = null
@@ -48,7 +44,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
 
     private fun bitmap(image: PixelImage): Bitmap {
         bitmap?.let { if (source === image) return it }
-        // Models see opaque pictures; transparent areas become white, not black.
         val solid = IntArray(image.argb.size) {
             val c = image.argb[it]
             if (c ushr 24 == 255) c else {
@@ -74,7 +69,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
         if (found.isEmpty()) {
             val middle = pick(b, listOf(Prompt(w / 2f, h / 2f)))
             val box = MaskOps.bounds(middle, w, h)
-            // Better to ask for a tap than to offer a wall or the floor.
             return@withContext if (box == null || box.area > .9f * w * h || MaskOps.edgeShare(middle, w, h) > .2f || MaskOps.count(middle) < .01f * w * h) emptyList()
             else listOf(SubjectMask(Mask.of(w, h, middle), confidence(middle)))
         }
@@ -83,7 +77,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
         found.take(3).filterIndexed { i, s -> i == 0 || (s.score >= .5f && prominence(s, w, h) > .35f * lead) }.mapNotNull { s ->
             coroutineContext.ensureActive()
             val mask = pick(b, listOf(bestPoint(b, s)))
-            // Two detections of one thing would otherwise become two stickers of it.
             if (MaskOps.count(mask) == 0 || kept.any { MaskOps.iou(it, mask) > .6f }) null else {
                 kept += mask
                 SubjectMask(Mask.of(w, h, mask), s.score)
@@ -97,10 +90,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
         source = null; bitmap = null
     }
 
-    /**
-     * A first pass over the whole frame finds the object. When it is small, a second pass on a crop
-     * around it recovers detail lost at the model's 768 px input.
-     */
     private suspend fun pick(image: Bitmap, prompts: List<Prompt>): FloatArray {
         val w = image.width
         val h = image.height
@@ -117,7 +106,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
             use(Bitmap.createBitmap(image, area.left, area.top, area.width, area.height))
             segment(inside.map { it.copy(x = it.x - area.left, y = it.y - area.top) })
         }
-        // If the two disagree badly, cropping changed what the point lands on: trust the overview.
         val before = FloatArray(area.width * area.height)
         for (y in 0 until area.height) System.arraycopy(coarse, (area.top + y) * w + area.left, before, y * area.width, area.width)
         if (MaskOps.iou(before, fine) < .5f) return coarse
@@ -126,7 +114,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
         return out
     }
 
-    /** The middle of a box is often background, such as between legs. Keeps the point whose mask fills it best. */
     private fun bestPoint(image: Bitmap, subject: Subject): Prompt {
         val b = subject.box
         val target = Box(b.left.toInt(), b.top.toInt(), b.right.toInt() + 1, b.bottom.toInt() + 1)
@@ -142,7 +129,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
         return best
     }
 
-    /** Larger, surer and more central detections win. */
     private fun prominence(s: Subject, w: Int, h: Int): Float {
         val area = s.box.width() * s.box.height() / (w.toFloat() * h)
         val dx = s.box.centerX() / w - .5f
@@ -168,7 +154,6 @@ class MagicTouchSegmenter(context: Context, private val analytics: Analytics) : 
         }
     }
 
-    /** Tapping still works without it. */
     private fun failed(e: Throwable): List<Subject> {
         detectorFailed = true
         analytics.error("segmentation.detector_unavailable", e)

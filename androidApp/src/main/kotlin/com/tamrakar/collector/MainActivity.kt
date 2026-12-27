@@ -17,7 +17,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent { CollectorApp(graph) }
-        // Not when recreated: the same photos would be added again.
         if (savedInstanceState == null) receive(intent)
     }
 

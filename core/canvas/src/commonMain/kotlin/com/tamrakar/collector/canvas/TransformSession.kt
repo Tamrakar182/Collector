@@ -9,14 +9,9 @@ import com.tamrakar.collector.model.TransformChange
 import kotlin.math.abs
 import kotlin.math.max
 
-/**
- * One uninterrupted manipulation of a selection. The raw finger motion is accumulated separately
- * from what is shown, so snapping can grab and let go without the content drifting off the finger.
- */
 class TransformSession(
     elements: List<CanvasElement>,
     private val startedAt: Long,
-    /** Bounds of nearby things worth lining up with; empty turns alignment off. */
     private val neighbours: List<Rect> = emptyList(),
 ) {
     private val before: Map<String, ElementTransform> = elements.associate { it.id to it.transform }
@@ -34,11 +29,9 @@ class TransformSession(
     var rotationSnapped = false
         private set
 
-    /** Current placement of everything in the session. */
     var transforms: Map<String, ElementTransform> = before
         private set
 
-    /** [about] and [move] are in world units. Returns true when a new snap engaged. */
     fun update(time: Long, about: Vec, move: Vec, zoom: Double, rotation: Double, tolerance: Double): Boolean {
         val limited = zoom.coerceIn(MIN_SIZE / (smallest * raw.scale), MAX_SIZE / (largest * raw.scale))
         raw = raw.then(about, move, limited, rotation)
@@ -65,7 +58,6 @@ class TransformSession(
         return (rotationSnapped && !wasSnapped) || guides.any { g -> oldGuides.none { it.vertical == g.vertical && it.at == g.at } }
     }
 
-    /** The operation to save, or null when nothing actually moved. */
     fun finish(time: Long): ElementsTransformed? {
         val changes = before.map { (id, t) -> TransformChange(id, t, transforms.getValue(id)) }.filter { it.before != it.after }
         if (changes.isEmpty()) return null
@@ -82,7 +74,6 @@ class TransformSession(
     private fun sample(t: Long) = MotionSample(t, shown.offset.x, shown.offset.y, shown.scale, shown.rotation)
 
     companion object {
-        /** Longest side, in world units. */
         const val MIN_SIZE = 4.0
         const val MAX_SIZE = 1_000_000.0
         const val SAMPLE_MS = 50L

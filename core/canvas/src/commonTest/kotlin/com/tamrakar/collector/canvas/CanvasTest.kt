@@ -35,7 +35,6 @@ class CameraTest {
     @Test fun stableFarFromTheOrigin() {
         val far = camera.copy(x = 1e10, y = -1e10)
         near(Vec(1.5, 2.5), far.toScreen(far.toWorld(Vec(1.5, 2.5))), 1e-4)
-        // Neighbouring pixels remain distinguishable, which Float world coordinates could not do.
         val gap = far.screenX(1e10 + 0.4) - far.screenX(1e10)
         near(1.0, gap, 1e-4)
     }

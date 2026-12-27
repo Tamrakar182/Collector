@@ -43,14 +43,12 @@ private val graph by lazy {
     )
 }
 
-/** The system share sheet, which also offers saving pictures to Photos. */
 @OptIn(ExperimentalForeignApi::class)
 private fun share(path: Path) {
     val windows = UIApplication.sharedApplication.connectedScenes.filterIsInstance<UIWindowScene>().flatMap { it.windows.filterIsInstance<UIWindow>() }
     var host = (windows.firstOrNull { it.isKeyWindow() } ?: windows.firstOrNull())?.rootViewController ?: return
     while (true) host = host.presentedViewController ?: break
     val sheet = UIActivityViewController(listOf(NSURL.fileURLWithPath(path.toString())), null)
-    // An iPad shows it as a popover, which must point at something.
     sheet.popoverPresentationController?.let {
         it.sourceView = host.view
         it.sourceRect = host.view.bounds.useContents { CGRectMake(size.width / 2, size.height / 2, .0, .0) }
@@ -59,7 +57,7 @@ private fun share(path: Path) {
     host.presentViewController(sheet, animated = true, completion = null)
 }
 
-@Suppress("unused", "FunctionName") // Called from Swift.
+@Suppress("unused", "FunctionName")
 fun MainViewController(): UIViewController = ComposeUIViewController { CollectorApp(graph) }
 
 @Composable

@@ -11,7 +11,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** Minimal in-memory log, doing what the storage layer does. */
 private class Log {
     var state = DocumentState("d", "Untitled")
     val ops = ArrayList<CanvasOperation>()
@@ -33,7 +32,6 @@ private fun element(id: String, z: Double = 1.0) = CanvasElement(
     PhotoType.encode(PhotoContent("hash", 100, 50)), createdAt = 1, modifiedAt = 1,
 )
 
-/** modifiedAt says when, not what, so it is not part of "the same picture". */
 private fun DocumentState.content() = Triple(title, appearance, elements.mapValues { it.value.copy(modifiedAt = 0) })
 
 class HistoryTest {
@@ -88,16 +86,13 @@ class HistoryTest {
                     7 -> log.redo()
                 }
             }
-            // Replaying the serialized log gives exactly the live document.
             val json = log.ops.map { CollectorJson.encodeToString(CanvasOperation.serializer(), it) }
             val decoded = json.map { CollectorJson.decodeFromString(CanvasOperation.serializer(), it) }
             assertEquals(log.state, OperationReducer.replay(DocumentState("d", "Untitled"), decoded))
 
-            // Resuming from any middle state gives the same result as from the beginning.
             val middle = OperationReducer.replay(DocumentState("d", "Untitled"), decoded.take(50))
             assertEquals(log.state, OperationReducer.replay(middle, decoded.drop(50)))
 
-            // History rebuilt after a restart can still undo everything.
             val restarted = HistoryManager(decoded)
             assertEquals(log.history.canUndo, restarted.canUndo)
             assertEquals(log.history.nextRedo()?.first?.id, restarted.nextRedo()?.first?.id)

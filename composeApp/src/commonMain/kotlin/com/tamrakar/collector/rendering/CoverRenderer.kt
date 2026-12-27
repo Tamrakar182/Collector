@@ -14,16 +14,13 @@ import com.tamrakar.collector.imaging.StickerPictures
 import com.tamrakar.collector.model.StickerContent
 import okio.Path
 
-/** Draws a collection's real contents into a small transparent image for the library. */
 class CoverRenderer(private val graph: AppGraph) {
     private val folder = graph.services.root / "previews"
 
-    // Its own instance: the editor's renderer belongs to the main thread.
     private val renderer = CanvasRenderer(graph.registry, builtInRenderers())
 
     fun path(id: String): Path = folder / id
 
-    /** Runs on the storage dispatcher. A failed cover is logged and never blocks anything. */
     suspend fun save(state: DocumentState) = try {
         graph.analytics.span("cover.render", state.id, { "elements" to state.elements.size }) {
             graph.services.files.createDirectories(folder)

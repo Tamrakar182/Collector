@@ -22,7 +22,6 @@ sealed interface Screen {
     class Editor(val editor: EditorState) : Screen { override val name = "editor" }
 }
 
-/** Navigation and anything else that must survive the activity being recreated. */
 class AppState(private val graph: AppGraph) {
     var screen by mutableStateOf<Screen>(Screen.Library)
         private set
@@ -32,7 +31,6 @@ class AppState(private val graph: AppGraph) {
     private var opening = false
     private var lastEditor: EditorState? = null
 
-    /** An import keeps going after its editor closes; nothing else may edit until it is done. */
     suspend fun awaitImports() { lastEditor?.awaitImport() }
 
     fun show(next: Screen) {
@@ -69,7 +67,6 @@ class AppState(private val graph: AppGraph) {
         }
     }
 
-    /** Photos shared from another app: onto the open canvas, or into a collection of their own. */
     fun receive(photos: List<PickedPhoto>) {
         val editor = (screen as? Screen.Editor)?.editor
         graph.analytics.track("photos.received") { "count" to photos.size; "into_open" to (editor != null) }
@@ -79,7 +76,6 @@ class AppState(private val graph: AppGraph) {
     fun say(text: String) { message = text }
     fun messageShown() { message = null }
 
-    /** The app is leaving the foreground and may not come back. */
     fun onStop() {
         (screen as? Screen.Editor)?.editor?.saveNow()
         graph.scope.launch { graph.analytics.flush() }

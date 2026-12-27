@@ -249,7 +249,6 @@ private fun SelectionBar(editor: EditorState, onStyle: () -> Unit) {
         MorphIconButton(Icons.Rounded.ContentCopy, "Duplicate", { editor.duplicate() })
         MorphIconButton(Icons.Rounded.VerticalAlignTop, "Bring to front", { editor.moveLayer(LayerMove.FRONT) })
         MorphIconButton(Icons.Rounded.VerticalAlignBottom, "Send to back", { editor.moveLayer(LayerMove.BACK) })
-        // For a single piece this is in Adjust, which leaves room on narrow phones.
         if (editor.multiSelect || locked) MorphIconButton(if (locked) Icons.Rounded.Lock else Icons.Rounded.LockOpen, if (locked) "Unlock" else "Lock", { editor.toggleLock() })
         if (!editor.multiSelect) MorphIconButton(Icons.Rounded.Tune, "Adjust", { editor.inspecting = true })
         MorphIconButton(Icons.Rounded.Delete, "Delete", { editor.delete() }, enabled = !locked)
@@ -295,7 +294,6 @@ private fun EmptyHint(modifier: Modifier, picker: (() -> Unit)?) = Column(modifi
     )
 }
 
-/** Shows the zoom level only while it is changing. */
 @Composable
 private fun ZoomBadge(editor: EditorState, modifier: Modifier) {
     val percent by remember(editor) { derivedStateOf { editor.zoomPercent } }

@@ -4,7 +4,6 @@ import com.tamrakar.collector.analytics.Analytics
 import com.tamrakar.collector.analytics.track
 import kotlin.time.TimeSource
 
-/** Times canvas frames. Raw numbers stay here; analytics gets one summary per interaction. */
 class FrameMeter(private val analytics: Analytics, private val documentId: String) {
     private val clock = TimeSource.Monotonic
     private val origin = clock.markNow()

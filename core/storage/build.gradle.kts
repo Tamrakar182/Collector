@@ -40,7 +40,6 @@ sqldelight {
             schemaOutputDirectory.set(file("src/commonMain/sqldelight/collector/schemas"))
             verifyMigrations.set(true)
         }
-        // Separate file, so clearing diagnostics can never touch a canvas.
         create("AnalyticsDatabase") {
             packageName.set("com.tamrakar.collector.storage.analyticsdb")
             srcDirs.setFrom("src/commonMain/sqldelight/analytics")

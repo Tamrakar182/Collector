@@ -15,7 +15,6 @@ enum class Brightness { SYSTEM, LIGHT, DARK, AMOLED }
 
 @Serializable
 data class AppSettings(
-    /** A curated theme id, or [WALLPAPER]. */
     val theme: String = "tangerine",
     val brightness: Brightness = Brightness.SYSTEM,
     val snapping: Boolean = true,

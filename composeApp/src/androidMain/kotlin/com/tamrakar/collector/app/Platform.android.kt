@@ -64,7 +64,6 @@ fun androidServices(context: Context, engineNotice: (() -> String)? = null, segm
         files = FileSystem.SYSTEM,
         root = app.filesDir.toOkioPath(),
         codec = AndroidImageCodec,
-        // Bitmaps live outside the Java heap, but the memory class still says how big a phone this is.
         imageCacheBytes = (memory * 1024L * 1024 / 2).coerceIn(48L shl 20, 256L shl 20),
         debug = app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0,
         version = app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: "?",
@@ -81,14 +80,12 @@ fun androidServices(context: Context, engineNotice: (() -> String)? = null, segm
     )
 }
 
-/** Apps may add their own pictures to the gallery without any permission. */
 private fun saveToGallery(context: Context, path: Path, mime: String) {
     val resolver = context.contentResolver
     val values = ContentValues().apply {
         put(MediaStore.MediaColumns.DISPLAY_NAME, path.name)
         put(MediaStore.MediaColumns.MIME_TYPE, mime)
         put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Collector")
-        // Hidden from other apps until it is complete.
         put(MediaStore.MediaColumns.IS_PENDING, 1)
     }
     val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: throw IOException("No gallery")
@@ -108,7 +105,6 @@ object AndroidImageCodec : ImageCodec {
         BitmapFactory.decodeFile(path.toString(), raw)
         val mime = raw.outMimeType ?: return null
         if (raw.outWidth <= 0 || raw.outHeight <= 0) return null
-        // A tiny real decode proves the file is readable and shows which way up it really is.
         val probe = decode(path, 64) ?: return null
         val turned = (raw.outWidth > raw.outHeight) != (probe.width > probe.height) && raw.outWidth != raw.outHeight
         return if (turned) ImageInfo(raw.outHeight, raw.outWidth, mime) else ImageInfo(raw.outWidth, raw.outHeight, mime)
@@ -123,8 +119,6 @@ object AndroidImageCodec : ImageCodec {
                 val k = maxSide.toDouble() / longest
                 decoder.setTargetSize(max(1, (info.size.width * k).toInt()), max(1, (info.size.height * k).toInt()))
             }
-            // Small bitmaps are drawn into covers in software and can be numerous; hardware ones
-            // each hold a file descriptor. Large ones benefit from being uploaded ahead of drawing.
             decoder.allocator = if (readable) ImageDecoder.ALLOCATOR_SOFTWARE else ImageDecoder.ALLOCATOR_DEFAULT
         }
     } catch (_: IOException) {
@@ -164,7 +158,6 @@ object AndroidImageCodec : ImageCodec {
     }
 }
 
-/** Records crashes, and on the next start, how the previous process ended. */
 fun AppGraph.installAndroidDiagnostics(context: Context) {
     val next = Thread.getDefaultUncaughtExceptionHandler()
     Thread.setDefaultUncaughtExceptionHandler { thread, error ->
@@ -203,7 +196,6 @@ actual fun rememberPhotoPicker(onPicked: (List<PickedPhoto>) -> Unit): (() -> Un
     }
 }
 
-/** The system camera app takes the picture, so this app needs no camera permission. */
 @Composable
 actual fun rememberCamera(onCaptured: (PickedPhoto) -> Unit): (() -> Unit)? {
     val context = LocalContext.current.applicationContext
@@ -217,7 +209,6 @@ actual fun rememberCamera(onCaptured: (PickedPhoto) -> Unit): (() -> Unit)? {
     return remember(launcher) {
         if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) null else ({
             val folder = File(context.cacheDir, "captures").apply { mkdirs() }
-            // Whatever is here was imported, or abandoned, long ago.
             folder.listFiles()?.filter { it.lastModified() < System.currentTimeMillis() - 3_600_000 }?.forEach { it.delete() }
             val file = File.createTempFile("photo", ".jpg", folder)
             pending = file.path
@@ -231,10 +222,6 @@ actual fun rememberCamera(onCaptured: (PickedPhoto) -> Unit): (() -> Unit)? {
     }
 }
 
-/**
- * Photos another app has shared with this one. Only other apps' content is accepted: a file path or
- * one of our own addresses could be used to make the app read its private files back out.
- */
 fun sharedPhotos(context: Context, intent: Intent): List<PickedPhoto> {
     if (intent.action != Intent.ACTION_SEND && intent.action != Intent.ACTION_SEND_MULTIPLE) return emptyList()
     val app = context.applicationContext

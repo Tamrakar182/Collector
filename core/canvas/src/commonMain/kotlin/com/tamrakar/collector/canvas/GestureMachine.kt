@@ -1,6 +1,5 @@
 package com.tamrakar.collector.canvas
 
-/** One finger or stylus at one moment, in viewport pixels. */
 data class Pointer(val id: Long, val position: Vec)
 
 enum class Handle { SCALE, ROTATE }
@@ -9,7 +8,6 @@ sealed interface Target {
     data object Empty : Target
     data class Element(val id: String, val movable: Boolean) : Target
 
-    /** [center] is the selection's centre in viewport pixels, which the handle works around. */
     data class Grip(val handle: Handle, val center: Vec) : Target
 }
 
@@ -21,25 +19,16 @@ sealed interface Gesture {
 
     data object PanStart : Gesture
 
-    /** Camera change since the last event: move by [pan], then zoom by [zoom] around [centroid]. */
     data class Pan(val pan: Vec, val centroid: Vec, val zoom: Double) : Gesture
     data class PanEnd(val velocity: Vec) : Gesture
 
     data object TransformStart : Gesture
 
-    /** Selection change since the last event, about [centroid], in viewport pixels. */
     data class Transform(val pan: Vec, val centroid: Vec, val zoom: Double, val rotation: Double) : Gesture
     data object TransformEnd : Gesture
     data object TransformCancel : Gesture
 }
 
-/**
- * Turns pointer frames into gestures. It has no clock, UI or canvas dependency, so every rule can
- * be tested by feeding it frames.
- *
- * Motion between frames only uses pointers present in both, so adding or lifting a finger never
- * makes the canvas or the selection jump.
- */
 class GestureMachine(
     private val slop: Double,
     private val hit: (Vec) -> Target,
@@ -58,12 +47,10 @@ class GestureMachine(
     private val trail = ArrayDeque<Pair<Long, Vec>>()
     private var travelled = Vec.Zero
 
-    /** When [onTime] should next be called if nothing else happens, or null. */
     val deadline: Long? get() = if (mode == Mode.PRESSED && peak == 1) startedAt + LONG_PRESS_MS else null
 
     val isIdle get() = mode == Mode.IDLE
 
-    /** [pointers] is everything touching the canvas now; an empty list means all were lifted. */
     fun onFrame(time: Long, pointers: List<Pointer>) {
         if (pointers.isEmpty()) {
             if (mode != Mode.IDLE) release(time)
@@ -82,7 +69,6 @@ class GestureMachine(
             Mode.PRESSED -> {
                 if (pointers.size > peak) {
                     peak = pointers.size
-                    // Either finger on something movable is enough to mean "this one".
                     if (peak == 2 && !target.isMovable) hit(pointers.last().position).let { if (it.isMovable) target = it }
                 }
                 if (pointers.any { (it.position - origins.getValue(it.id)).length > slop }) begin(pointers)
@@ -101,7 +87,6 @@ class GestureMachine(
         emit(Gesture.LongPress(origins.values.first(), target))
     }
 
-    /** The system took the gesture away. A half-made transform must not be saved. */
     fun cancel() {
         when (mode) {
             Mode.CAMERA -> emit(Gesture.PanEnd(Vec.Zero))
@@ -121,7 +106,6 @@ class GestureMachine(
             else -> Mode.CAMERA
         }
         emit(if (mode == Mode.CAMERA) Gesture.PanStart else Gesture.TransformStart)
-        // Count from where the fingers landed, so the content catches up with them exactly.
         previous = pointers.map { Pointer(it.id, origins.getValue(it.id)) }
     }
 
@@ -192,7 +176,6 @@ class GestureMachine(
         }
     }
 
-    /** Pixels per second over the last moments; zero if the finger rested before lifting. */
     private fun velocity(time: Long): Vec {
         val recent = trail.filter { time - it.first <= VELOCITY_MS }
         if (recent.size < 2) return Vec.Zero

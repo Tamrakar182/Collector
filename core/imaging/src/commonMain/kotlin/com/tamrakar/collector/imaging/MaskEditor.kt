@@ -8,10 +8,6 @@ import kotlin.math.sqrt
 
 data class PixelPoint(val x: Float, val y: Float)
 
-/**
- * A mask being worked on. Every pixel remembers which pick it came from, so that one photo can be
- * turned into several separate stickers.
- */
 class MaskEditor(val width: Int, val height: Int) {
     private var alpha = ByteArray(width * height)
     private var labels = ByteArray(width * height)
@@ -38,7 +34,6 @@ class MaskEditor(val width: Int, val height: Int) {
         lastLabel = s.lastLabel
     }
 
-    /** Starts from [mask] without anything to undo. */
     fun load(mask: Mask) {
         require(mask.width == width && mask.height == height)
         undo.clear()
@@ -47,7 +42,6 @@ class MaskEditor(val width: Int, val height: Int) {
         labels = ByteArray(alpha.size) { if (alpha[it] != 0.toByte()) 1 else 0 }
     }
 
-    /** Adds things as one step, each a piece of its own. */
     fun add(masks: List<Mask>) {
         remember()
         for (m in masks) {
@@ -73,10 +67,6 @@ class MaskEditor(val width: Int, val height: Int) {
         alpha.fill(0)
     }
 
-    /**
-     * A soft round brush along [points]. Overlapping stamps do not build up. What is painted joins
-     * the piece the stroke starts on, or the latest one.
-     */
     fun paint(points: List<PixelPoint>, radius: Float, keep: Boolean) {
         if (points.isEmpty()) return
         remember()
@@ -115,7 +105,6 @@ class MaskEditor(val width: Int, val height: Int) {
         }
     }
 
-    /** One mask per pick that still has something worth keeping. */
     fun pieces(): List<Mask> {
         val sizes = IntArray(MAX_LABELS + 1)
         for (i in alpha.indices) if (alpha[i].toInt() and 255 > 127) sizes[labels[i].toInt()]++
@@ -131,7 +120,6 @@ class MaskEditor(val width: Int, val height: Int) {
     }
 }
 
-/** Run-length encoded bytes. Masks are mostly flat, so a snapshot shrinks from megabytes to kilobytes. */
 internal class Runs private constructor(private val ends: IntArray, private val values: ByteArray) {
     fun into(out: ByteArray) {
         var from = 0

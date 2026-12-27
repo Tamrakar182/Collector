@@ -11,7 +11,6 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-/** A point or offset. The parameter or property name says which space it is in. */
 data class Vec(val x: Double, val y: Double) {
     operator fun plus(o: Vec) = Vec(x + o.x, y + o.y)
     operator fun minus(o: Vec) = Vec(x - o.x, y - o.y)
@@ -43,7 +42,6 @@ data class Rect(val left: Double, val top: Double, val right: Double, val bottom
     fun inflate(by: Double) = Rect(left - by, top - by, right + by, bottom + by)
 }
 
-/** Corners in world space, clockwise from the element's own top left. */
 fun ElementTransform.corners(): List<Vec> {
     val c = Vec(x, y)
     val w = scaledWidth / 2
@@ -60,7 +58,6 @@ fun ElementTransform.bounds(): Rect {
     return Rect(x - w, y - h, x + w, y + h)
 }
 
-/** World point to the element's unscaled local space, whose origin is the element's centre. */
 fun ElementTransform.toLocal(world: Vec): Vec = (world - Vec(x, y)).rotated(-rotation) / scale
 
 fun ElementTransform.contains(world: Vec, slop: Double = 0.0): Boolean {
@@ -79,10 +76,6 @@ fun normalizeDegrees(degrees: Double): Double {
     return if (d > 180) d - 360 else if (d <= -180) d + 360 else d
 }
 
-/**
- * Move, uniform scale and rotation about [pivot]. The offset is kept relative to the pivot, so
- * precision does not suffer a billion units from the origin.
- */
 data class Similarity(
     val pivot: Vec,
     val offset: Vec = Vec.Zero,
@@ -96,7 +89,6 @@ data class Similarity(
         return t.copy(x = c.x, y = c.y, scale = t.scale * scale, rotation = normalizeDegrees(t.rotation + rotation))
     }
 
-    /** Follows this by scaling and rotating about [about], then moving by [move]. */
     fun then(about: Vec, move: Vec, by: Double, degrees: Double): Similarity {
         val center = pivot + offset
         val next = ((center - about) * by).rotated(degrees) + about + move

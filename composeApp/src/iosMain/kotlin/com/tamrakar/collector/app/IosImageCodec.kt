@@ -49,7 +49,6 @@ import platform.ImageIO.kCGImageSourceCreateThumbnailWithTransform
 import platform.ImageIO.kCGImageSourceShouldCacheImmediately
 import platform.ImageIO.kCGImageSourceThumbnailMaxPixelSize
 
-/** Decodes with the system, which knows HEIC and EXIF orientation; encodes with Skia, which knows WebP. */
 internal object IosImageCodec : ImageCodec {
 
     override fun inspect(path: Path): ImageInfo? {
@@ -61,7 +60,6 @@ internal object IosImageCodec : ImageCodec {
             fun number(key: platform.CoreFoundation.CFStringRef?) = (p[key.text()] as? NSNumber)?.intValue
             val w = number(kCGImagePropertyPixelWidth) ?: return null
             val h = number(kCGImagePropertyPixelHeight) ?: return null
-            // The header can be fine in a file that is cut short.
             CGImageRelease(thumbnail(source, 64) ?: return null)
             val turned = (number(kCGImagePropertyOrientation) ?: 1) >= 5
             val mime = when (val uti = type.text()) {
@@ -111,7 +109,6 @@ internal object IosImageCodec : ImageCodec {
         FileSystem.SYSTEM.write(to) { write(data.bytes) }
     }
 
-    /** BGRA bytes with premultiplied alpha. */
     private class Raw(val width: Int, val height: Int, val bytes: ByteArray) {
         fun info(alpha: ColorAlphaType) = org.jetbrains.skia.ImageInfo(width, height, ColorType.BGRA_8888, alpha)
     }
@@ -165,7 +162,6 @@ internal object IosImageCodec : ImageCodec {
         return CGImageSourceCreateWithURL(url as CFURLRef?, null).also { CFRelease(url) }
     }
 
-    /** Upright, and never larger than the original. */
     private fun thumbnail(source: platform.ImageIO.CGImageSourceRef, maxSide: Int): CGImageRef? {
         val options = CFBridgingRetain(
             mapOf<Any?, Any?>(

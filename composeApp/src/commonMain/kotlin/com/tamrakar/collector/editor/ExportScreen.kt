@@ -54,13 +54,11 @@ import com.tamrakar.collector.imaging.ExportSource
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** Full-screen: choose the size and background of a picture of one piece, then save or send it. */
 @Composable
 fun ExportScreen(editor: EditorState, state: ExportState) {
     PlatformBackHandler { editor.endExport() }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
-            // Side by side when lying down, so the preview keeps a useful size.
             if (maxWidth > maxHeight) Row {
                 PreviewArea(state, Modifier.weight(1f).fillMaxHeight())
                 Column(Modifier.weight(1f)) {
@@ -112,7 +110,6 @@ private fun Options(editor: EditorState, state: ExportState, modifier: Modifier)
     SectionLabel("Background", side)
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp), Arrangement.spacedBy(8.dp)) {
         Paper(null, state.background == null, "None", "No background") { state.background = null }
-        // The collection's own paper first, then the usual ones.
         (listOfNotNull(editor.document.appearance.background) + Papers).distinct().forEach { argb ->
             Paper(argb, state.background == argb) { state.background = argb }
         }
@@ -134,7 +131,6 @@ private fun Options(editor: EditorState, state: ExportState, modifier: Modifier)
         Text("Margin", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
         Text("${(state.margin * 100).roundToInt()}%", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
     }
-    // Further in than the rest: at 0% the handle would otherwise be where Android's back gesture starts.
     Slider(state.margin, { state.margin = it }, Modifier.padding(horizontal = 48.dp).semantics { contentDescription = "Margin" }, valueRange = 0f..MAX_MARGIN)
 }
 
@@ -144,7 +140,6 @@ private fun Pixels(label: String, value: String, onChange: (String) -> Unit, mod
     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
 )
 
-/** Laid out by the same rule as the file. Squares show through where it will be transparent. */
 @Composable
 private fun Preview(source: ExportSource, state: ExportState, modifier: Modifier) {
     val light = Color(0xFFF2F2F2)

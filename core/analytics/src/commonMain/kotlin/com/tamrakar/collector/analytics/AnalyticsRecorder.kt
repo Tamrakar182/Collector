@@ -11,16 +11,11 @@ import kotlin.time.Clock
 
 class StoredEvent(val sequence: Long, val timestamp: Long, val sessionId: String, val event: AnalyticsEvent)
 
-/** Where events are kept. Calls are blocking and come from one background dispatcher. */
 interface AnalyticsStore {
     fun insert(sessionId: String, events: List<Pair<Long, AnalyticsEvent>>)
     fun trim(maxEvents: Long, olderThan: Long)
 }
 
-/**
- * Buffers events so that [record] is cheap enough to call from gestures, then writes in batches.
- * Under a flood, events are dropped and counted rather than slowing the app down.
- */
 class AnalyticsRecorder(
     private val store: AnalyticsStore,
     val sessionId: String,
@@ -77,14 +72,12 @@ class AnalyticsRecorder(
         if (queue.trySend(Record(now(), event)).isFailure) dropped++
     }
 
-    /** Returns once everything recorded before this call is stored. */
     suspend fun flush() {
         val done = CompletableDeferred<Unit>()
         queue.send(Flush(done))
         done.await()
     }
 
-    /** For a crashing process: writes on the calling thread, bypassing the queue. */
     fun recordNow(event: AnalyticsEvent) {
         if (!enabled) return
         val pending = generateSequence { queue.tryReceive().getOrNull() }
@@ -92,7 +85,6 @@ class AnalyticsRecorder(
         guarded { store.insert(sessionId, pending + (now() to event)) }
     }
 
-    /** Diagnostics must never be the reason the app fails. */
     private inline fun guarded(block: () -> Unit) {
         try {
             block()

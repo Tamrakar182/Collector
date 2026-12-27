@@ -15,10 +15,6 @@ data class ImageInfo(val width: Int, val height: Int, val mime: String)
 
 data class Asset(val id: String, val width: Int, val height: Int, val isNew: Boolean)
 
-/**
- * Original files, stored once per distinct content: the id is the SHA-256 of the bytes. Nothing is
- * removed while any retained operation, including one that deleted the element, still mentions it.
- */
 class AssetStore(
     private val db: CollectorDatabase,
     private val files: FileSystem,
@@ -34,24 +30,20 @@ class AssetStore(
 
     init {
         listOf(originals, thumbnails, derivatives, incoming).forEach(files::createDirectories)
-        // Leftovers from an import the process did not live to finish.
         files.list(incoming).forEach { files.delete(it) }
     }
 
     fun original(id: String): Path = originals / id
     fun thumbnail(id: String, size: Int): Path = thumbnails / "${id}_$size"
 
-    /** A picture made from [id], such as a styled sticker. Can be deleted and made again at any time. */
     fun derivative(id: String, variant: String): Path = derivatives / "${id}_$variant"
 
-    /** Puts a finished derivative in place all at once, so a half-written one is never seen. */
     fun saveDerivative(id: String, variant: String, bytes: ByteArray) {
         val temp = incoming / newId()
         files.write(temp) { write(bytes) }
         files.atomicMove(temp, derivative(id, variant))
     }
 
-    /** Copies [source] in. [inspect] reads the finished file and returns null if it is no image. */
     fun import(source: Source, inspect: (Path) -> ImageInfo?): Asset? {
         val temp = incoming / newId()
         try {
@@ -81,7 +73,6 @@ class AssetStore(
 
     fun storedBytes(): Long = q.assetBytes().executeAsOne()
 
-    /** Deletes assets no history refers to. Recent ones are spared: their operation may be on its way. */
     fun collectOrphans(): Int {
         val orphans = q.orphanAssets(now() - GRACE_MS).executeAsList()
         for (id in orphans) {

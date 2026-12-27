@@ -42,13 +42,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
-/** Written by `./gradlew updateLicences`; see gradle/licences.gradle.kts. */
 @Serializable
 private class Notices(val libraries: List<Library>, val licences: Map<String, Licence>)
 
 @Serializable
 private class Library(val id: String, val name: String, val version: String = "", val by: String = "", val url: String = "", val licence: String) {
-    /** Part of the app itself, rather than a library it was built with. */
     val bundled get() = id.startsWith("app:") || id.startsWith("bundled:")
 }
 
@@ -136,7 +134,6 @@ private fun LicenceText(reading: Reading, onBack: () -> Unit) {
         if (reading.url.isNotEmpty()) MorphIconButton(Icons.AutoMirrored.Rounded.OpenInNew, "Open website", { links.open(reading.url, graph.state) })
     }) {
         Text(reading.about, Modifier.padding(horizontal = 24.dp).padding(bottom = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        // In pieces, because one of these texts is 3 MB long.
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(24.dp, 0.dp, 24.dp, 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (paragraphs == null) item { Text("Opening…") }
             items(paragraphs.orEmpty()) { Text(it, style = MaterialTheme.typography.bodyMedium) }
@@ -150,13 +147,11 @@ internal fun androidx.compose.ui.platform.UriHandler.open(url: String, state: Ap
     state.say("Nothing here can open web pages")
 }
 
-/** Whether a line begins with a bullet, or with something like "2." or "(b)". Not a regex: there can be 59,000 lines. */
 private fun startsItem(line: String): Boolean {
     val space = line.indexOf(' ')
     return space == 1 && line[0] in "*•-" || space in 2..5 && line[space - 1] in ".)" && (line[0] == '(' || space <= 4)
 }
 
-/** Licence files are wrapped for 80 columns; joins their lines again so that they fit any width. */
 private fun reflow(text: String): List<String> {
     val paragraphs = mutableListOf<String>()
     val current = StringBuilder()
@@ -164,10 +159,8 @@ private fun reflow(text: String): List<String> {
     fun finish() { if (current.isNotEmpty()) paragraphs += current.toString(); current.clear(); previous = 0 }
     for (raw in text.lineSequence()) {
         val line = raw.trim()
-        // Rows of dashes only divide; they are as wide as the file was, not as the screen.
         if (line.isEmpty() || line.length > 4 && line.all { it in "-=*_#" }) { finish(); continue }
         if (current.isNotEmpty()) current.append(if (previous < 50 || startsItem(line)) '\n' else ' ')
-        // A block without blank lines would otherwise be one enormous item.
         if (current.length > 4000) finish()
         current.append(line)
         previous = raw.trimEnd().length

@@ -3,20 +3,14 @@ package com.tamrakar.collector.imaging
 import kotlin.math.max
 import kotlin.math.min
 
-/** Axis-aligned box in pixels; [right] and [bottom] are exclusive. */
 data class Box(val left: Int, val top: Int, val right: Int, val bottom: Int) {
     val width get() = right - left
     val height get() = bottom - top
     val area get() = width.toLong() * height
 }
 
-/**
- * Pure helpers on row-major, single-channel masks, adapted from CutOut. No platform code, so it is
- * unit tested on the JVM.
- */
 object MaskOps {
 
-    /** Corner-aligned bilinear resample, matching how MediaPipe upscales its masks. */
     fun resample(src: FloatArray, sw: Int, sh: Int, dw: Int, dh: Int): FloatArray {
         require(src.size == sw * sh)
         val out = FloatArray(dw * dh)
@@ -43,7 +37,6 @@ object MaskOps {
         return out
     }
 
-    /** Bounding box of values above [threshold], or null when there are none. */
     fun bounds(mask: FloatArray, w: Int, h: Int, threshold: Float = .5f): Box? {
         var left = w
         var top = h
@@ -63,7 +56,6 @@ object MaskOps {
         return if (right < 0) null else Box(left, top, right + 1, bottom + 1)
     }
 
-    /** How much of the picture's border is selected. Backgrounds run off the edges; subjects mostly do not. */
     fun edgeShare(mask: FloatArray, w: Int, h: Int, threshold: Float = .5f): Float {
         var on = 0
         for (x in 0 until w) { if (mask[x] > threshold) on++; if (mask[(h - 1) * w + x] > threshold) on++ }
@@ -73,7 +65,6 @@ object MaskOps {
 
     fun count(mask: FloatArray, threshold: Float = .5f): Int = mask.count { it > threshold }
 
-    /** Intersection over union of two thresholded masks; 1 when both are empty. */
     fun iou(a: FloatArray, b: FloatArray, threshold: Float = .5f): Float {
         require(a.size == b.size)
         var inter = 0
@@ -95,7 +86,6 @@ object MaskOps {
         return inter.toFloat() / (a.area + b.area - inter)
     }
 
-    /** Mean over a (2r+1)² window, shrinking the window at the borders. */
     fun boxFilter(src: FloatArray, w: Int, h: Int, r: Int): FloatArray {
         val tmp = FloatArray(w * h)
         val line = FloatArray(max(w, h) + 1)
@@ -120,7 +110,6 @@ object MaskOps {
         return out
     }
 
-    /** Averages s×s blocks; the result is ceil(w/s) × ceil(h/s). */
     fun downsample(src: FloatArray, w: Int, h: Int, s: Int): FloatArray {
         if (s == 1) return src.copyOf()
         val lw = (w + s - 1) / s
@@ -140,7 +129,6 @@ object MaskOps {
         return sum
     }
 
-    /** Inverse of [downsample]: bilinear between block centers. */
     fun upsample(src: FloatArray, lw: Int, lh: Int, s: Int, w: Int, h: Int): FloatArray {
         if (s == 1) return src.copyOf()
         val out = FloatArray(w * h)
@@ -163,11 +151,6 @@ object MaskOps {
         return out
     }
 
-    /**
-     * Fast guided filter (He & Sun, 2015). Pulls the edges of [input] onto the edges of [guide],
-     * which turns a soft, low-resolution mask into one that follows the photo's real outlines.
-     * The linear coefficients are solved at 1/[subsample] resolution and applied at full size.
-     */
     fun guidedFilter(
         guide: FloatArray,
         input: FloatArray,
@@ -204,7 +187,6 @@ object MaskOps {
         return meanA
     }
 
-    /** Snaps near-opaque and near-clear values while keeping a smooth ramp in between. */
     fun tighten(alpha: FloatArray, low: Float = .06f, high: Float = .94f): FloatArray {
         val span = high - low
         for (k in alpha.indices) {

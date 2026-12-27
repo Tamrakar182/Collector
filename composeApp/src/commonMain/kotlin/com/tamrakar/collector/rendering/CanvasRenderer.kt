@@ -27,7 +27,6 @@ import com.tamrakar.collector.model.StickerType
 import kotlin.math.max
 import kotlin.math.min
 
-/** What a renderer may use while drawing one element. Reused between elements; do not keep it. */
 class ElementScope(
     val canvas: Canvas,
     val images: (assetId: String, pixels: Float) -> ImageBitmap?,
@@ -42,7 +41,6 @@ class ElementScope(
         internal set
 }
 
-/** Draws one element type, centred on the origin, at `width` by `height` pixels. */
 interface ElementRenderer {
     fun ElementScope.draw(content: ElementContent)
 }
@@ -61,7 +59,6 @@ class PhotoRenderer : ElementRenderer {
             return
         }
         paint.alpha = alpha
-        // Scaling the canvas instead of rounding a destination rectangle keeps slow zooms smooth.
         canvas.save()
         canvas.translate(-width / 2, -height / 2)
         canvas.scale(width / image.width, height / image.height)
@@ -71,7 +68,6 @@ class PhotoRenderer : ElementRenderer {
     }
 }
 
-/** Draws the finished picture, which reaches past the element's box by its outline and shadow. */
 class StickerRenderer : ElementRenderer {
     private val paint = Paint().apply { filterQuality = FilterQuality.Medium; isAntiAlias = true }
 
@@ -82,7 +78,6 @@ class StickerRenderer : ElementRenderer {
         val w = width + (i.left + i.right) * side
         val h = height + (i.top + i.bottom) * side
         val picture = images(content.pictureId, max(w, h))
-        // While a new style is being made the bare cutout stands in, so it never disappears.
         val image = picture ?: images(content.cutId, side) ?: return
         paint.alpha = alpha
         canvas.save()
@@ -99,10 +94,8 @@ class StickerRenderer : ElementRenderer {
     }
 }
 
-/** One of each, for a renderer of its own: they hold paints and are not shared between threads. */
 fun builtInRenderers(): Map<String, ElementRenderer> = mapOf(PhotoType.name to PhotoRenderer(), StickerType.name to StickerRenderer())
 
-/** Stands in for types this version does not know. The element itself is kept intact. */
 private object UnknownRenderer {
     private val fill = Paint()
     private val line = Paint().apply { style = PaintingStyle.Stroke; isAntiAlias = true }
@@ -119,12 +112,10 @@ private object UnknownRenderer {
     }
 }
 
-/** Shared by the editor and by covers, so a preview cannot disagree with the canvas. */
 class CanvasRenderer(
     private val registry: ElementRegistry,
     private val renderers: Map<String, ElementRenderer>,
 ) {
-    /** Decoded content by element instance; entries go stale when the element changes. */
     private val decoded = HashMap<String, Pair<CanvasElement, ElementContent?>>()
 
     private fun content(element: CanvasElement): ElementContent? {
@@ -154,7 +145,6 @@ class CanvasRenderer(
         if (transform.rotation != 0.0) canvas.rotate(transform.rotation.toFloat())
         val renderer = renderers[element.type]
         val content = if (renderer != null) content(element) else null
-        // A rectangular shadow would give away the box around a cutout.
         if (lift > 0 && content !is StickerContent) shadow(scope, lift)
         if (renderer != null && content != null) with(renderer) { scope.draw(content) } else UnknownRenderer.draw(scope)
         canvas.restore()
@@ -162,10 +152,6 @@ class CanvasRenderer(
 
     private val speckPaint = Paint().apply { isAntiAlias = false; filterQuality = FilterQuality.Low }
 
-    /**
-     * Level of detail for things a few pixels across, which is when thousands can be on screen at
-     * once: no rotation, outline, clipping or canvas state, none of which would be visible.
-     */
     private fun speck(scope: ElementScope, camera: Camera, element: CanvasElement, transform: ElementTransform) {
         val w = scope.width
         val h = scope.height
@@ -187,13 +173,11 @@ class CanvasRenderer(
     }
 
     private companion object {
-        /** Pixels. */
         const val TINY = 14f
     }
 
     private val shadowPaint = Paint().apply { isAntiAlias = true }
 
-    /** A few stacked soft rectangles; far cheaper than a blur and only used for what is held. */
     private fun shadow(scope: ElementScope, lift: Float) = with(scope) {
         for (i in 1..4) {
             val spread = i * 4f * lift
@@ -206,7 +190,6 @@ class CanvasRenderer(
     }
 }
 
-/** Background pattern. Draws only what fits on screen, whatever the zoom. */
 fun DrawScope.drawPattern(camera: Camera, pattern: CanvasPattern, color: Color, density: Float) {
     if (pattern == CanvasPattern.NONE || !camera.hasViewport) return
     val g = GridScale.of(camera, base = 32.0, minStep = 22.0 * density)

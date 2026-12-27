@@ -6,8 +6,6 @@ plugins {
     alias(libs.plugins.aboutlibraries)
 }
 
-// Release signing comes from keystore.properties, which is not checked in, or from the environment on GitHub.
-// See docs/RELEASING.md.
 val signing = Properties().apply {
     rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
 }
@@ -24,7 +22,6 @@ android {
         targetSdk = libs.versions.compileSdk.get().toInt()
         versionCode = 3
         versionName = "0.3.0"
-        // The segmentation runtime is 17 MB per processor type; this one covers phones from about 2016 on.
         ndk { abiFilters += "arm64-v8a" }
     }
     signingConfigs {
@@ -37,12 +34,10 @@ android {
     }
     buildTypes {
         debug {
-            // A separate app, so that development never touches the collections in the real one.
             applicationIdSuffix = ".debug"
             manifestPlaceholders["label"] = "Collector Debug"
         }
         release {
-            // Without a release key, the debug key lets anyone build and profile it. The release workflow refuses that.
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
@@ -53,7 +48,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    // Models are memory-mapped, which needs them uncompressed.
     androidResources { noCompress += listOf("tflite", "task") }
     buildFeatures { compose = true; buildConfig = true }
 }

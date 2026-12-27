@@ -69,7 +69,6 @@ import com.tamrakar.collector.design.LocalReducedMotion
 import com.tamrakar.collector.design.MorphIconButton
 import kotlin.math.min
 
-/** Full-screen: choose what to keep, then how it should look. */
 @Composable
 fun CutoutScreen(editor: EditorState, state: CutoutState) {
     PlatformBackHandler { if (state.step == CutStep.STYLE) state.back() else editor.endCutout() }
@@ -130,7 +129,6 @@ private fun androidx.compose.foundation.layout.ColumnScope.SelectStep(editor: Ed
 private fun Toggle(text: String, on: Boolean, onClick: () -> Unit) =
     FilterChip(on, onClick, { Text(text) }, leadingIcon = if (on) ({ Icon(Icons.Rounded.Check, null, Modifier.size(18.dp)) }) else null, shape = RoundedCornerShape(50))
 
-/** One finger uses the tool; two move and zoom the photo. */
 @Composable
 private fun MaskCanvas(state: CutoutState, modifier: Modifier) {
     val density = LocalDensity.current.density
@@ -175,7 +173,6 @@ private fun MaskCanvas(state: CutoutState, modifier: Modifier) {
                                 val by = event.calculateZoom()
                                 val next = (zoom * by).coerceIn(1f, 12f)
                                 val centre = event.calculateCentroid() - Offset(size.width / 2f, size.height / 2f)
-                                // The spot between the fingers stays between the fingers.
                                 if (centre.x.isFinite()) pan = centre - (centre - pan) * (next / zoom) + event.calculatePan()
                                 zoom = next
                                 val limit = Offset(size.width * zoom / 2, size.height * zoom / 2)

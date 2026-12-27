@@ -29,7 +29,6 @@ class StickerTest {
     }
 
     @Test fun softEdgesTakeTheSubjectsColour() {
-        // A white square on black whose mask fades over a few pixels, as real ones do.
         val photo = PixelImage(100, 100, IntArray(10000) { if (it % 100 in 30 until 70 && it / 100 in 30 until 70) -1 else 0xFF000000.toInt() })
         val mask = Mask(100, 100, ByteArray(10000) { i ->
             val edge = min(min(i % 100 - 26, 73 - i % 100), min(i / 100 - 26, 73 - i / 100))
@@ -64,7 +63,6 @@ class StickerTest {
             assertTrue(abs(out.height - cut.height - (style.insets.top + style.insets.bottom) * side) <= 1.01f, "$style")
             val middle = out.argb[((style.insets.top * side).toInt() + 45) * out.width + (style.insets.left * side).toInt() + 60]
             assertEquals(255, middle ushr 24, "$style")
-            // A clipped shadow or outline would show as a hard edge along the border of the picture.
             if (finish != StickerFinish.POLAROID && finish != StickerFinish.STAMP) {
                 val edge = (0 until out.width).maxOf { max(out.argb[it] ushr 24, out.argb[(out.height - 1) * out.width + it] ushr 24) }
                 assertTrue(edge < 12, "$style reaches the edge with $edge")
@@ -86,7 +84,6 @@ class StickerTest {
         assertTrue(e.isEmpty)
         e.add(listOf(square(100, 100, 5, 5, 35, 35), square(100, 100, 60, 60, 90, 90)))
         assertEquals(2, e.pieces().size)
-        // Joins the piece it starts on, even though the other was picked later.
         e.paint(listOf(PixelPoint(20f, 20f), PixelPoint(20f, 50f)), 6f, keep = true)
         assertEquals(2, e.pieces().size)
         assertTrue(e.pieces()[0].alpha[45 * 100 + 20].toInt() and 255 > 200)
@@ -128,7 +125,6 @@ class StickerTest {
     @Test fun backgroundsRunOffTheEdges() {
         assertEquals(1f, MaskOps.edgeShare(FloatArray(200) { 1f }, 20, 10))
         assertEquals(0f, MaskOps.edgeShare(square(20, 10, 4, 2, 9, 8).floats(), 20, 10))
-        // Standing on the bottom edge, as people in photos do.
         assertTrue(MaskOps.edgeShare(square(20, 20, 7, 4, 13, 20).floats(), 20, 20) < .2f)
     }
 

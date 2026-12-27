@@ -40,7 +40,6 @@ fun CollectorApp(graph: AppGraph) {
     val state = graph.state
     CompositionLocalProvider(LocalGraph provides graph) {
         AppTheme(graph.settings.value) {
-            // The bars sit on the paper while editing, which can be light in a dark theme and the reverse.
             val paper = (state.screen as? Screen.Editor)?.editor?.document?.appearance?.background
             SystemBarIcons(paper?.let { Color(it).luminanceIsDark() } ?: LocalThemeMode.current.dark)
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {

@@ -2,11 +2,6 @@ package com.tamrakar.collector.canvas
 
 import kotlin.math.min
 
-/**
- * World to viewport mapping. [x]/[y] is the world point at the viewport centre and [zoom] is
- * pixels per world unit. All arithmetic is Double and relative to the camera; only the result,
- * which is a screen-sized number, is ever narrowed to Float.
- */
 data class Camera(
     val x: Double = 0.0,
     val y: Double = 0.0,
@@ -32,10 +27,8 @@ data class Camera(
             return Rect(x - w, y - h, x + w, y + h)
         }
 
-    /** Content follows a drag of [delta] pixels. */
     fun pannedBy(delta: Vec) = copy(x = x - delta.x / zoom, y = y - delta.y / zoom)
 
-    /** The world point under [focus] stays there, even when the zoom limit is reached. */
     fun zoomedBy(factor: Double, focus: Vec): Camera {
         val next = (zoom * factor).coerceIn(MIN_ZOOM, MAX_ZOOM)
         val anchor = toWorld(focus)

@@ -39,12 +39,10 @@ import platform.darwin.dispatch_group_enter
 import platform.darwin.dispatch_group_leave
 import platform.darwin.dispatch_group_notify
 
-/** The system picker runs outside the app, so no photo library permission is involved. */
 @Composable
 actual fun rememberPhotoPicker(onPicked: (List<PickedPhoto>) -> Unit): (() -> Unit)? {
     val host = LocalUIViewController.current
     val callback by rememberUpdatedState(onPicked)
-    // UIKit holds delegates weakly; this keeps it alive for as long as the screen is.
     val delegate = remember { PhotoPickerDelegate { callback(it) } }
     return remember(host, delegate) {
         {
@@ -70,7 +68,6 @@ private class PhotoPickerDelegate(private val onPicked: (List<PickedPhoto>) -> U
         providers.forEachIndexed { i, provider ->
             dispatch_group_enter(group)
             provider.copyImage { path ->
-                // Each writes its own slot; the group's end makes them all visible.
                 files[i] = path
                 dispatch_group_leave(group)
             }
@@ -80,7 +77,6 @@ private class PhotoPickerDelegate(private val onPicked: (List<PickedPhoto>) -> U
         }
     }
 
-    /** The file handed over disappears when the callback returns, so it is copied inside it. */
     private fun NSItemProvider.copyImage(done: (Path?) -> Unit) {
         loadFileRepresentationForTypeIdentifier("public.image") { url, _ ->
             done(
@@ -127,7 +123,6 @@ private class CameraDelegate(private val onCaptured: (PickedPhoto) -> Unit) :
 
 private fun temporaryFile() = NSTemporaryDirectory().toPath() / "import-${newId()}"
 
-/** Deletes the file once it has been read. */
 private fun temporarySource(path: Path): Source = object : ForwardingSource(FileSystem.SYSTEM.source(path)) {
     override fun close() {
         super.close()

@@ -2,19 +2,12 @@ package com.tamrakar.collector.canvas
 
 import kotlin.math.floor
 
-/**
- * Background pattern spacing. As the camera zooms out each step merges into one twice as wide; the
- * lines that are about to go fade first, so the pattern never pops.
- */
 class GridScale(
-    /** On-screen distance between lines. */
     val step: Double,
     val startX: Double,
     val startY: Double,
-    /** Whether the first column and row belong to the coarser grid that is staying. */
     val firstColumnIsMajor: Boolean,
     val firstRowIsMajor: Boolean,
-    /** Opacity of the lines that are not on the coarser grid. */
     val minorAlpha: Float,
 ) {
     companion object {

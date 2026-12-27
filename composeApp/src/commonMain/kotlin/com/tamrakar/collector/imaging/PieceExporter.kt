@@ -23,32 +23,23 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.time.Clock
 
-/** How an exported picture should look. No [background] means transparent. */
 data class ExportLook(val frame: ExportFrame, val margin: Float, val background: Long?)
 
 class ExportSource(val path: Path, val width: Int, val height: Int, val preview: ImageBitmap)
 
 class ExportedPiece(val path: Path, val mime: String)
 
-/**
- * Turns one piece into an ordinary image file for use outside the app, upright and at full opacity.
- *
- * Always drawn afresh: original photos can hold the place they were taken. For a sticker only the
- * finished picture is read, never the photo or mask kept beside it.
- */
 class PieceExporter(
     private val assets: AssetStore,
     private val pictures: StickerPictures,
     private val services: PlatformServices,
     private val analytics: Analytics,
 ) {
-    // One at a time: these are the largest allocations in the app.
     private val dispatcher = Dispatchers.IO.limitedParallelism(1)
     private val folder = services.root / "exports" / "pieces"
 
     fun canExport(content: ElementContent?) = content is PhotoContent || content is StickerContent
 
-    /** Null if the picture cannot be read. */
     suspend fun open(content: ElementContent): ExportSource? = withContext(dispatcher) {
         val path = when (content) {
             is PhotoContent -> assets.original(content.assetId)
@@ -74,7 +65,6 @@ class PieceExporter(
     private fun draw(source: ExportSource, look: ExportLook): ImageBitmap {
         val at = look.frame.place(source.width, source.height, look.margin)
         val size = IntSize(at.right - at.left, at.bottom - at.top)
-        // Reduced while decoding, which looks better than while drawing and needs less memory.
         val piece = checkNotNull(services.codec.decode(source.path, max(size.width, size.height), drawable = true)) { "Unreadable" }
         val picture = ImageBitmap(look.frame.width, look.frame.height)
         val canvas = Canvas(picture)
@@ -97,7 +87,6 @@ class PieceExporter(
         return true
     }
 
-    /** Other apps may still be reading a recent file, so those stay until a later export. */
     private fun removeOld() {
         val limit = Clock.System.now().toEpochMilliseconds() - KEEP_MS
         for (file in services.files.list(folder)) {

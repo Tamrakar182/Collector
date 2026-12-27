@@ -21,7 +21,6 @@ class ExportFrameTest {
 
     @Test fun pieceFillsAMatchingFrameExactly() {
         assertEquals(Box(0, 0, 1000, 750), ExportFrame(1000, 750).place(4000, 3000, 0f))
-        // Rounded proportions must not leave an empty line.
         val frame = ExportFrame.around(4031, 3023, 4031 / 3023.0)
         assertEquals(Box(0, 0, frame.width, frame.height), frame.place(4031, 3023, 0f))
     }

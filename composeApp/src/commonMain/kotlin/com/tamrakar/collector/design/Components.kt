@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tamrakar.collector.model.CoverShape
 
-/** Icon button whose container morphs while pressed. */
 @Composable
 fun MorphIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, tonal: Boolean = false, enabled: Boolean = true) {
     if (tonal) {
@@ -48,7 +47,6 @@ fun MorphIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modif
     }
 }
 
-/** Connected buttons for choosing one of a few. */
 @Composable
 fun <T> Choice(options: List<T>, chosen: T, label: (T) -> String, onChoose: (T) -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {

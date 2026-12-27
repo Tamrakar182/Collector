@@ -26,7 +26,6 @@ dependencies {
     implementation(libs.mediapipe.tasks.vision)
 }
 
-/** Model weights are not checked in. Both are published under Apache 2.0; see licenses/Models.txt. */
 abstract class FetchModels : DefaultTask() {
     @get:Input abstract val models: MapProperty<String, String>
     @get:Internal abstract val nearby: DirectoryProperty
@@ -55,13 +54,11 @@ abstract class FetchModels : DefaultTask() {
 }
 
 val fetchModels = tasks.register<FetchModels>("fetchModels") {
-    // The same files are used by CutOut; a copy beside this project saves downloading 43 MB.
     nearby = rootProject.layout.projectDirectory.dir("../CutOut/app/src/main/assets")
     models.put("segment.task", "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03 https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task")
     models.put("detect.tflite", "5d4ebec1029bc9907aeadb9e7b4ac9cb1da6a19d01ad375210a9ae18ba173302 https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite2/float16/latest/efficientdet_lite2.tflite")
 }
 
-/** MediaPipe's notice for the native code inside it. Android builds leave it out, but its licences require it. */
 abstract class ExtractNotice : DefaultTask() {
     @get:InputFiles @get:PathSensitive(PathSensitivity.NONE) abstract val library: ConfigurableFileCollection
     @get:OutputDirectory abstract val into: DirectoryProperty

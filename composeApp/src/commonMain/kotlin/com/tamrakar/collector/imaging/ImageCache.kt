@@ -16,10 +16,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.time.TimeSource
 
-/**
- * Decoded images in a few fixed sizes, bounded by bytes. Main thread only; decoding happens
- * elsewhere. Drawing never waits: it takes the best size already here and asks for the right one.
- */
 class ImageCache(
     private val assets: AssetStore,
     private val services: PlatformServices,
@@ -35,7 +31,6 @@ class ImageCache(
         var wantedAt = 0L
         var wantedLevel = 0
 
-        /** Transparency of the smallest size, for telling what a finger is on. */
         var outline: Mask? = null
     }
 
@@ -43,7 +38,6 @@ class ImageCache(
     private val decoders = Dispatchers.IO.limitedParallelism(3)
     private var frame = 0L
 
-    /** Read this while drawing to be redrawn when a better image arrives. */
     var version by mutableIntStateOf(0)
         private set
     var bytes = 0L
@@ -58,7 +52,6 @@ class ImageCache(
 
     fun beginFrame() { frame++ }
 
-    /** Best available image for something [pixels] long on screen, or null if none is ready. */
     fun get(assetId: String, pixels: Float): ImageBitmap? {
         val want = levelFor(pixels)
         val entry = images.getOrPut(assetId) { Images() }
@@ -72,7 +65,6 @@ class ImageCache(
         }
         misses++
         if (!entry.failed[want]) {
-            // Something tiny first when there is nothing at all, so photos never pop in from blank.
             if (want > 1 && entry.slots.all { it == null }) request(assetId, entry, 0)
             request(assetId, entry, want)
         }
@@ -84,10 +76,6 @@ class ImageCache(
         return null
     }
 
-    /**
-     * Whether the picture is solid within [reach] of a point, all as fractions of its size. Null
-     * when not known yet, in which case it is being loaded for next time.
-     */
     fun isSolid(assetId: String, x: Double, y: Double, reachX: Double, reachY: Double): Boolean? {
         val entry = images.getOrPut(assetId) { Images() }
         val mask = entry.outline ?: entry.slots[0]?.bitmap?.let { b ->
@@ -104,7 +92,6 @@ class ImageCache(
         val x1 = ((x + reachX) * mask.width).toInt().coerceAtMost(mask.width - 1)
         val y0 = ((y - reachY) * mask.height).toInt().coerceAtLeast(0)
         val y1 = ((y + reachY) * mask.height).toInt().coerceAtMost(mask.height - 1)
-        // Shadows are fainter than this, and are not something to grab.
         for (py in y0..y1) for (px in x0..x1) if (mask.alpha[py * mask.width + px].toInt() and 255 > SOLID) return true
         return false
     }
@@ -117,12 +104,10 @@ class ImageCache(
             var skipped = false
             var ms = 0.0
             val bitmap = withContext(decoders) {
-                // By the time a decoder is free this may have scrolled away or changed size.
                 if (frame - entry.wantedAt > STALE_FRAMES || (level != 0 && entry.wantedLevel != level)) {
                     skipped = true
                     null
                 } else {
-                    // Decoding only: time spent queueing says nothing about the image.
                     val started = TimeSource.Monotonic.markNow()
                     load(id, level).also { ms = started.elapsedNow().inWholeMicroseconds / 1000.0 }
                 }
@@ -175,7 +160,6 @@ class ImageCache(
         analytics.track("image.evicted", Level.DEBUG) { "count" to evicted; "bytes" to bytes }
     }
 
-    /** Called when the system is short of memory. */
     fun trim() {
         for (e in images.values) for (l in e.slots.indices) if (l > 0) e.slots[l]?.let { bytes -= it.bytes; e.slots[l] = null }
         analytics.track("image.trimmed", Level.WARN) { "bytes" to bytes }
@@ -183,7 +167,6 @@ class ImageCache(
     }
 
     companion object {
-        /** Longest side in pixels. The first two are kept on disk as thumbnails. */
         val LEVELS = intArrayOf(128, 384, 1024, 2560)
         const val LAST_THUMBNAIL = 1
         private const val STALE_FRAMES = 12

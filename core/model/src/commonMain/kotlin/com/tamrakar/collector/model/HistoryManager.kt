@@ -1,9 +1,5 @@
 package com.tamrakar.collector.model
 
-/**
- * Which edits undo and redo would act on. This is only a view of the log: it is rebuilt by feeding
- * past operations through [observe], and dropping it loses nothing.
- */
 class HistoryManager(operations: Iterable<CanvasOperation> = emptyList()) {
     private val undo = ArrayDeque<CanvasOperation>()
     private val redo = ArrayDeque<CanvasOperation>()
@@ -28,7 +24,6 @@ class HistoryManager(operations: Iterable<CanvasOperation> = emptyList()) {
         }
     }
 
-    /** The edit to take back and the payload that does it. The caller appends it as UNDO. */
     fun nextUndo(): Pair<CanvasOperation, OperationPayload>? = undo.lastOrNull()?.let { it to it.payload.inverse() }
 
     fun nextRedo(): Pair<CanvasOperation, OperationPayload>? = redo.lastOrNull()?.let { it to it.payload }

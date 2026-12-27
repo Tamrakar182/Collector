@@ -49,10 +49,6 @@ class OpenDocument(val state: DocumentState, val history: HistoryManager, val vi
 @OptIn(ExperimentalUuidApi::class)
 fun newId(): String = Uuid.random().toString()
 
-/**
- * Documents and their operation logs. All calls block; callers run them on one background
- * dispatcher, which also keeps appends in order.
- */
 class DocumentStore(
     private val db: CollectorDatabase,
     private val registry: ElementRegistry,
@@ -61,7 +57,6 @@ class DocumentStore(
 ) {
     private val q = db.collectorQueries
 
-    /** Identifies this installation's edits. Random, and unrelated to any account or device id. */
     val actorId: String by lazy {
         q.setting(ACTOR).executeAsOneOrNull() ?: newId().also { q.putSetting(ACTOR, it) }
     }
@@ -72,7 +67,6 @@ class DocumentStore(
         val id = newId()
         val at = now()
         q.insertDocument(id, title, encode(DocumentAppearance.serializer(), appearance), at, at)
-        // The empty starting point: replay has somewhere to begin even though creating is not an edit.
         writeCheckpoint(DocumentState(id, title, appearance), seq = 0)
         analytics.track("document.created", documentId = id)
         return id
@@ -86,7 +80,6 @@ class DocumentStore(
         OpenDocument(state, HistoryManager(operations(id, after = from - 1)), row.viewport())
     }
 
-    /** Fills in identity and ordering for a new local edit. */
     fun operation(
         state: DocumentState,
         payload: OperationPayload,
@@ -105,7 +98,6 @@ class DocumentStore(
             is ElementsAdded -> payload.elements
             is ElementsRemoved -> payload.elements
             is ElementsReplaced -> payload.before + payload.after
-            // Undo needs what the old content used, so both sides are kept.
             is ContentChanged -> payload.changes.flatMap { c ->
                 state.elements[c.id]?.let { listOf(it.copy(content = c.before), it.copy(content = c.after)) }.orEmpty()
             }
@@ -113,10 +105,6 @@ class DocumentStore(
         }.flatMapTo(LinkedHashSet(), registry::assetIds),
     )
 
-    /**
-     * Saves [op] and the document it produced together, or not at all. Appending an operation that
-     * is already stored does nothing, so retries and future sync are safe.
-     */
     fun append(op: CanvasOperation, result: Reduction) {
         try {
             analytics.span("operation.append", op.documentId, { token("kind", op.payload.kind) }) {
@@ -156,7 +144,6 @@ class DocumentStore(
         }
     }
 
-    /** Operations stored after [after], oldest first. Ones this build cannot read are skipped. */
     fun operations(id: String, after: Long = 0): List<CanvasOperation> {
         val out = ArrayList<CanvasOperation>()
         val text = StringBuilder()
@@ -179,10 +166,6 @@ class DocumentStore(
         return out
     }
 
-    /**
-     * Rebuilds the document from the nearest checkpoint plus the log, ignoring the saved
-     * projection. With [upTo] it answers "what did this look like then".
-     */
     fun rebuild(id: String, upTo: Int = Int.MAX_VALUE): DocumentState? {
         if (upTo == Int.MAX_VALUE) {
             val seq = q.latestCheckpointSeq(id, Long.MAX_VALUE).executeAsOne().max ?: return null
@@ -195,7 +178,6 @@ class DocumentStore(
 
     fun saveViewport(id: String, viewport: Viewport) = q.setCamera(viewport.x, viewport.y, viewport.zoom, id)
 
-    /** Renames through the log, so version history and sync will see it. */
     fun rename(id: String, title: String) {
         val state = open(id)?.state ?: return
         if (state.title == title) return
@@ -203,7 +185,6 @@ class DocumentStore(
         append(op, OperationReducer.reduce(state, op))
     }
 
-    /** A new document with the same contents and its own, fresh history. */
     fun duplicate(id: String, title: String): String? {
         val source = open(id) ?: return null
         val copy = create(title, source.state.appearance)
@@ -221,7 +202,6 @@ class DocumentStore(
     fun setArchived(id: String, on: Boolean) = library("archive", id, on) { q.setArchived(if (on) now() else null, id) }
     fun setTrashed(id: String, on: Boolean) = library("trash", id, on) { q.setTrashed(if (on) now() else null, id) }
 
-    /** Permanent: removes the document, its history and checkpoints. */
     fun delete(id: String) {
         db.transaction { q.deleteDocument(id) }
         analytics.track("document.deleted", documentId = id)
@@ -269,10 +249,8 @@ class DocumentStore(
     companion object {
         const val CHECKPOINT_EVERY = 200L
 
-        /** Enough of the log to rebuild a full undo stack even after a lot of undoing. */
         const val HISTORY_WINDOW = 600L
 
-        /** Characters per stored part; at most 600 KB even if every one takes three bytes. */
         const val PART = 200_000
         private const val ACTOR = "actor_id"
     }

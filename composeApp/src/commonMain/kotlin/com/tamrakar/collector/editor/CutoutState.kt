@@ -46,16 +46,11 @@ import kotlin.time.TimeSource
 enum class CutTool { PICK, KEEP, ERASE }
 enum class CutStep { SELECT, STYLE }
 
-/**
- * Turning one photo, or a sticker cut from one, into stickers. Nothing touches the document until
- * [place]. The engine behind picking is unknown here; without one, the brushes do everything.
- */
 class CutoutState(private val graph: AppGraph, private val editor: EditorState, private val source: CanvasElement) {
     private val scope = CoroutineScope(graph.scope.coroutineContext + SupervisorJob(graph.scope.coroutineContext[Job]))
     private val previous = editor.sticker(source)
     private val photoId = previous?.sourceId ?: (graph.registry.decode(source) as PhotoContent).assetId
 
-    // Edits wait their turn, so tapping faster than the model answers loses nothing.
     private val turn = Mutex()
     private var photo: PixelImage? = null
     private var mask: MaskEditor? = null
@@ -68,7 +63,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
     var image by mutableStateOf<ImageBitmap?>(null)
         private set
 
-    /** Darkens everything that will be cut away. */
     var veil by mutableStateOf<ImageBitmap?>(null)
         private set
     var working by mutableIntStateOf(0)
@@ -91,7 +85,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
         private set
     var style by mutableStateOf(previous?.style ?: DefaultStyle)
 
-    /** Small copies of the cutouts, for previews. */
     var samples by mutableStateOf<List<PixelImage>>(emptyList())
         private set
     var placing by mutableStateOf(false)
@@ -133,7 +126,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
-            // Includes a missing native library, which is an Error and not an Exception.
             noEngine(e)
         } finally {
             finding = false
@@ -146,7 +138,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
         tool = CutTool.KEEP
     }
 
-    /** On something already chosen, a tap takes that thing away again. */
     fun tap(x: Float, y: Float) = run("cutout.pick") {
         val engine = graph.segmenter ?: return@run
         val photo = photo ?: return@run
@@ -222,7 +213,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
         placing = true
         val ready = cuts
         val look = style
-        // Not tied to this screen: once asked for, the stickers are made.
         graph.scope.launch {
             try {
                 val started = TimeSource.Monotonic.markNow()
@@ -238,7 +228,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
                     val picture = graph.importer.keep(cut.image, lossless = false, thumbnails = true)
                     val shape = graph.importer.keep(mask.toImage(), lossless = true, thumbnails = false)
                     val content = StickerContent(picture.id, picture.width, picture.height, photoId, photo.width, photo.height, shape.id, crop, refined, look)
-                    // Made now, so the sticker arrives finished instead of gaining its outline later.
                     withContext(Dispatchers.IO) { graph.pictures.file(content.pictureId) }
                     source.copy(
                         id = if (isEditing && i == 0) source.id else newId(),
@@ -275,7 +264,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
-                // Running out of memory is an Error; saying so beats a button that does nothing.
                 graph.analytics.error("$name.failed", e, editor.document.id)
                 if (photo == null) {
                     graph.state.say("This photo couldn't be opened")
@@ -291,7 +279,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
 
     fun close() {
         scope.cancel()
-        // Kept briefly, as people often cut several photos in a row; then a few hundred MB go back.
         graph.scope.launch {
             delay(RELEASE_AFTER_MS)
             if ((graph.state.screen as? com.tamrakar.collector.app.Screen.Editor)?.editor?.cutting == null) graph.segmenter?.release()
@@ -299,7 +286,6 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
     }
 
     companion object {
-        /** Photos are cut at this size. It bounds memory; the original is kept for later. */
         const val MAX_SIDE = 1600
         const val SAMPLE_SIDE = 720
         private const val RELEASE_AFTER_MS = 45_000L

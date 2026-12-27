@@ -25,7 +25,6 @@ import com.tamrakar.collector.resources.Res
 import com.tamrakar.collector.resources.google_sans_flex
 import org.jetbrains.compose.resources.Font
 
-/** One instance of the variable font per weight, close enough together to animate between. */
 @Composable
 private fun flex(weights: IntProgression, round: Float, width: Float = 100f) = FontFamily(
     weights.map { w ->
@@ -41,14 +40,10 @@ private fun flex(weights: IntProgression, round: Float, width: Float = 100f) = F
     },
 )
 
-/** The voices of the type system. */
 class Voices(
     val text: FontFamily,
-    /** Fully rounded terminals: buttons, counters, titles. */
     val rounded: FontFamily,
-    /** Extra wide and rounded, for the few places that shout. */
     val wide: FontFamily,
-    /** Narrow, for small labels that must fit. */
     val narrow: FontFamily,
 )
 
@@ -84,7 +79,6 @@ fun collectorTypography(): Typography {
     )
 }
 
-/** Text whose weight springs to [weight]; with [from] it inflates into place when first shown. */
 @Composable
 fun SpringWeightText(
     text: String,
@@ -99,7 +93,6 @@ fun SpringWeightText(
     var target by remember { mutableStateOf(if (still) weight else from) }
     LaunchedEffect(weight) { target = weight }
     val animated by animateIntAsState(target, MaterialTheme.motionScheme.slowSpatialSpec())
-    // Stepping by the spacing of the declared weights avoids building fonts nobody can tell apart.
     val stepped = (animated / 50 * 50).coerceIn(300, 1000)
     Text(text, modifier, color, style = style.copy(fontWeight = FontWeight(stepped)), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }

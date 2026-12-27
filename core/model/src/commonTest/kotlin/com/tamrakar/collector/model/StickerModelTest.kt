@@ -50,7 +50,6 @@ class StickerModelTest {
     @Test fun styleKeysTellStylesApart() {
         val outline = StickerStyle(StickerFinish.OUTLINE)
         assertNotEquals(outline.key, outline.copy(color = 0xFF000000).key)
-        // A colour the finish does not use must not cause a second copy.
         assertEquals(StickerStyle(StickerFinish.MONO).key, StickerStyle(StickerFinish.MONO, 0xFF000000).key)
         assertEquals(outline, StickerStyle.ofKey(outline.key))
         assertTrue(outline.key.all { it.isLetterOrDigit() || it == '_' })

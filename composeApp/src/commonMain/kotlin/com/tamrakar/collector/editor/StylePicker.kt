@@ -72,7 +72,6 @@ private val Looks = listOf(
 
 private val Inks = listOf(0xFFFFFFFF, 0xFF16161A, 0xFFE5484D, 0xFFFF8A3D, 0xFFFFD166, 0xFF46A758, 0xFFA8DADC, 0xFF3E63DD, 0xFF8E4EC6, 0xFFFF7AB6)
 
-/** The cutout in [style], made off the main thread. The last picture stays up until the next is ready. */
 @Composable
 fun rememberStyled(cut: PixelImage?, style: StickerStyle): ImageBitmap? {
     val codec = LocalGraph.current.services.codec
@@ -81,7 +80,6 @@ fun rememberStyled(cut: PixelImage?, style: StickerStyle): ImageBitmap? {
     }.value
 }
 
-/** Finishes shown on the actual cutout, then whatever the chosen one lets you change. */
 @Composable
 fun StylePicker(cut: PixelImage?, style: StickerStyle, onStyle: (StickerStyle) -> Unit) {
     val small by produceState<PixelImage?>(null, cut) { value = cut?.let { withContext(Dispatchers.Default) { it.shrunk(200) } } }
@@ -130,7 +128,6 @@ private fun Ink(argb: Long, on: Boolean, onClick: () -> Unit) {
     ) { if (on) Icon(Icons.Rounded.Check, null, tint = if (Color(argb).luminanceIsDark()) Color.White else Color.Black) }
 }
 
-/** Reports when let go, so one drag is one change. */
 @Composable
 private fun Amount(label: String, value: Float, onDone: (Float) -> Unit) {
     var shown by remember(value) { mutableFloatStateOf(value) }
@@ -140,7 +137,6 @@ private fun Amount(label: String, value: Float, onDone: (Float) -> Unit) {
     }
 }
 
-/** Restyles the selected stickers on the canvas itself, which is its own preview. */
 @Composable
 fun StyleSheet(editor: EditorState, onDismiss: () -> Unit) {
     val graph = LocalGraph.current

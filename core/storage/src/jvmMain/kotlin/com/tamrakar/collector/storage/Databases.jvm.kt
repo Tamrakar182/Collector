@@ -5,7 +5,6 @@ import com.tamrakar.collector.storage.analyticsdb.AnalyticsDatabase
 import com.tamrakar.collector.storage.db.CollectorDatabase
 import java.util.Properties
 
-/** [directory] null keeps everything in memory. */
 actual class DatabaseFactory(private val directory: String? = null) {
     private fun driver(name: String) = JdbcSqliteDriver(
         if (directory == null) JdbcSqliteDriver.IN_MEMORY else "jdbc:sqlite:$directory/$name",

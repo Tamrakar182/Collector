@@ -79,13 +79,6 @@ import kotlin.time.Clock
 enum class LayerMove { FRONT, FORWARD, BACKWARD, BACK }
 enum class Haptic { SELECT, SNAP, LONG_PRESS, UNDO }
 
-/**
- * One open collection. Main thread only.
- *
- * Every edit goes through [apply], which is the single place an operation is made, reduced,
- * indexed and queued for storage. Gestures in progress live in [session] and never touch the
- * document until they finish.
- */
 class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     private val scope = CoroutineScope(graph.scope.coroutineContext + SupervisorJob(graph.scope.coroutineContext[Job]))
     private val history = opened.history
@@ -105,7 +98,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     var multiSelect by mutableStateOf(false)
         private set
 
-    /** True while fingers are moving something; the controls step aside. */
     var interacting by mutableStateOf(false)
         private set
     var importing by mutableStateOf<Pair<Int, Int>?>(null)
@@ -114,7 +106,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     var saveFailed by mutableStateOf(false)
         private set
 
-    /** Null until the size of the screen is known. */
     var camera by mutableStateOf(opened.viewport?.let { Camera(it.x, it.y, it.zoom) } ?: Camera(zoom = 0.0))
         private set
     private var density = 1.0
@@ -123,11 +114,9 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     var session: TransformSession? = null
         private set
 
-    /** Changes whenever [session] does; drawing reads it to know when to redraw. */
     var sessionTick by mutableIntStateOf(0)
         private set
 
-    /** Elements that were just added, and how far their entrance has got. */
     var arriving: Set<String> = emptySet()
         private set
     var arrival by mutableFloatStateOf(1f)
@@ -144,16 +133,10 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         document.elements.values.forEach { index.put(it.id, it.transform.bounds()) }
     }
 
-    // region Scene
-
     private var sceneFor: Any? = null
     private var sceneArea: Rect? = null
     private var scene: List<CanvasElement> = emptyList()
 
-    /**
-     * What to draw, back to front. The index is asked for a margin beyond the screen, so panning
-     * reuses one answer for many frames.
-     */
     fun visibleElements(): List<CanvasElement> {
         val view = camera.visible
         val area = sceneArea
@@ -173,7 +156,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
 
     val selected: List<CanvasElement> get() = selection.mapNotNull { document.elements[it] }
 
-    /** Corners of the selection outline in world space: tilted for one element, upright for several. */
     fun selectionCorners(): List<Vec>? {
         val items = selected.filter { it.visible }
         if (items.isEmpty()) return null
@@ -185,16 +167,12 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     fun handles(): List<Pair<Handle, Vec>> {
         if (selected.none { !it.locked }) return emptyList()
         val c = selectionCorners()?.map(camera::toScreen) ?: return emptyList()
-        // Too small to have room for handles; two fingers still work.
         if ((c[1] - c[0]).length < 36 * density && (c[3] - c[0]).length < 36 * density) return emptyList()
         val bottom = (c[2] + c[3]) / 2.0
         val center = (c[0] + c[2]) / 2.0
         val out = (bottom - center).let { if (it.length > 0) it / it.length else Vec(0.0, 1.0) }
         return c.map { Handle.SCALE to it } + (Handle.ROTATE to bottom + out * (ROTATE_OFFSET * density))
     }
-
-    // endregion
-    // region Gestures
 
     fun hit(at: Vec): Target {
         val handles = handles()
@@ -205,7 +183,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         }
         val world = camera.toWorld(at)
         val slop = TOUCH * density / camera.zoom
-        // Something already selected wins over whatever overlaps it.
         selected.firstOrNull { it.visible && it.transform.contains(world, slop) }?.let { return Target.Element(it.id, !it.locked) }
         val near = Rect(world.x - slop, world.y - slop, world.x + slop, world.y + slop)
         val top = index.query(near.inflate(MAX_REACH / camera.zoom * density)).mapNotNull { document.elements[it] }
@@ -213,13 +190,11 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         return if (top == null) Target.Empty else Target.Element(top.id, movable = false)
     }
 
-    /** How far outlines and frames make a sticker larger than its box, in world units. */
     private fun reach(e: CanvasElement): Double {
         val i = (graph.registry.decode(e) as? StickerContent)?.insets ?: return 0.0
         return maxOf(i.left, i.top, i.right, i.bottom) * max(e.transform.scaledWidth, e.transform.scaledHeight)
     }
 
-    /** Stickers are touched where there is something to see, not anywhere in the box around them. */
     private fun isTouched(e: CanvasElement, world: Vec, slop: Double): Boolean {
         val content = graph.registry.decode(e) as? StickerContent ?: return true
         val t = e.transform
@@ -303,9 +278,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         if (!save) count("transform.cancelled")
     }
 
-    // endregion
-    // region Camera
-
     fun onViewport(width: Int, height: Int, density: Float) {
         this.density = density.toDouble()
         if (camera.viewportWidth == width.toDouble() && camera.viewportHeight == height.toDouble()) return
@@ -335,7 +307,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         }
     }
 
-    /** Set by the screen: animations need the display's frame clock. */
     var motionContext: kotlin.coroutines.CoroutineContext = kotlin.coroutines.EmptyCoroutineContext
 
     private fun glideTo(to: Camera) {
@@ -347,7 +318,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
                 Animatable(0f).animateTo(1f, spring(dampingRatio = .9f, stiffness = 260f)) {
                     val t = value.toDouble()
                     val zoom = exp(ln(from.zoom) + (ln(to.zoom) - ln(from.zoom)) * t)
-                    // Move in step with the zoom, so the destination does not swing across the screen.
                     val k = if (from.zoom == to.zoom) t else (1 / from.zoom - 1 / zoom) / (1 / from.zoom - 1 / to.zoom)
                     camera = from.copy(x = from.x + (to.x - from.x) * k, y = from.y + (to.y - from.y) * k, zoom = zoom)
                 }
@@ -390,10 +360,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         graph.scope.launch(graph.storage) { graph.documents.saveViewport(id, v) }
     }
 
-    // endregion
-    // region Edits
-
-    /** The one way the document changes. */
     private fun apply(payload: OperationPayload, role: OperationRole = OperationRole.EDIT, targetId: String? = null) {
         val op = graph.documents.operation(document, payload, role, targetId)
         val result = OperationReducer.reduce(document, op)
@@ -406,7 +372,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         if (selection.any { it !in document.elements }) selection = selection.filterTo(HashSet()) { it in document.elements }
         dirtyCover = true
         if (!closed) {
-            // Usually saved on leaving; this covers the process being killed instead.
             coverSave?.cancel()
             coverSave = scope.launch { delay(COVER_IDLE_MS); saveCover() }
         }
@@ -414,7 +379,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
             try {
                 graph.documents.append(op, result)
             } catch (_: Exception) {
-                // Already logged. Say so plainly: continuing silently would lose work.
                 graph.scope.launch { saveFailed = true }
             }
         }
@@ -475,9 +439,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         if (changes.isNotEmpty()) apply(AttributesChanged(changes))
     }
 
-    // region Stickers
-
-    /** The cutout screen, when open. */
     var cutting by mutableStateOf<CutoutState?>(null)
         private set
 
@@ -494,7 +455,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         cutting = null
     }
 
-    /** Puts finished stickers where they were cut from, in one step of history. */
     fun placeStickers(source: CanvasElement, stickers: List<CanvasElement>, keepSource: Boolean) {
         val current = document.elements[source.id]
         apply(if (current == null || keepSource) ElementsAdded(stickers, AddSource.CREATE) else ElementsReplaced(listOf(current), stickers))
@@ -504,7 +464,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         welcome(stickers.mapTo(HashSet()) { it.id })
     }
 
-    /** Applies to every unlocked sticker in the selection. */
     fun setStyle(style: StickerStyle) {
         val changes = selected.filter { !it.locked && it.schemaVersion == StickerType.version }.mapNotNull { e ->
             val content = sticker(e) ?: return@mapNotNull null
@@ -514,8 +473,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         apply(ContentChanged(changes))
         graph.analytics.track("sticker.styled", documentId = document.id) { "finish" to style.finish; "count" to changes.size }
     }
-
-    // endregion
 
     fun toggleLock() {
         val lock = selected.any { !it.locked }
@@ -535,7 +492,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         val chosen = order.filter { it.id in selection }
         val rest = order.filter { it.id !in selection }
         if (chosen.isEmpty() || rest.isEmpty()) return
-        // Where the group goes among the others: below rest[slot].
         val slot = when (move) {
             LayerMove.FRONT -> rest.size
             LayerMove.BACK -> 0
@@ -550,7 +506,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         val changes = if (low + gap > low && low + gap < high) {
             chosen.mapIndexed { i, e -> LayerChange(e.id, e.z, low + gap * (i + 1)) }
         } else {
-            // Neighbours too close together to fit between: number everything afresh.
             val target = rest.subList(0, slot) + chosen + rest.subList(slot, rest.size)
             target.mapIndexed { i, e -> LayerChange(e.id, e.z, i + 1.0) }
         }.filter { it.before != it.after }
@@ -568,10 +523,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         if (next != document.title) apply(DocumentRenamed(document.title, next), OperationRole.META)
     }
 
-    // endregion
-    // region Export
-
-    /** The export screen, when open. */
     var exporting by mutableStateOf<ExportState?>(null)
         private set
 
@@ -589,15 +540,10 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         exporting = null
     }
 
-    // endregion
-    // region Photos
-
     private var importJob: Job? = null
 
-    /** Until this returns, this instance may still add to its document. */
     suspend fun awaitImport() { importJob?.join() }
 
-    /** A photo just taken goes onto the canvas at once, and straight on to being cut out. */
     fun importCapture(photo: PickedPhoto) {
         graph.analytics.track("photo.captured", documentId = document.id)
         importPhotos(listOf(photo), thenCut = true)
@@ -606,7 +552,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     fun importPhotos(photos: List<PickedPhoto>, thenCut: Boolean = false) {
         if (importing != null || photos.isEmpty()) return
         importing = 0 to photos.size
-        // Deliberately not tied to this screen: leaving mid-import must not lose photos.
         importJob = graph.scope.launch {
             try {
                 val result = graph.importer.import(photos) { importing = it to photos.size }
@@ -621,7 +566,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         }
     }
 
-    /** Lays photos out around the middle of the view, slightly askew, like prints dropped on a desk. */
     private fun place(assets: List<Asset>) {
         if (assets.isEmpty()) return
         val view = if (camera.hasViewport) camera.visible else Rect(-180.0, -400.0, 180.0, 400.0)
@@ -653,7 +597,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         if (closed) saveCover()
     }
 
-    /** Adds finished elements as one step of history. */
     fun add(elements: List<CanvasElement>, source: AddSource) {
         apply(ElementsAdded(elements, source))
         multiSelect = false
@@ -670,8 +613,6 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
             arriving = emptySet()
         }
     }
-
-    // endregion
 
     var inspecting by mutableStateOf(false)
     private var closed = false
@@ -705,13 +646,11 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
     private fun now() = Clock.System.now().toEpochMilliseconds()
 
     private companion object {
-        /** All in dp. */
         const val TOUCH = 8.0
         const val HANDLE_TOUCH = 22.0
         const val ROTATE_OFFSET = 34.0
         const val SNAP = 6.0
         const val MIN_FLING = 120.0
-        /** Outlines and frames further out than this can still be moved by the cutout inside them. */
         const val MAX_REACH = 80.0
         const val MAX_NEIGHBOURS = 60
         const val COVER_IDLE_MS = 2_500L

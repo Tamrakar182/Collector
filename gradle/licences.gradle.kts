@@ -1,13 +1,6 @@
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
-/*
- * Makes the lists behind Settings > Licences, one per platform. The AboutLibraries plugin finds every library, including
- * indirect ones; this adds what is bundled by other means and the licence texts from licenses/.
- *
- * The lists are checked in, so they can be reviewed and builds need nothing extra. Run ./gradlew updateLicences after
- * changing a dependency; CI fails if they are out of date.
- */
 class Entry(val id: String, val name: String, val by: String, val url: String, val text: String)
 
 val app = Entry("app:collector", "Collector", "Tamrakar182", "https://github.com/Tamrakar182/Collector", "LICENSE")
@@ -19,7 +12,6 @@ val models = listOf(
 val skia = Entry("bundled:skia", "Skia", "Google", "https://skia.org", "licenses/Skia-BSD.txt")
 val insideSkia = Entry("bundled:skia-third-party", "Inside Skia", "Libraries compiled into Skia", "", "licenses/Skia-third-party.txt")
 
-/** Licences whose text names a copyright holder need that library's own copy. Only Apache 2.0 reads the same for everyone. */
 val ownTexts = mapOf(
     "com.github.ajalt.colormath:colormath" to "licenses/colormath-MIT.txt",
     "com.materialkolor:material-kolor" to "licenses/MaterialKolor-MIT.txt",
@@ -29,7 +21,6 @@ val ownTexts = mapOf(
     "org.codehaus.mojo:animal-sniffer-annotations" to "licenses/animal-sniffer-MIT.txt",
 )
 
-/** The plugin cannot resolve an iOS target alone, so composeApp's list covers every target; this is what iOS never sees. */
 val notOnIos = Regex(
     "androidx\\.(activity|arch|autofill|concurrent|core|customview|emoji2|interpolator|profileinstaller|startup|tracing|versionedparcelable|window)[.:].*" +
         "|.*[:-]android(-driver)?|com\\.google\\.guava:.*|androidx\\.sqlite:.*|.*:kotlinx-browser",
@@ -53,14 +44,12 @@ fun write(from: File, to: File, extras: List<Entry>, skip: Regex?) {
         val text = ownTexts[id] ?: if (licences == listOf("Apache-2.0")) "licenses/Apache-2.0.txt" else
             throw GradleException("$id is under $licences. Add its licence text to licenses/ and to ownTexts in gradle/licences.gradle.kts.")
         val by = (it["developers"] as? List<Map<String, String?>>).orEmpty().mapNotNull { d -> d["name"] }.joinToString()
-        // Some libraries never replaced the placeholder name in their published description.
         val name = (it["name"] as? String)?.takeIf { n -> n.isNotBlank() && "\${" !in n } ?: id.substringAfter(':')
         mapOf("id" to id, "name" to name, "version" to it["artifactVersion"], "by" to by, "url" to (it["website"] ?: ""), "licence" to text)
     }.sortedBy { it["id"] as String }
     if (libraries.size < 20) throw GradleException("Only ${libraries.size} libraries found in $from")
     val all = extras.map { mapOf("id" to it.id, "name" to it.name, "version" to "", "by" to it.by, "url" to it.url, "licence" to it.text) } + libraries
     val texts = all.map { it["licence"] as String }.distinct().sorted().associateWith {
-        // Git may change line endings on checkout, and the lists have to come out the same everywhere.
         val text = rootProject.file(it).readText().replace("\r\n", "\n").trim('\n')
         mapOf("name" to titleOf(text), "text" to text)
     }
