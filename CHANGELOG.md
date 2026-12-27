@@ -2,7 +2,7 @@
 
 The release workflow copies a version's section into its release notes.
 
-## Unreleased
+## 0.5.0
 
 - Write and draw on the canvas: text, sticky notes, pen, highlighter and eraser, twelve shapes, arrows and lines, tape, and links.
 - Arrows drawn from one piece to another stay attached when you move either piece.

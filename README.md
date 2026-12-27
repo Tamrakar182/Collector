@@ -35,7 +35,7 @@ Everything stays on your device.
 | **Sharing** | Send a whole collection as a file that opens as an editable copy. Or send an encrypted link that opens in any browser, ends when it's no longer used, and can be turned off. |
 | **Private** | No account. Nothing leaves the device unless you share it, and the network is used only for links. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
 
-Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.4.0, in active
+Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.5.0, in active
 development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is next.
 
 ## Requirements
