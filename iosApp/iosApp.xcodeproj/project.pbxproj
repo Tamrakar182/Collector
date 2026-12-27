@@ -196,7 +196,7 @@
 					ComposeApp,
 					"-lsqlite3",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.tamrakar.collector;
+				PRODUCT_BUNDLE_IDENTIFIER = np.com.manjultamrakar.collector;
 				PRODUCT_NAME = Collector;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -222,7 +222,7 @@
 					ComposeApp,
 					"-lsqlite3",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.tamrakar.collector;
+				PRODUCT_BUNDLE_IDENTIFIER = np.com.manjultamrakar.collector;
 				PRODUCT_NAME = Collector;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

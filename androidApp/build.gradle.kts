@@ -13,10 +13,10 @@ fun signing(key: String, variable: String): String? = signing.getProperty(key) ?
 val keystore = signing("storeFile", "COLLECTOR_KEYSTORE")
 
 android {
-    namespace = "com.tamrakar.collector"
+    namespace = "np.com.manjultamrakar.collector"
     compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 1 } }
     defaultConfig {
-        applicationId = "com.tamrakar.collector"
+        applicationId = "np.com.manjultamrakar.collector"
         manifestPlaceholders["label"] = "Collector"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()

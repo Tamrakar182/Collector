@@ -35,5 +35,5 @@ that would need the user's consent and a change to the privacy text in Settings.
 Read a debug build's log from a computer:
 
 ```bash
-adb exec-out run-as com.tamrakar.collector.debug cat databases/analytics.db > analytics.db   # also -wal and -shm
+adb exec-out run-as np.com.manjultamrakar.collector.debug cat databases/analytics.db > analytics.db   # also -wal and -shm
 ```

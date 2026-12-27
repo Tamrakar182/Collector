@@ -56,7 +56,7 @@ New database column: add a numbered `.sqm` migration beside `schemas/1.db`; the 
   with `adb logcat -s CollectorDebug`. The others are listed in `DebugActivity.kt`.
 
   ```bash
-  adb shell am start -n com.tamrakar.collector.debug/com.tamrakar.collector.DebugActivity --es do verify
+  adb shell am start -n np.com.manjultamrakar.collector.debug/np.com.manjultamrakar.collector.DebugActivity --es do verify
   ```
 
 - The iOS simulator cannot run automatic cutouts. Say so rather than reporting them as tested.

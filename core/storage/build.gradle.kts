@@ -8,12 +8,14 @@ plugins {
 kotlin {
     jvm()
     android {
-        namespace = "com.tamrakar.collector.core.storage"
+        namespace = "np.com.manjultamrakar.collector.core.storage"
         compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 1 } }
         minSdk = libs.versions.minSdk.get().toInt()
     }
     iosArm64()
     iosSimulatorArm64()
+
+    compilerOptions { freeCompilerArgs.add("-Xexpect-actual-classes") }
 
     sourceSets {
         commonMain.dependencies {
@@ -35,14 +37,16 @@ kotlin {
 sqldelight {
     databases {
         create("CollectorDatabase") {
-            packageName.set("com.tamrakar.collector.storage.db")
+            packageName.set("np.com.manjultamrakar.collector.storage.db")
             srcDirs.setFrom("src/commonMain/sqldelight/collector")
             schemaOutputDirectory.set(file("src/commonMain/sqldelight/collector/schemas"))
             verifyMigrations.set(true)
         }
         create("AnalyticsDatabase") {
-            packageName.set("com.tamrakar.collector.storage.analyticsdb")
+            packageName.set("np.com.manjultamrakar.collector.storage.analyticsdb")
             srcDirs.setFrom("src/commonMain/sqldelight/analytics")
         }
     }
 }
+
+tasks.withType<Test>().configureEach { jvmArgs("--enable-native-access=ALL-UNNAMED") }

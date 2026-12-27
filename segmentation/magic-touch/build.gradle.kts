@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tamrakar.collector.segmentation.magictouch"
+    namespace = "np.com.manjultamrakar.collector.segmentation.magictouch"
     compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 1 } }
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()

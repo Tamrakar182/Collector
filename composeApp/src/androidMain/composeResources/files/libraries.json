@@ -35,25 +35,25 @@
         {
             "id": "androidx.activity:activity",
             "name": "Activity",
-            "version": "1.13.0",
+            "version": "1.13.1",
             "by": "The Android Open Source Project",
-            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.0",
+            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.1",
             "licence": "licenses/Apache-2.0.txt"
         },
         {
             "id": "androidx.activity:activity-compose",
             "name": "Activity Compose",
-            "version": "1.13.0",
+            "version": "1.13.1",
             "by": "The Android Open Source Project",
-            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.0",
+            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.1",
             "licence": "licenses/Apache-2.0.txt"
         },
         {
             "id": "androidx.activity:activity-ktx",
             "name": "Activity Kotlin Extensions",
-            "version": "1.13.0",
+            "version": "1.13.1",
             "by": "The Android Open Source Project",
-            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.0",
+            "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.1",
             "licence": "licenses/Apache-2.0.txt"
         },
         {
@@ -963,7 +963,7 @@
         {
             "id": "org.jetbrains.kotlin:kotlin-stdlib",
             "name": "Kotlin Stdlib",
-            "version": "2.4.21",
+            "version": "2.5.0",
             "by": "Kotlin Team",
             "url": "https://kotlinlang.org/",
             "licence": "licenses/Apache-2.0.txt"
@@ -971,7 +971,7 @@
         {
             "id": "org.jetbrains.kotlin:kotlin-stdlib-common",
             "name": "Kotlin Stdlib Common",
-            "version": "2.4.21",
+            "version": "2.5.0",
             "by": "Kotlin Team",
             "url": "https://kotlinlang.org/",
             "licence": "licenses/Apache-2.0.txt"
@@ -1003,7 +1003,7 @@
         {
             "id": "org.jetbrains.kotlinx:kotlinx-serialization-bom",
             "name": "kotlinx-serialization-bom",
-            "version": "1.12.0",
+            "version": "1.13.0",
             "by": "JetBrains Team",
             "url": "https://github.com/Kotlin/kotlinx.serialization",
             "licence": "licenses/Apache-2.0.txt"
@@ -1011,7 +1011,7 @@
         {
             "id": "org.jetbrains.kotlinx:kotlinx-serialization-core",
             "name": "kotlinx-serialization-core",
-            "version": "1.12.0",
+            "version": "1.13.0",
             "by": "JetBrains Team",
             "url": "https://github.com/Kotlin/kotlinx.serialization",
             "licence": "licenses/Apache-2.0.txt"
@@ -1019,7 +1019,7 @@
         {
             "id": "org.jetbrains.kotlinx:kotlinx-serialization-json",
             "name": "kotlinx-serialization-json",
-            "version": "1.12.0",
+            "version": "1.13.0",
             "by": "JetBrains Team",
             "url": "https://github.com/Kotlin/kotlinx.serialization",
             "licence": "licenses/Apache-2.0.txt"

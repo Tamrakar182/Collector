@@ -12,7 +12,7 @@ if grep -q "uses-permission.*'android\.permission\." <<< "$permissions"; then
 fi
 
 files=$(unzip -Z1 "$apk")
-for file in assets/mediapipe-notice.txt assets/composeResources/com.tamrakar.collector.resources/files/libraries.json; do
+for file in assets/mediapipe-notice.txt assets/composeResources/np.com.manjultamrakar.collector.resources/files/libraries.json; do
   grep -qxF "$file" <<< "$files" || { echo "::error::$file is missing from the app."; exit 1; }
 done
 echo "No system permissions, and licence notices are included."

@@ -6,9 +6,10 @@ plugins {
 kotlin {
     jvm()
     android {
-        namespace = "com.tamrakar.collector.core.analytics"
+        namespace = "np.com.manjultamrakar.collector.core.analytics"
         compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 1 } }
         minSdk = libs.versions.minSdk.get().toInt()
+        withHostTest {}
     }
     iosArm64()
     iosSimulatorArm64()

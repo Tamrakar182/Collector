@@ -9,7 +9,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.tamrakar.collector.shared"
+        namespace = "np.com.manjultamrakar.collector.shared"
         compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 1 } }
         minSdk = libs.versions.minSdk.get().toInt()
         androidResources { enable = true }
@@ -53,6 +53,6 @@ kotlin {
     }
 }
 
-compose.resources { packageOfResClass = "com.tamrakar.collector.resources" }
+compose.resources { packageOfResClass = "np.com.manjultamrakar.collector.resources" }
 
 aboutLibraries { offlineMode = true }
