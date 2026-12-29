@@ -76,7 +76,7 @@ builds, and an iOS build run by hand, with checks on permissions and the licence
 - Release signing with a throwaway key.
 - Cutting a subject out of a photo in that same release build.
 - On GitHub, CI passes on `main`, and the Release workflow has built, signed with the release key and published 0.2.0,
-  0.3.0 and 0.4.0.
+  0.3.0, 0.4.0 and 0.5.0.
 - iOS builds for the simulator with CI's command, and the app contains its licence list and privacy manifest.
 
 ### Not verified

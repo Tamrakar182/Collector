@@ -23,20 +23,20 @@ Everything stays on your device.
 
 ## Features
 
-|                |                                                                                                                                                                                        |
-|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Canvas**     | Pan and zoom without edges. Move, scale, rotate, snap, layer, lock and hide.                                                                                                           |
-| **Stickers**   | Finds the subject of a photo on the device; tap, paint or erase to adjust it. Ten looks, including polaroid, stamp, holographic and halftone, all editable later.                      |
-| **Export**     | Save or share any photo or sticker, with or without a background, at the canvas size you choose.                                                                                       |
-| **Library**    | Search, favourites, archive and trash, with real previews.                                                                                                                             |
-| **History**    | Undo and redo survive closing the app.                                                                                                                                                 |
-| **Appearance** | Seven themes, in light, dark and AMOLED.                                                                                                                                               |
-| **Together**   | Invite people to a canvas and edit it at the same time, end-to-end encrypted. Changes made offline are merged when you're back.                                                        |
-| **Sharing**    | Send a whole collection as a file that opens as an editable copy. Or send an encrypted link that opens in any browser, ends when it's no longer used, and can be turned off.           |
-| **Private**    | No account. Nothing leaves the device unless you share it, and the network is used only for links. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
+|                |                                                                                                                                                                                         |
+|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Canvas**     | Pan and zoom without edges. Move, scale, rotate, snap, layer, lock and hide.                                                                                                            |
+| **Stickers**   | Finds the subject of a photo on the device; tap, paint or erase to adjust it. Ten looks, including polaroid, stamp, holographic and halftone, all editable later.                       |
+| **Export**     | Save or share any photo or sticker, with or without a background, at the canvas size you choose.                                                                                        |
+| **Library**    | Search, favourites, archive and trash, with real previews.                                                                                                                              |
+| **History**    | Undo and redo survive closing the app.                                                                                                                                                  |
+| **Appearance** | Seven themes, in light, dark and AMOLED.                                                                                                                                                |
+| **Together**   | Invite people to a canvas and edit it at the same time, end-to-end encrypted. Changes made offline are merged when you're back.                                                         |
+| **Sharing**    | Send a whole collection as a file that opens as an editable copy. Or send an encrypted link that opens in the app or any browser, ends when it's no longer used, and can be turned off. |
+| **Private**    | No account. Nothing leaves the device unless you share it, and the network is used only for links. Diagnostics stay on the device, and you can view, export, clear or switch them off.  |
 
 Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version
-0.5.0, in active
+0.6.0, in active
 development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is
 next.
 

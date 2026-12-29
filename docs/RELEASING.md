@@ -40,6 +40,11 @@ Without it, release builds are signed with the debug key: fine for testing, neve
 6. The Release workflow tests, builds, checks the signature and permissions, and publishes a GitHub release with an APK,
    an app bundle, the ProGuard mapping and checksums.
 
+## The web app
+
+Run `npm run deploy` in `backend` after raising the version, because the web app shows it. It publishes to the live site at once, from this
+computer's files. People get the new version once they close Collector and open it again.
+
 ## Stores
 
 - **Google Play:** upload the `.aab`. Google signs it again with its own key, so add the SHA-256 fingerprint under

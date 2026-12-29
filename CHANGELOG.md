@@ -2,6 +2,13 @@
 
 The release workflow copies a version's section into its release notes.
 
+## 0.6.0
+
+- The web address opens Collector itself, and a shared link opens its canvas there and keeps it in your library.
+- Install Collector from the browser as an app. It then also starts without a connection.
+- A tapped Collector link on Android opens its canvas right away, without asking first. Opening the same link again leads to the same copy.
+- Chrome on Android offers the app when you visit the web version, and passes shared links on to it.
+
 ## 0.5.0
 
 - Write and draw on the canvas: text, sticky notes, pen, highlighter and eraser, twelve shapes, arrows and lines, tape, and links.
@@ -11,12 +18,9 @@ The release workflow copies a version's section into its release notes.
   Hidden and deleted pieces and the photos behind your stickers are left out unless you include them. Photo locations are always
   left out.
 - Edit a canvas together: invite people with a link or QR code, see who is there and what they've selected, and keep working offline.
-- Tapping a Collector link on Android opens its canvas in the app right away. Chrome on Android also offers the app when you visit the web version.
+- Tapping a Collector link on Android opens it in the app.
 - Share a collection by link or QR code: an encrypted copy that opens in any browser for 1, 7 or 30 days or as long as it's used, and that you can turn off.
 - Collector on the web: the same canvas in a browser, with collections kept in that browser. Without automatic cutouts.
-- The web address opens Collector itself, and a shared link opens its canvas there and keeps it in your library. Opening the same link again
-  leads to the same copy.
-- Install Collector from the browser as an app. It then also starts without a connection.
 - Move the canvas with a mouse wheel or trackpad; hold Ctrl to zoom.
 
 ## 0.4.0
