@@ -7,5 +7,10 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; backgrou
 #waiting h1 { font-size: 40px; font-weight: 800; }
 #waiting p { max-width: 36ch; font-size: 17px; line-height: 1.45; }
 #trouble { position: absolute; z-index: 1; left: 50%; top: calc(12px + env(safe-area-inset-top)); translate: -50% 0; width: min(560px, calc(100% - 24px)); padding: 12px 20px; border-radius: 20px; background: var(--main); color: var(--on-main); font-weight: 600; line-height: 1.4; }
-[hidden] { display: none; }
+#native { position: absolute; z-index: 2; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); translate: -50% 0; width: min(440px, calc(100% - 32px)); padding: 20px 20px 16px 24px; border-radius: 28px; background: var(--ink); color: var(--paper); box-shadow: 0 4px 24px rgb(0 0 0 / .3); }
+#native p { font-size: 17px; font-weight: 600; line-height: 1.4; }
+#native div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+#native button, #native a { display: grid; place-items: center; height: 48px; padding: 0 20px; border: 0; border-radius: 24px; font: inherit; font-weight: 650; text-decoration: none; background: none; color: inherit; cursor: pointer; }
+#native a { background: var(--main); color: var(--on-main); }
+[hidden] { display: none !important; }
 noscript { position: absolute; inset: auto 0 24px; text-align: center; }

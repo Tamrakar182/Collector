@@ -100,6 +100,11 @@ CREATE TABLE membership (
     secret TEXT NOT NULL
 );
 
+CREATE TABLE received (
+    link_id TEXT NOT NULL PRIMARY KEY,
+    document_id TEXT NOT NULL REFERENCES document(id) ON DELETE CASCADE
+);
+
 documents:
 SELECT * FROM document ORDER BY modified_at DESC;
 
@@ -213,6 +218,13 @@ INSERT INTO membership(document_id, id, server, secret) VALUES (?, ?, ?, ?);
 
 deleteMembership:
 DELETE FROM membership WHERE document_id = ?;
+
+receivedFrom:
+SELECT document.id, document.title FROM received JOIN document ON document.id = received.document_id
+WHERE link_id = ? AND trashed_at IS NULL;
+
+putReceived:
+INSERT OR REPLACE INTO received(link_id, document_id) VALUES (?, ?);
 
 insertCheckpoint:
 INSERT OR REPLACE INTO checkpoint(document_id, seq, part, data) VALUES (?, ?, ?, ?);

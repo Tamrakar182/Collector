@@ -5,7 +5,7 @@ Online at `collector.manjultamrakar.com.np` since 27 December 2026.
 
 ```
 app:     .collector file ─► encrypt ─► upload ─► link with the key after the #
-browser: open link ─► download ─► decrypt ─► draw, or save the .collector file
+browser: open link ─► web app ─► download ─► decrypt ─► keep in the library
 ```
 
 ## What the server knows
@@ -91,6 +91,16 @@ The domain has Cloudflare Web Analytics, which would add its script to the page.
 and the content policy would block it. Keep both: any script on that page could read the key.
 
 ## The web app
+
+`/` redirects to `/app/`. `/c/` links open in the app; the viewer only draws a link itself when the browser can't run the app or the app is
+open in another tab. `manifest.webmanifest` makes it installable, and the build writes `/app/sw.js` from `viewer/src/worker.js` with the hash of
+every file, for use without a connection. After a deploy, people get the new version once they have closed the app and opened it again.
+
+Chrome on Android tells the page whether the app is installed (`getInstalledRelatedApps`; the app names the site in `asset_statements`, the
+manifest names the app). A link is then handed to the app at once, or by a button if Chrome wants a tap first, and `/app/` shows an offer.
+Other browsers can't tell, and only release builds with the package name in `viewer/src/seal.ts` are found.
+
+The service worker is off on `localhost`; use `http://127.0.0.1:8787` to try it.
 
 `npm run build` copies the web app to `/app/` if Gradle has built it; `npm run deploy` builds it first and fails without it. It has its own
 content policy in `viewer/public/_headers`: WebAssembly, blob addresses, and the one inline style Compose adds, by its hash. The page has

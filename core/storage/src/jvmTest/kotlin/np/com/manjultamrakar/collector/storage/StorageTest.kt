@@ -165,6 +165,21 @@ class StorageTest {
         assertTrue(LinkStore(db) { clock }.all().isEmpty())
     }
 
+    @Test fun aLinkLeadsToItsCopyUntilThatIsTrashedOrDeleted() {
+        val first = store.create("Trip", DocumentAppearance())
+        LinkStore(db).rememberCopy("a", first)
+        restart()
+        assertEquals(first, LinkStore(db).copyFrom("a")?.documentId)
+        assertNull(LinkStore(db).copyFrom("b"))
+        store.setTrashed(first, true)
+        assertNull(LinkStore(db).copyFrom("a"))
+        val second = store.create("Trip", DocumentAppearance())
+        LinkStore(db).rememberCopy("a", second)
+        assertEquals(second, LinkStore(db).copyFrom("a")?.documentId)
+        store.delete(second)
+        assertNull(LinkStore(db).copyFrom("a"))
+    }
+
     @Test fun analyticsAreCappedExportedAndSeparate() {
         val events = SqlAnalyticsStore(DatabaseFactory(dir.path).analytics())
         events.insert("s", List(50) { 100L + it to AnalyticsEvent("e$it", if (it == 49) Level.ERROR else Level.INFO, mapOf("n" to "$it")) })

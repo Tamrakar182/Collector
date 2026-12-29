@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-12-27. Phases follow the product brief and are listed in
+Last updated 2026-12-29. Phases follow the product brief and are listed in
 [docs/ROADMAP.md](docs/ROADMAP.md); this file separates what was tested from what was not.
 
 ## Done: Phase 0 and Phase 1 (Android)
@@ -209,6 +209,15 @@ The app itself in a browser, at `/app/` on the links server. Deployed on 27 Dece
 - The core tests, including saved data over three visits and the same encrypted bytes as the other platforms.
 - A room with two people editing and one watching: 120 edits in the same order for all, in a one-off test. A wrong key and a deleted room are told apart.
 
+### Verified, opening links and installing (headless Chrome on macOS, local server, production build; not deployed yet)
+- `/` leads to the app. A copy link opens its canvas and lists it once, also when opened twice; with the app open in another tab the viewer shows it.
+- An edit link asks for a name the first time and opens directly afterwards.
+- Chrome reports no installability errors, the app starts offline, and a new version replaces the old one after closing the app.
+
+### Verified, handing over to the Android app (Android 17 emulator, Chrome 145, debug app and local server)
+- A link opened in Chrome goes to the app and opens its canvas there. When Chrome wants a tap first, the page offers the app or the browser.
+- `/app/` offers the app, and the button opens it.
+
 ### Verified, editing together
 - Two browsers and an Android 17 emulator on one canvas, against a local server: pieces, a photo and names arrive everywhere.
 - A piece deleted while the server was down reached the others after the page was left and opened again.
@@ -217,8 +226,14 @@ The app itself in a browser, at `/app/` on the links server. Deployed on 27 Dece
 ### Not verified
 - Safari, Firefox, a real phone's browser, a touch screen, a screen reader, very large collections, and a disk that is really full.
 - The font route's cache on Cloudflare.
+- Handing over to the release app on the live site, and other Android browsers.
+- The web app's drawing in Chrome on the Android emulator: it runs, but its canvas stays blank there.
+- Actually installing the app, on any system, and links opening in the installed app.
+- Opening a browser library saved by the previous version. The migration itself is verified by the build.
 
 ### Known gaps
+- Browsers on iPhone and iPad can't tell whether the app is installed, so nothing is offered there.
+- On iPhone and iPad the installed web app has its own storage, apart from Safari, and tapped links open in Safari.
 - No automatic cutouts and no camera. HEIC photos can't be opened.
 - Everything runs on one thread, so large photos and exports freeze the page for a moment.
 - Safari deletes a site's data after about seven days of use without a visit to it, unless it agrees to keep it.

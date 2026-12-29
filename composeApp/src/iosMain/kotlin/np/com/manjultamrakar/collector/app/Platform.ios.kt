@@ -79,7 +79,7 @@ fun appWentAway() = graph.state.onStop()
 
 @Suppress("unused")
 fun openCollection(url: NSURL) {
-    if (url.scheme == "https") return graph.state.sharing.startOpening(url.absoluteString.orEmpty())
+    if (url.scheme == "https") return graph.state.sharing.visit(url.absoluteString.orEmpty())
     val path = url.path?.toPath() ?: return
     graph.state.sharing.import(PickedFile { temporarySource(path) })
 }

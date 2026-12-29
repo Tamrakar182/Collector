@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffdf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="An endless canvas for photos and found things. It works offline, and what you make stays on your device.">
+<meta name="application-name" content="Collector">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Collector">
 <title>Collector</title>
-<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/viewer.css">
 <script type="module" src="/viewer.js"></script>
 </head>
@@ -16,6 +25,9 @@
 <h1>Collector</h1>
 <p id="message">Opening the collection…</p>
 <progress id="progress" max="1" value="0" aria-label="Download"></progress>
+<a id="native" class="main">Open in the app</a>
+<button id="stay" type="button">Continue in the browser</button>
+<a id="home" class="main" href="/app/">Open Collector</a>
 </section>
 <footer id="bar">
 <div><h1 id="title"></h1><p id="until"></p></div>

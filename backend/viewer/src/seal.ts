@@ -1,4 +1,5 @@
 export const CHUNK = 1024 * 1024;
+export const PACKAGE = "np.com.manjultamrakar.collector";
 const NONCE = 12;
 const TAG = 16;
 
@@ -22,6 +23,11 @@ export function appAddress(path: string, fragment: string): string | null {
   const key = fragment.match(/^#?([12]\.[\w-]{43})$/)?.[1];
   return id && key ? `/app/#/c/${id}/${key}` : null;
 }
+
+export type PageAddress = { protocol: string; host: string; pathname: string; hash: string };
+
+export const nativeAddress = ({ protocol, host, pathname, hash }: PageAddress) =>
+  `intent://${host}${pathname}${hash}#Intent;scheme=${protocol.slice(0, -1)};package=${PACKAGE};end`;
 
 export async function objectKey({ id, secret }: ShareKey, object: string): Promise<CryptoKey> {
   const material = await crypto.subtle.importKey("raw", secret, "HKDF", false, ["deriveKey"]);

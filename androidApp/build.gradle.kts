@@ -27,6 +27,8 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = providers.gradleProperty("versionCode").get().toInt()
         versionName = providers.gradleProperty("versionName").get()
+        val statement = """[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"web","site":"$server"}}]"""
+        if (server.isNotEmpty()) resValue("string", "asset_statements", statement.replace("\"", "\\\""))
         buildConfigField("String", "SERVER", "\"$server\"")
         ndk { abiFilters += "arm64-v8a" }
     }
@@ -55,7 +57,7 @@ android {
         targetCompatibility = JavaVersion.toVersion(libs.versions.java.get())
     }
     androidResources { noCompress += listOf("tflite", "task") }
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true; buildConfig = true; resValues = true }
 }
 
 androidComponents {

@@ -1,0 +1,28 @@
+{
+  "id": "/app/",
+  "name": "Collector",
+  "short_name": "Collector",
+  "description": "An endless canvas for photos and found things. It works offline, and what you make stays on your device.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fffdf7",
+  "theme_color": "#fffdf7",
+  "categories": ["photo", "productivity", "lifestyle"],
+  "related_applications": [{ "platform": "play", "id": "np.com.manjultamrakar.collector" }],
+  "prefer_related_applications": false,
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/library.webp", "sizes": "640x1422", "type": "image/webp", "form_factor": "narrow", "label": "Your collections" },
+    { "src": "/screenshots/canvas.webp", "sizes": "640x1422", "type": "image/webp", "form_factor": "narrow", "label": "A canvas with photos and stickers" }
+  ]
+}

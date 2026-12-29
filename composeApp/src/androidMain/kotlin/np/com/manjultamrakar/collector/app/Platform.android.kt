@@ -267,7 +267,7 @@ fun sharedPhotos(context: Context, intent: Intent): List<PickedPhoto> {
 }
 
 fun openedLink(intent: Intent): String? =
-    intent.takeIf { it.action == Intent.ACTION_VIEW }?.data?.takeIf { it.scheme == "https" || it.scheme == "http" }?.toString()
+    intent.takeIf { it.action == Intent.ACTION_VIEW }?.data?.takeIf { (it.scheme == "https" || it.scheme == "http") && it.path.orEmpty().startsWith("/c/") }?.toString()
 
 fun sharedCollection(context: Context, intent: Intent): PickedFile? {
     val app = context.applicationContext

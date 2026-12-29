@@ -15,6 +15,8 @@ class SavedLink(
     val edits: Boolean = false,
 )
 
+class ReceivedCopy(val documentId: String, val title: String)
+
 class LinkStore(db: CollectorDatabase, private val now: () -> Long = { Clock.System.now().toEpochMilliseconds() }) {
     private val q = db.collectorQueries
 
@@ -31,5 +33,11 @@ class LinkStore(db: CollectorDatabase, private val now: () -> Long = { Clock.Sys
 
     fun remove(id: String) {
         q.deleteLink(id)
+    }
+
+    fun copyFrom(link: String): ReceivedCopy? = q.receivedFrom(link, ::ReceivedCopy).executeAsOneOrNull()
+
+    fun rememberCopy(link: String, document: String) {
+        q.putReceived(link, document)
     }
 }

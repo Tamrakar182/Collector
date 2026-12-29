@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffdf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="An endless canvas for photos and found things. It works offline, and what you make stays on your device.">
+<meta name="application-name" content="Collector">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Collector">
 <title>Collector</title>
-<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="app.css">
 <script type="module" src="start.js"></script>
 </head>
@@ -16,6 +25,10 @@
 <h1>Collector</h1>
 <p id="message">Starting…</p>
 </section>
+<aside id="native" aria-label="Collector app" hidden>
+<p>Looks like you have the Collector app. Want to use it instead?</p>
+<div><button id="stay" type="button">Stay here</button><a id="open">Open the app</a></div>
+</aside>
 <p id="trouble" role="alert" hidden></p>
 <noscript><p>Collector needs JavaScript. Everything you make stays in this browser.</p></noscript>
 </body>

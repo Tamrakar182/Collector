@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated 27 December 2026. This covers the Collector app for Android and iOS, and its web version.
+Last updated 29 December 2026. This covers the Collector app for Android and iOS, and its web version.
 
 **Collector collects nothing about you.** There is no account and no advertising. Your photos, stickers and collections stay on
 your device unless you share them.
@@ -20,10 +20,11 @@ your device unless you share them.
   while you're there the name you typed and what you have selected are encrypted on your device and passed on by the same server. It can't read them. It sees when
   changes are made, their size and the internet addresses of those connected, and deletes everything stored when sharing ends (after 1, 7 or 30
   days, or once nobody has opened it for 90 days, as chosen; or when its owner stops it). Everyone with the link can change the canvas, and everyone keeps a copy.
-- **On the web.** Collections stay in your browser's storage on that device. Clearing the site's data deletes them, some browsers delete them
+- **On the web.** Collections stay in your browser's storage on that device, and opening a shared link keeps a copy there too. Clearing the site's data deletes them, some browsers delete them
   by themselves when you don't visit for a while, and private windows forget them. The server sees your internet address when you open the
   page. Characters that Collector's own font lacks need another font, which the server gets from Google: it sees which font, not your text,
   and Google doesn't see you.
+- **Finding the app.** In Chrome on Android the web page asks the browser whether the Collector app is installed, to offer it. The answer stays on your device.
 - **Network.** In the apps, Collector connects only to make, open or turn off a link, and while a canvas you edit together is open. Android versions without links have no network permission at
   all. MediaPipe, the library that finds subjects on Android, would normally send usage statistics to Google; that part is removed.
   On iOS, Apple's Vision framework finds subjects on the device.

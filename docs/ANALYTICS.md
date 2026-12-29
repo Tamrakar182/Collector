@@ -30,7 +30,7 @@ it as JSON lines, clear it or switch it off in Settings.
 | `export.opened`, `piece.export`, `piece.exported`                                | Size and time of an export; shape, background, saved or shared    |
 | `collection.exported`, `collection.imported`, `document.received`               | Size and time of a `.collector` file, and whether it had originals or history |
 | `collection.refused`, `collection.failed`, `collection.cancelled`               | Why a file wasn't made or opened, as a fixed word                 |
-| `link.created`, `link.received`, `link.revoked`                                  | Size, chosen days and time of sharing by link; never the address or key |
+| `link.created`, `link.received`, `link.reopened`, `link.revoked`                 | Size, chosen days and time of sharing by link; never the address or key |
 | `link.refused`                                                                  | Why the server or a link was refused, as a fixed word            |
 | `room.opened`, `document.joined`, `document.left`, `room.restored`               | Editing together: pieces, photos and days; never the address, key or names |
 | `room.ended`, `room.failed`, `room.save_failed`, `room.unreadable_edit`, `room.photo_missing` | Why a shared canvas stopped or something was skipped, as a fixed word |

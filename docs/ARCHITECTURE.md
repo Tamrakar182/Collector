@@ -75,6 +75,10 @@ The same app compiled to WebAssembly, served from `/app/` by the link server. A 
 - The content policy allows one inline style by its hash: the one Compose adds. After updating Compose, open the page and check the console;
   the new hash is in the message.
 - Letters missing from Google Sans Flex come from Noto fonts, through the Worker, so that the browser never contacts Google.
+- A shared link's page passes it on to the app, which adds the canvas to the library and opens it. The `received` table remembers which copy came
+  from which link. The simple viewer appears instead when the browser can't run the app or another tab has it open.
+- The service worker (`backend/viewer/src/worker.js`) stores one complete version of `/app/`, each file checked by its hash, and serves only from
+  that. A new version is downloaded in the background and takes over once every tab of the app was closed. It is not used on `localhost`.
 
 Automatic cutouts and the camera are missing. The cutout brushes work.
 

@@ -126,7 +126,7 @@ private fun graph(storage: BrowserStorage): AppGraph {
 private fun start(storage: BrowserStorage): AppGraph {
     val graph = graph(storage)
     val photos = ArrayList<PickedPhoto>()
-    val openLink = { takeLink()?.let(graph.state.sharing::startOpening) ?: Unit }
+    val openLink = { takeLink()?.let(graph.state.sharing::visit) ?: Unit }
     openLink()
     BackStack.listen()
     listenForPhotos({ photos += photoOf(it) }) { graph.state.receive(photos.toList()); photos.clear() }

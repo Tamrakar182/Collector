@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { runDurableObjectAlarm, runInDurableObject, SELF } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { networkOf } from "../src/index";
-import { appAddress, objectKey, openChunk, parseLink, sealChunk } from "../viewer/src/seal";
+import { appAddress, nativeAddress, objectKey, openChunk, parseLink, sealChunk } from "../viewer/src/seal";
 
 const CHUNK = 1024 * 1024 + 28;
 let visitor = 0;
@@ -188,6 +188,11 @@ describe("the seal", () => {
     expect(appAddress(`/c/${id}`, `#1.${key}`)).toBe(`/app/#/c/${id}/1.${key}`);
     expect(parseLink(`/c/${id}`, `#2.${key}`)).toBeNull();
     for (const [path, part] of [[`/c/${id}`, `#3.${key}`], [`/c/${id}`, "#2.short"], [`/x/${id}`, `#2.${key}`]] as const) expect(appAddress(path, part)).toBeNull();
+  });
+
+  it("keeps the whole link when handing it to the Android app", () => {
+    expect(nativeAddress({ protocol: "https:", host: "collector.test", pathname: "/c/id", hash: "#2.key" }))
+      .toBe("intent://collector.test/c/id#2.key#Intent;scheme=https;package=np.com.manjultamrakar.collector;end");
   });
 
   it("opens only the right chunk, in the right place, with the right key", async () => {

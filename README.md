@@ -23,32 +23,35 @@ Everything stays on your device.
 
 ## Features
 
-| | |
-|---|---|
-| **Canvas** | Pan and zoom without edges. Move, scale, rotate, snap, layer, lock and hide. |
-| **Stickers** | Finds the subject of a photo on the device; tap, paint or erase to adjust it. Ten looks, including polaroid, stamp, holographic and halftone, all editable later. |
-| **Export** | Save or share any photo or sticker, with or without a background, at the canvas size you choose. |
-| **Library** | Search, favourites, archive and trash, with real previews. |
-| **History** | Undo and redo survive closing the app. |
-| **Appearance** | Seven themes, in light, dark and AMOLED. |
-| **Together** | Invite people to a canvas and edit it at the same time, end-to-end encrypted. Changes made offline are merged when you're back. |
-| **Sharing** | Send a whole collection as a file that opens as an editable copy. Or send an encrypted link that opens in any browser, ends when it's no longer used, and can be turned off. |
-| **Private** | No account. Nothing leaves the device unless you share it, and the network is used only for links. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
+|                |                                                                                                                                                                                        |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Canvas**     | Pan and zoom without edges. Move, scale, rotate, snap, layer, lock and hide.                                                                                                           |
+| **Stickers**   | Finds the subject of a photo on the device; tap, paint or erase to adjust it. Ten looks, including polaroid, stamp, holographic and halftone, all editable later.                      |
+| **Export**     | Save or share any photo or sticker, with or without a background, at the canvas size you choose.                                                                                       |
+| **Library**    | Search, favourites, archive and trash, with real previews.                                                                                                                             |
+| **History**    | Undo and redo survive closing the app.                                                                                                                                                 |
+| **Appearance** | Seven themes, in light, dark and AMOLED.                                                                                                                                               |
+| **Together**   | Invite people to a canvas and edit it at the same time, end-to-end encrypted. Changes made offline are merged when you're back.                                                        |
+| **Sharing**    | Send a whole collection as a file that opens as an editable copy. Or send an encrypted link that opens in any browser, ends when it's no longer used, and can be turned off.           |
+| **Private**    | No account. Nothing leaves the device unless you share it, and the network is used only for links. Diagnostics stay on the device, and you can view, export, clear or switch them off. |
 
-Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version 0.5.0, in active
-development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is next.
+Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version
+0.5.0, in active
+development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is
+next.
 
 ## Requirements
 
-| | |
-|---|---|
-| Build | JDK 21 or later (Gradle fetches the JDK 25 it runs on), Android SDK platform 37.1; Xcode for iOS |
-| Android | 10 (API 29) or later, arm64 |
-| iOS | 17 or later |
+|         |                                                                                                  |
+|---------|--------------------------------------------------------------------------------------------------|
+| Build   | JDK 21 or later (Gradle fetches the JDK 25 it runs on), Android SDK platform 37.1; Xcode for iOS |
+| Android | 10 (API 29) or later, arm64                                                                      |
+| iOS     | 17 or later                                                                                      |
 
 ## Getting started
 
-Point `local.properties` at your Android SDK, or open the project in Android Studio, which writes it for you:
+Point `local.properties` at your Android SDK, or open the project in Android Studio, which writes it
+for you:
 
 ```properties
 sdk.dir=/path/to/Android/sdk
@@ -63,7 +66,8 @@ The first Android build downloads about 43 MB of segmentation models and checks 
 adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
 ```
 
-**iOS:** open `iosApp/iosApp.xcodeproj` and run the `Collector` scheme, or build from the command line:
+**iOS:** open `iosApp/iosApp.xcodeproj` and run the `Collector` scheme, or build from the command
+line:
 
 ```bash
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme Collector \
@@ -72,7 +76,8 @@ xcodebuild -project iosApp/iosApp.xcodeproj -scheme Collector \
 
 Automatic cutouts do not run in the iOS simulator; the brushes do.
 
-**Web:** needs Node 22.22 or later for the server. Then open http://localhost:8787/app/ in a recent Chrome, Edge, Firefox or Safari.
+**Web:** needs Node 22.22 or later for the server. Then open http://localhost:8787 in a recent
+Chrome, Edge, Firefox or Safari.
 
 ```bash
 ./gradlew :composeApp:wasmJsBrowserDistribution
@@ -89,20 +94,20 @@ Collections stay in that browser. There are no automatic cutouts and no camera o
 
 ## Project layout
 
-| Path | Contents |
-|---|---|
-| `core/model` | Document, operations, reducer, undo |
-| `core/canvas` | Camera, geometry, spatial index, gestures, snapping |
-| `core/imaging` | Masks, cutting, sticker styles |
-| `core/storage` | SQLDelight databases and asset files |
-| `core/portable` | `.collector` files |
-| `core/links` | Encrypting, uploading and opening links |
-| `core/sync` | Merging edits by several people |
-| `core/analytics` | On-device diagnostics |
-| `segmentation/magic-touch` | Android subject segmentation, on MediaPipe |
-| `composeApp` | Shared UI and rendering |
-| `androidApp`, `iosApp` | App entry points |
-| `backend` | Cloudflare Worker and web page for links |
+| Path                       | Contents                                            |
+|----------------------------|-----------------------------------------------------|
+| `core/model`               | Document, operations, reducer, undo                 |
+| `core/canvas`              | Camera, geometry, spatial index, gestures, snapping |
+| `core/imaging`             | Masks, cutting, sticker styles                      |
+| `core/storage`             | SQLDelight databases and asset files                |
+| `core/portable`            | `.collector` files                                  |
+| `core/links`               | Encrypting, uploading and opening links             |
+| `core/sync`                | Merging edits by several people                     |
+| `core/analytics`           | On-device diagnostics                               |
+| `segmentation/magic-touch` | Android subject segmentation, on MediaPipe          |
+| `composeApp`               | Shared UI and rendering                             |
+| `androidApp`, `iosApp`     | App entry points                                    |
+| `backend`                  | Cloudflare Worker and web page for links            |
 
 ## Documentation
 
@@ -118,15 +123,18 @@ Collections stay in that browser. There are no automatic cutouts and no camera o
 
 ## Contributing
 
-Issues and pull requests are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems
+Issues and pull requests are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security
+problems
 [privately](SECURITY.md).
 
 ## Licence
 
 Collector is under the [MIT License](LICENSE). See also the [privacy policy](PRIVACY.md).
 
-The libraries, font and models it uses keep their own licences, mostly Apache 2.0. The app lists all of them in
+The libraries, font and models it uses keep their own licences, mostly Apache 2.0. The app lists all
+of them in
 Settings > Open-source licences, and the texts are in [`licenses/`](licenses).
 
-The objects in the screenshots are from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access), which
+The objects in the screenshots are from
+the [Cleveland Museum of Art](https://www.clevelandart.org/open-access), which
 shares these images under CC0.

@@ -166,6 +166,15 @@ class SharingState(private val graph: AppGraph, private val app: AppState) {
         opening = link
     }
 
+    fun visit(link: String) {
+        if (work != null) return app.say("Finish the current one first")
+        offer = null
+        made = null
+        addressIn(link)?.let { return open(it) }
+        val room = roomIn(link) ?: return startOpening(link)
+        graph.scope.launch { if (sharer.isMember(room)) join(room) else startOpening(link) }
+    }
+
     fun stopOpening() { opening = null }
 
     fun addressIn(text: String) = tools?.let { LinkAddress.parse(text, it.server) }
@@ -197,7 +206,7 @@ class SharingState(private val graph: AppGraph, private val app: AppState) {
 
     private fun added(received: ReceivedCollection) {
         app.library.reload()
-        app.say("Added “${received.title}”")
+        if (received.isNew) app.say("Added “${received.title}”")
         if (app.screen is Screen.Editor) app.show(Screen.Library)
         app.openCollection(received.id, showAll = true)
     }

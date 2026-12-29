@@ -2,6 +2,7 @@ import { Archive } from "./archive";
 import { type Bounds, Camera } from "./camera";
 import { readCollection, type Piece } from "./collection";
 import { css, isDark, Painter } from "./draw";
+import { hasNativeApp, nativeAddress } from "./native";
 import { appAddress, objectKey, openChunk, parseLink, type ShareKey } from "./seal";
 
 class Refusal extends Error {}
@@ -9,9 +10,12 @@ class Refusal extends Error {}
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const DOCUMENT = "document";
 const AT_ONCE = 4;
+const APP_LOCK = "collector";
+const GARBAGE_COLLECTION = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]);
 const LARGEST = 512 * 1024 * 1024;
 
 const Messages = {
+  missing: "There is nothing at this address.",
   incomplete: "This link is incomplete. Ask for it again, and copy all of it, including the part after the #.",
   gone: "This link has expired, was turned off, or never existed.",
   sealed: "This collection can't be opened with this link. Part of the link may be missing or changed.",
@@ -88,11 +92,35 @@ function offerCopy(file: Uint8Array<ArrayBuffer>, title: string) {
   });
 }
 
+async function canOpenApp(): Promise<boolean> {
+  try {
+    if (!WebAssembly.validate(GARBAGE_COLLECTION)) return false;
+    const { held = [] } = await navigator.locks.query();
+    return !held.some((lock) => lock.name === APP_LOCK);
+  } catch {
+    return false;
+  }
+}
+
+async function offerNativeApp() {
+  const address = nativeAddress(location);
+  find<HTMLAnchorElement>("native").href = address;
+  const opening = find("message").textContent;
+  find("message").textContent = "You have the Collector app. This canvas opens there.";
+  document.body.dataset.state = "native";
+  const stay = new Promise((done) => find("stay").addEventListener("click", done, { once: true }));
+  location.assign(address);
+  await stay;
+  find("message").textContent = opening;
+  document.body.dataset.state = "loading";
+}
+
 async function show() {
   const inApp = appAddress(location.pathname, location.hash);
   const link = parseLink(location.pathname, location.hash);
-  if (inApp && !link) return location.replace(inApp);
-  if (!link) throw new Refusal(Messages.incomplete);
+  if (inApp && (await hasNativeApp())) await offerNativeApp();
+  if (inApp && (!link || (await canOpenApp()))) return location.replace(inApp);
+  if (!link) throw new Refusal(location.pathname.startsWith("/c/") ? Messages.incomplete : Messages.missing);
   const { file, expires } = await download(link, (part) => { find<HTMLProgressElement>("progress").value = part; });
   const archive = new Archive(file);
   const collection = await readCollection(archive);

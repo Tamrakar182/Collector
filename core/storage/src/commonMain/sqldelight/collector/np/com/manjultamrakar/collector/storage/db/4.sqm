@@ -1,0 +1,4 @@
+CREATE TABLE received (
+    link_id TEXT NOT NULL PRIMARY KEY,
+    document_id TEXT NOT NULL REFERENCES document(id) ON DELETE CASCADE
+);

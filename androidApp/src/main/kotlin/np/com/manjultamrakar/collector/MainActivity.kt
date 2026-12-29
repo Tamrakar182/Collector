@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
         val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
         if (fromHistory) return
         sharedPhotos(this, intent).let { if (it.isNotEmpty()) graph.state.receive(it) }
-        openedLink(intent)?.let(graph.state.sharing::startOpening)
+        openedLink(intent)?.let(graph.state.sharing::visit)
         sharedCollection(this, intent)?.let(graph.state.sharing::import)
     }
 

@@ -54,7 +54,7 @@ import okio.use
 
 class ShareOffer(val id: String, val title: String, val pieces: Int, val hidden: Int, val stickers: Int, val shared: Boolean)
 
-class ReceivedCollection(val id: String, val title: String)
+class ReceivedCollection(val id: String, val title: String, val isNew: Boolean = true)
 
 class CollectionSharer(private val graph: AppGraph) {
     private val files = graph.services.files
@@ -159,11 +159,21 @@ class CollectionSharer(private val graph: AppGraph) {
         graph.analytics.track("link.revoked")
     }
 
-    suspend fun receive(address: LinkAddress, onProgress: (Float) -> Unit): ReceivedCollection = atDesk { work ->
+    suspend fun isMember(address: RoomAddress) = withContext(graph.storage) { graph.documents.memberOf(address.id) != null }
+
+    suspend fun receive(address: LinkAddress, onProgress: (Float) -> Unit): ReceivedCollection {
+        val known = withContext(graph.storage) { graph.links.copyFrom(address.id) } ?: return download(address, onProgress)
+        graph.analytics.track("link.reopened", documentId = known.documentId)
+        return ReceivedCollection(known.documentId, known.title, isNew = false)
+    }
+
+    private suspend fun download(address: LinkAddress, onProgress: (Float) -> Unit): ReceivedCollection = atDesk { work ->
         val file = work / "download"
         LinkService(checkNotNull(graph.services.links).server, files).download(address, file) { onProgress(it * DOWNLOADING) }
         graph.analytics.track("link.received") { "bytes" to (files.metadata(file).size ?: 0) }
-        import(PickedFile { files.source(file) }) { onProgress(DOWNLOADING + it * (1 - DOWNLOADING)) }
+        val received = import(PickedFile { files.source(file) }) { onProgress(DOWNLOADING + it * (1 - DOWNLOADING)) }
+        withContext(NonCancellable + graph.storage) { graph.links.rememberCopy(address.id, received.id) }
+        received
     }
 
     private suspend fun write(id: String, originals: Boolean, history: Boolean, forLink: Boolean, onProgress: (Float) -> Unit): Path = atDesk { work ->
