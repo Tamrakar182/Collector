@@ -22,6 +22,8 @@
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
+    { "src": "/screenshots/canvas-wide.webp", "sizes": "1280x800", "type": "image/webp", "form_factor": "wide", "label": "A canvas with photos and stickers" },
+    { "src": "/screenshots/library-wide.webp", "sizes": "1280x800", "type": "image/webp", "form_factor": "wide", "label": "Your collections" },
     { "src": "/screenshots/library.webp", "sizes": "640x1422", "type": "image/webp", "form_factor": "narrow", "label": "Your collections" },
     { "src": "/screenshots/canvas.webp", "sizes": "640x1422", "type": "image/webp", "form_factor": "narrow", "label": "A canvas with photos and stickers" }
   ]
