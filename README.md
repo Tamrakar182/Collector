@@ -36,7 +36,7 @@ Everything stays on your device.
 | **Private**    | No account. Nothing leaves the device unless you share it, and the network is used only for links. Diagnostics stay on the device, and you can view, export, clear or switch them off.  |
 
 Built with Kotlin Multiplatform and Compose Multiplatform. Android comes first, iOS second. Version
-0.6.0, in active
+0.7.0, in active
 development; see [PROGRESS.md](PROGRESS.md) for what has been tested, what has not, and what is
 next.
 

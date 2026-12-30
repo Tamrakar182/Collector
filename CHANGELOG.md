@@ -2,7 +2,7 @@
 
 The release workflow copies a version's section into its release notes.
 
-## Unreleased
+## 0.7.0
 
 - 26 more shapes for the canvas, and 36 cover shapes to choose from.
 - Scraps: 30 scrapbook pieces such as torn paper, instant frames, paperclips, wax seals, bows and butterflies, in any colour.
