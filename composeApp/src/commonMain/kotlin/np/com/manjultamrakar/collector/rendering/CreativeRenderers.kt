@@ -1,6 +1,5 @@
 package np.com.manjultamrakar.collector.rendering
 
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.toPath
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -17,10 +16,8 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
-import androidx.graphics.shapes.CornerRounding
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
-import androidx.graphics.shapes.star
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -32,6 +29,8 @@ import np.com.manjultamrakar.collector.model.LineContent
 import np.com.manjultamrakar.collector.model.LinkContent
 import np.com.manjultamrakar.collector.model.NoteContent
 import np.com.manjultamrakar.collector.model.PenKind
+import np.com.manjultamrakar.collector.design.polygon
+import np.com.manjultamrakar.collector.model.ScrapContent
 import np.com.manjultamrakar.collector.model.ShapeContent
 import np.com.manjultamrakar.collector.model.ShapeKind
 import np.com.manjultamrakar.collector.model.StrokeContent
@@ -157,18 +156,15 @@ class WritingRenderer(private val stage: TextStage) : ElementRenderer {
     }
 }
 
-private val FivePointStar = RoundedPolygon.star(5, innerRadius = .48f, rounding = CornerRounding(.12f), innerRounding = CornerRounding(.06f))
+private val Plain = setOf(ShapeKind.RECTANGLE, ShapeKind.ROUNDED, ShapeKind.ELLIPSE, ShapeKind.TRIANGLE)
 
-private fun polygonOf(kind: ShapeKind): RoundedPolygon? = when (kind) {
-    ShapeKind.RECTANGLE, ShapeKind.ROUNDED, ShapeKind.ELLIPSE, ShapeKind.TRIANGLE -> null
-    ShapeKind.STAR -> FivePointStar
-    ShapeKind.HEART -> MaterialShapes.Heart
-    ShapeKind.COOKIE -> MaterialShapes.Cookie9Sided
-    ShapeKind.CLOVER -> MaterialShapes.Clover4Leaf
-    ShapeKind.FLOWER -> MaterialShapes.Flower
-    ShapeKind.SUNNY -> MaterialShapes.Sunny
-    ShapeKind.ARCH -> MaterialShapes.Arch
-    ShapeKind.GEM -> MaterialShapes.Gem
+private fun polygonOf(kind: ShapeKind): RoundedPolygon? = if (kind in Plain) null else kind.polygon
+
+private val naturalRatios = HashMap<ShapeKind, Double>()
+
+fun naturalRatio(kind: ShapeKind): Double = naturalRatios.getOrPut(kind) {
+    val polygon = polygonOf(kind) ?: return@getOrPut 1.0
+    Morph(polygon, polygon).toPath(0f).getBounds().let { it.width.toDouble() / it.height }
 }
 
 fun shapeOutline(kind: ShapeKind): List<Float>? {
@@ -176,7 +172,7 @@ fun shapeOutline(kind: ShapeKind): List<Float>? {
     val cubics = Morph(polygon, polygon).asCubics(0f)
     val drawn = cubics.take(1).flatMap { listOf(it.anchor0X, it.anchor0Y) } +
         cubics.flatMap { listOf(it.control0X, it.control0Y, it.control1X, it.control1Y, it.anchor1X, it.anchor1Y) }
-    val points = drawn.chunked(2).map { (x, y) -> if (kind == ShapeKind.STAR) y to -x else x to y }
+    val points = drawn.chunked(2).map { (x, y) -> x to y }
     val left = points.minOf { it.first }
     val top = points.minOf { it.second }
     val width = points.maxOf { it.first } - left
@@ -189,7 +185,6 @@ fun shapePath(kind: ShapeKind, width: Float, height: Float): Path {
     val polygon = polygonOf(kind)
     if (polygon != null) {
         val path = Morph(polygon, polygon).toPath(0f)
-        if (kind == ShapeKind.STAR) path.transform(Matrix().apply { rotateZ(-90f) })
         val b = path.getBounds()
         path.transform(
             Matrix().apply {
@@ -304,6 +299,18 @@ class TapeRenderer : ElementRenderer {
                 val at = Offset(-w / 2 + (i + row * .5f) * step, h * (row - .5f) * .44f)
                 addOval(Rect(at, h * .1f))
             }
+            TapePattern.GRID -> {
+                for (i in 0..columns) addRect(Rect(-w / 2 + i * step, -h / 2, -w / 2 + i * step + h * .04f, h / 2))
+                for (row in 1..2) addRect(Rect(-w / 2, -h / 2 + row * h / 3, w / 2, -h / 2 + row * h / 3 + h * .04f))
+            }
+            TapePattern.ZIGZAG -> for (i in 0..columns) for (row in 0..1) {
+                val x = -w / 2 + i * step
+                val y = h * (row * .46f - .34f)
+                moveTo(x, y + h * .18f); lineTo(x + step / 2, y); lineTo(x + step, y + h * .18f)
+                lineTo(x + step, y + h * .3f); lineTo(x + step / 2, y + h * .12f); lineTo(x, y + h * .3f); close()
+            }
+            TapePattern.HEARTS -> for (i in 0..columns) heart(-w / 2 + (i + .5f) * step, h * if (i % 2 == 0) -.2f else .2f, h * .15f)
+            TapePattern.STARS -> for (i in 0..columns) star(-w / 2 + (i + .5f) * step, h * if (i % 2 == 0) -.2f else .2f, h * .17f)
             TapePattern.CHECKS -> for (i in 0..columns) for (row in 0..2) {
                 if ((i + row) % 2 == 0) addRect(Rect(-w / 2 + i * step, -h / 2 + row * h / 3, -w / 2 + (i + 1) * step, -h / 2 + (row + 1) * h / 3))
             }
@@ -312,6 +319,26 @@ class TapeRenderer : ElementRenderer {
 
     private companion object {
         const val MAX_MARKS = 300
+    }
+}
+
+class ScrapRenderer : ElementRenderer {
+    private val fill = Paint().apply { isAntiAlias = true }
+    private val line = Paint().apply { isAntiAlias = true; style = PaintingStyle.Stroke; strokeCap = StrokeCap.Round; strokeJoin = StrokeJoin.Round }
+
+    override fun ElementScope.draw(content: ElementContent) {
+        content as ScrapContent
+        val art = prepared as? ScrapArt ?: drawScrap(content.kind, Color(content.color)).also { prepared = it }
+        canvas.save()
+        canvas.scale(width / art.width, height / art.height)
+        canvas.translate(-art.width / 2, -art.height / 2)
+        for (layer in art.layers) {
+            val paint = if (layer.stroke > 0) line else fill
+            paint.use(layer.color, alpha)
+            paint.strokeWidth = layer.stroke
+            canvas.drawPath(layer.path, paint)
+        }
+        canvas.restore()
     }
 }
 

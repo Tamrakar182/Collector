@@ -8,6 +8,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -109,6 +111,7 @@ import np.com.manjultamrakar.collector.app.rememberCollectionPicker
 import np.com.manjultamrakar.collector.app.rememberPhotoPicker
 import np.com.manjultamrakar.collector.design.Choice
 import np.com.manjultamrakar.collector.design.CollectionTheme
+import np.com.manjultamrakar.collector.design.CoverKinds
 import np.com.manjultamrakar.collector.design.CoverShapePicker
 import np.com.manjultamrakar.collector.design.CuratedThemes
 import np.com.manjultamrakar.collector.design.LocalReducedMotion
@@ -119,12 +122,11 @@ import np.com.manjultamrakar.collector.design.ThemePicker
 import np.com.manjultamrakar.collector.design.morphingShape
 import np.com.manjultamrakar.collector.design.polygon
 import np.com.manjultamrakar.collector.design.pressShape
-import np.com.manjultamrakar.collector.model.CoverShape
+import np.com.manjultamrakar.collector.model.ShapeKind
 import np.com.manjultamrakar.collector.model.DocumentAppearance
 import np.com.manjultamrakar.collector.storage.DocumentSummary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
 import kotlin.time.Clock
 
 @Composable
@@ -321,10 +323,9 @@ private fun CollectionCard(
     val colors = MaterialTheme.colorScheme
     val source = remember { MutableInteractionSource() }
     var menu by remember { mutableStateOf(false) }
-    val rest = item.appearance.cover.polygon
-    val tall = remember(item.id) { listOf(1f, .8f, .92f)[abs(item.id.hashCode()) % 3] }
+    val rest = item.appearance.shownCover.polygon
     val cover = @Composable { m: Modifier ->
-        Box(m.clip(pressShape(rest, if (item.appearance.cover == CoverShape.SQUIRCLE) MaterialShapes.Cookie4Sided else MaterialShapes.Square, source))
+        Box(m.clip(pressShape(rest, if (item.appearance.shownCover == ShapeKind.ROUNDED) MaterialShapes.Cookie4Sided else MaterialShapes.Square, source))
             .background(item.appearance.background?.let { Color(it) } ?: colors.surface), contentAlignment = Alignment.Center) { Cover(item) }
     }
     with(shared) {
@@ -355,7 +356,7 @@ private fun CollectionCard(
                 }
             } else {
                 Column {
-                    cover(Modifier.padding(12.dp, 12.dp, 12.dp, 4.dp).fillMaxWidth().aspectRatio(tall))
+                    cover(Modifier.padding(12.dp, 12.dp, 12.dp, 4.dp).fillMaxWidth().aspectRatio(1f))
                     Row(Modifier.padding(start = 18.dp, end = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Titles(item, Modifier.weight(1f))
                         actions()
@@ -417,12 +418,12 @@ private fun CardMenu(open: Boolean, close: () -> Unit, item: DocumentSummary, st
 private fun CreateSheet(photoCount: Int, onDismiss: () -> Unit, onCreate: (String, DocumentAppearance) -> Unit) {
     var title by rememberSaveable { mutableStateOf("") }
     var theme by rememberSaveable { mutableStateOf(CuratedThemes.random().id) }
-    var cover by rememberSaveable { mutableStateOf(CoverShape.entries.random()) }
+    var cover by rememberSaveable { mutableStateOf(CoverKinds.random()) }
     CollectionTheme(theme) {
         ModalBottomSheet(onDismiss, sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))) {
             val colors = MaterialTheme.colorScheme
             Column(
-                Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 CoverMark(cover, Modifier.size(132.dp))
@@ -437,7 +438,7 @@ private fun CreateSheet(photoCount: Int, onDismiss: () -> Unit, onCreate: (Strin
                 CoverShapePicker(cover, { cover = it })
                 Spacer(Modifier.height(28.dp))
                 Button(
-                    { onCreate(title, DocumentAppearance(theme = theme, cover = cover)) }, ButtonDefaults.shapes(),
+                    { onCreate(title, DocumentAppearance(theme = theme).withCover(cover)) }, ButtonDefaults.shapes(),
                     Modifier.fillMaxWidth().height(60.dp), colors = ButtonDefaults.buttonColors(colors.primary, colors.onPrimary),
                 ) {
                     Text(
@@ -451,7 +452,7 @@ private fun CreateSheet(photoCount: Int, onDismiss: () -> Unit, onCreate: (Strin
 }
 
 @Composable
-private fun CoverMark(cover: CoverShape, modifier: Modifier) {
+private fun CoverMark(cover: ShapeKind, modifier: Modifier) {
     var from by remember { mutableStateOf(cover) }
     var to by remember { mutableStateOf(cover) }
     if (cover != to) { from = to; to = cover }

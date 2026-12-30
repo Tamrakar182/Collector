@@ -11,7 +11,9 @@ import kotlinx.coroutines.withContext
 import np.com.manjultamrakar.collector.app.IO
 import np.com.manjultamrakar.collector.analytics.Analytics
 import np.com.manjultamrakar.collector.analytics.Level
+import np.com.manjultamrakar.collector.analytics.error
 import np.com.manjultamrakar.collector.analytics.track
+import kotlin.coroutines.cancellation.CancellationException
 import np.com.manjultamrakar.collector.app.PlatformServices
 import np.com.manjultamrakar.collector.storage.AssetStore
 import kotlin.time.TimeSource
@@ -28,6 +30,7 @@ class ImageCache(
         val slots = arrayOfNulls<Slot>(LEVELS.size)
         val pending = BooleanArray(LEVELS.size)
         val failed = BooleanArray(LEVELS.size)
+        var renewals = 0
         var wantedAt = 0L
         var wantedLevel = 0
 
@@ -53,7 +56,10 @@ class ImageCache(
     fun beginFrame() { frame++ }
 
     fun renew(assetId: String) {
-        for ((id, entry) in images) if (id.startsWith(assetId)) entry.failed.fill(false)
+        for ((id, entry) in images) if (id.startsWith(assetId)) {
+            entry.failed.fill(false)
+            entry.renewals++
+        }
         version++
     }
 
@@ -108,13 +114,14 @@ class ImageCache(
         scope.launch {
             var skipped = false
             var ms = 0.0
+            val renewals = entry.renewals
             val bitmap = withContext(decoders) {
                 if (frame - entry.wantedAt > STALE_FRAMES || (level != 0 && entry.wantedLevel != level)) {
                     skipped = true
                     null
                 } else {
                     val started = TimeSource.Monotonic.markNow()
-                    load(id, level).also { ms = started.elapsedNow().inWholeMicroseconds / 1000.0 }
+                    loadOrNull(id, level).also { ms = started.elapsedNow().inWholeMicroseconds / 1000.0 }
                 }
             }
             entry.pending[level] = false
@@ -123,13 +130,22 @@ class ImageCache(
                 store(entry, level, bitmap)
                 version++
                 if (ms > SLOW_MS) analytics.track("image.slow_decode", Level.DEBUG, durationMs = ms) { "size" to LEVELS[level] }
-            } else if (skipped) {
+            } else if (skipped || renewals != entry.renewals) {
                 version++
             } else {
                 entry.failed[level] = true
                 analytics.track("image.unreadable", Level.WARN) { "size" to LEVELS[level] }
             }
         }
+    }
+
+    private suspend fun loadOrNull(id: String, level: Int): ImageBitmap? = try {
+        load(id, level)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        analytics.error("image.load_failed", e)
+        null
     }
 
     private suspend fun load(id: String, level: Int): ImageBitmap? {

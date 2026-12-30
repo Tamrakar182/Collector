@@ -1,5 +1,5 @@
 import type { Archive } from "./archive";
-import type { Collection, Content, Piece } from "./collection";
+import type { Collection, Content, Piece, Scrap } from "./collection";
 
 const SVG = "http://www.w3.org/2000/svg";
 const DARK = "#1b1b1f";
@@ -101,6 +101,31 @@ function drawLine(content: Content, w: number, h: number) {
   return surface(w, h, group);
 }
 
+function drawScrap(scrap: Scrap | undefined, w: number, h: number) {
+  if (!scrap) return null;
+  const svg = shape("svg", { viewBox: `0 0 ${scrap.width} ${scrap.height}`, width: w, height: h, preserveAspectRatio: "none", "aria-hidden": "true" });
+  for (const layer of scrap.layers) {
+    const node = shape("path", { d: layer.path, "fill-rule": layer.evenOdd ? "evenodd" : "nonzero", "stroke-linecap": "round", "stroke-linejoin": "round" });
+    node.style.fill = layer.stroke ? "none" : css(layer.color);
+    if (layer.stroke) {
+      node.style.stroke = css(layer.color);
+      node.setAttribute("stroke-width", String(layer.stroke));
+    }
+    svg.append(node);
+  }
+  return svg;
+}
+
+const heart = (x: number, y: number, r: number) =>
+  `M${x} ${y + r * 0.9}C${x - r * 1.5} ${y - r * 0.1} ${x - r * 0.8} ${y - r * 1.2} ${x} ${y - r * 0.4}C${x + r * 0.8} ${y - r * 1.2} ${x + r * 1.5} ${y - r * 0.1} ${x} ${y + r * 0.9}Z`;
+
+const star = (x: number, y: number, r: number) =>
+  `M${Array.from({ length: 10 }, (_, i) => {
+    const angle = ((i * 36 - 90) * Math.PI) / 180;
+    const reach = i % 2 ? r * 0.45 : r;
+    return `${x + reach * Math.cos(angle)} ${y + reach * Math.sin(angle)}`;
+  }).join("L")}Z`;
+
 let tapes = 0;
 
 function drawTape(content: Content, w: number, h: number) {
@@ -120,8 +145,13 @@ function drawTape(content: Content, w: number, h: number) {
     const x = -w / 2 + i * step;
     if (pattern === "STRIPES") marks += `M${x} ${h / 2}h${step / 2}l${h / 2} ${-h}h${-step / 2}Z`;
     if (pattern === "DOTS") for (const row of [0, 1]) marks += `M${x + row * 0.5 * step - h * 0.1} ${h * (row - 0.5) * 0.44}a${h * 0.1} ${h * 0.1} 0 1 0 ${h * 0.2} 0a${h * 0.1} ${h * 0.1} 0 1 0 ${-h * 0.2} 0`;
+    if (pattern === "GRID") marks += `M${x} ${-h / 2}h${h * 0.04}v${h}h${-h * 0.04}Z`;
+    if (pattern === "ZIGZAG") for (const row of [0, 1]) marks += `M${x} ${h * (row * 0.46 - 0.16)}l${step / 2} ${-h * 0.18}l${step / 2} ${h * 0.18}v${h * 0.12}l${-step / 2} ${-h * 0.18}l${-step / 2} ${h * 0.18}Z`;
+    if (pattern === "HEARTS") marks += heart(x + step / 2, h * (i % 2 ? 0.2 : -0.2), h * 0.15);
+    if (pattern === "STARS") marks += star(x + step / 2, h * (i % 2 ? 0.2 : -0.2), h * 0.17);
     if (pattern === "CHECKS") for (const row of [0, 1, 2]) if ((i + row) % 2 === 0) marks += `M${x} ${-h / 2 + (row * h) / 3}h${step}v${h / 3}h${-step}Z`;
   }
+  if (pattern === "GRID") for (const row of [1, 2]) marks += `M${-w / 2} ${-h / 2 + (row * h) / 3}h${w}v${h * 0.04}h${-w}Z`;
   const paper = shape("path", { d: `${strip}Z` });
   paper.style.fill = css(base, flag(content, "sheer", true) ? 0.78 : 1);
   const drawn = shape("path", { d: marks });
@@ -266,6 +296,7 @@ export class Painter {
       case "shape": return drawShape(piece.content, w, h, this.collection.outlines);
       case "line": return drawLine(piece.content, w, h);
       case "tape": return drawTape(piece.content, w, h);
+      case "scrap": return drawScrap(this.collection.scraps[`${text(piece.content, "kind")}/${color(piece.content, "color")}`], w, h);
       case "stroke": return drawStroke(piece.content, w, h);
       case "link": return drawLink(piece.content, h);
       default: return null;

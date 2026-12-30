@@ -16,16 +16,33 @@ class CreativeModelTest {
         TapeContent(pattern = TapePattern.CHECKS),
         StrokeContent(listOf(-1.5f, 0f, 1.5f, 2.25f), PenKind.HIGHLIGHTER),
         LinkContent("https://example.org/a", "Example"),
+        ScrapContent(ScrapKind.BOW, 0xFFE5484D),
     )
 
     @Test fun everyCreativeTypeSurvivesStorage() {
         for (content in contents) {
             val encoded = assertNotNull(encodeCreative(content))
-            val element = CanvasElement("e", encoded.type.name, encoded.type.version, ElementTransform(0.0, 0.0, 1.0, 1.0), 0.0, encoded.json, createdAt = 0, modifiedAt = 0)
+            val element = CanvasElement("e", encoded.type.name, encoded.version, ElementTransform(0.0, 0.0, 1.0, 1.0), 0.0, encoded.json, createdAt = 0, modifiedAt = 0)
             val json = CollectorJson.encodeToString(CanvasElement.serializer(), element)
             assertEquals(content, registry.decode(CollectorJson.decodeFromString(CanvasElement.serializer(), json)))
         }
         assertEquals(CreativeTypes.size, contents.size)
+    }
+
+    @Test fun onlyNewShapesAndTapesNeedTheNewerVersion() {
+        assertEquals(1, encodeCreative(ShapeContent(ShapeKind.GEM))?.version)
+        assertEquals(2, encodeCreative(ShapeContent(ShapeKind.PILL))?.version)
+        assertEquals(1, encodeCreative(TapeContent(pattern = TapePattern.CHECKS))?.version)
+        assertEquals(2, encodeCreative(TapeContent(pattern = TapePattern.HEARTS))?.version)
+    }
+
+    @Test fun olderVersionsStillFindACoverTheyKnow() {
+        val gem = DocumentAppearance().withCover(ShapeKind.GEM)
+        assertEquals(CoverShape.GEM to null, gem.cover to gem.coverKind)
+        val burst = gem.withCover(ShapeKind.BURST)
+        assertEquals(CoverShape.GEM, burst.cover)
+        assertEquals(ShapeKind.BURST, burst.shownCover)
+        assertEquals(DocumentAppearance(), burst.withCover(ShapeKind.COOKIE))
     }
 
     @Test fun onlyWebAddressesBecomeLinks() {

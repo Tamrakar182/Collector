@@ -14,7 +14,7 @@ import okio.FileSystem
 class RoundTripTest {
     private val here = Library("here")
     private val there = Library("there")
-    private val look = DocumentAppearance("matcha", 0xFF102030, CanvasPattern.GRID, CoverShape.GEM)
+    private val look = DocumentAppearance("matcha", 0xFF102030, CanvasPattern.GRID, CoverShape.GEM, ShapeKind.BURST)
 
     @AfterTest fun tearDown() { here.delete(); there.delete() }
 
@@ -39,6 +39,8 @@ class RoundTripTest {
             creative("f-tape", TapeContent(0xFFABCDEF, TapePattern.CHECKS, false), 9.0),
             creative("g-stroke", StrokeContent(listOf(-1.25f, 2f, 3.5f, 1e-3f), PenKind.HIGHLIGHTER, 0xFF00FF00, 18f), 10.0),
             creative("h-link", LinkContent("https://example.com/a?b=c#d", "A link"), 11.0),
+            creative("h-puffy", ShapeContent(ShapeKind.PUFFY), 11.5),
+            creative("h-scrap", ScrapContent(ScrapKind.BOW, 0xFFE5484D), 11.6),
             creative("i-future", TextContent("x"), 12.0).copy(type = "audio", schemaVersion = 4, content = buildJsonObject {
                 put("clipId", JsonPrimitive(photo)); put("nearId", JsonPrimitive("b-text")); put("note", JsonPrimitive("b-text"))
             }),

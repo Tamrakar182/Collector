@@ -79,6 +79,13 @@ data class StickerContent(
 
     @Transient val pictureId = if (style.isPlain) cutId else "$cutId~${style.key}"
 
+    val isOnItsOwn get() = sourceId == cutId
+
+    fun onItsOwn() = copy(
+        sourceId = cutId, sourceWidth = cutWidth, sourceHeight = cutHeight,
+        maskId = cutId, crop = CropRect(0.0, 0.0, 1.0, 1.0), refined = false,
+    )
+
     @Transient val insets = if (style.isPlain) StyleInsets(0f, 0f, 0f, 0f) else style.insets
 }
 

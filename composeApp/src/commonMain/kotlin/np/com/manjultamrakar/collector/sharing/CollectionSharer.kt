@@ -39,6 +39,15 @@ import np.com.manjultamrakar.collector.portable.PortableView
 import np.com.manjultamrakar.collector.portable.PortableWriter
 import np.com.manjultamrakar.collector.portable.RoomPhotos
 import np.com.manjultamrakar.collector.portable.RoomRules
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.PathFillType
+import np.com.manjultamrakar.collector.model.ScrapContent
+import np.com.manjultamrakar.collector.portable.PortableLayer
+import np.com.manjultamrakar.collector.portable.PortableScrap
+import np.com.manjultamrakar.collector.rendering.ScrapArt
+import np.com.manjultamrakar.collector.rendering.drawScrap
+import np.com.manjultamrakar.collector.rendering.outline
 import np.com.manjultamrakar.collector.rendering.shapeOutline
 import np.com.manjultamrakar.collector.storage.Asset
 import np.com.manjultamrakar.collector.storage.ImageInfo
@@ -295,8 +304,11 @@ class CollectionSharer(private val graph: AppGraph) {
             graph.pictures.file(content.pictureId)?.let { id to PortablePicture(it, listOf(insets.left, insets.top, insets.right, insets.bottom)) }
         }
         val kinds = shown.mapNotNullTo(HashSet()) { (_, content) -> (content as? ShapeContent)?.kind }
-        return PortableView(pictures.toMap(), kinds.mapNotNull { kind -> shapeOutline(kind)?.let { kind.name to it } }.toMap())
+        val scraps = shown.mapNotNullTo(LinkedHashSet()) { (_, content) -> content as? ScrapContent }.associate { "${it.kind}/${it.color}" to drawScrap(it.kind, Color(it.color)).portable() }
+        return PortableView(pictures.toMap(), kinds.mapNotNull { kind -> shapeOutline(kind)?.let { kind.name to it } }.toMap(), scraps)
     }
+
+    private fun ScrapArt.portable() = PortableScrap(width, height, layers.map { PortableLayer(it.path.outline(), it.color.toArgb().toLong() and 0xFFFFFFFF, it.stroke, it.path.fillType == PathFillType.EvenOdd) })
 
     private fun CoroutineScope.smallerPhotos(state: DocumentState, folder: Path): Map<String, Path> {
         files.createDirectories(folder)

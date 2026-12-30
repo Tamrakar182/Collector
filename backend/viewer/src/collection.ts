@@ -4,6 +4,7 @@ export type Transform = { x: number; y: number; width: number; height: number; r
 export type Content = Record<string, unknown>;
 export type Piece = { id: string; type: string; transform: Transform; z: number; opacity: number; content: Content };
 export type Picture = { file: string; insets: number[] };
+export type Scrap = { width: number; height: number; layers: { path: string; color: number; stroke: number; evenOdd: boolean }[] };
 export type Collection = {
   title: string;
   paper: number | null;
@@ -11,6 +12,7 @@ export type Collection = {
   pieces: Piece[];
   pictures: Record<string, Picture>;
   outlines: Record<string, number[]>;
+  scraps: Record<string, Scrap>;
 };
 
 const MOST_PIECES = 10_000;
@@ -27,6 +29,15 @@ function pieceOf(value: unknown): Piece | null {
   };
   if (e.visible === false || transform.width <= 0 || transform.height <= 0 || transform.scale <= 0) return null;
   return { id: String(e.id), type: String(e.type), transform, z: number(e.z, 0), opacity: Math.min(1, Math.max(0, number(e.opacity, 1))), content: record(e.content) };
+}
+
+function scrapOf(value: unknown): Scrap {
+  const scrap = record(value);
+  const layers = (Array.isArray(scrap.layers) ? scrap.layers : []).map(record);
+  return {
+    width: number(scrap.width, 1), height: number(scrap.height, 1),
+    layers: layers.map((layer) => ({ path: String(layer.path), color: number(layer.color, 0), stroke: number(layer.stroke, 0), evenOdd: layer.evenOdd === true })),
+  };
 }
 
 export async function readCollection(archive: Archive): Promise<Collection> {
@@ -49,5 +60,6 @@ export async function readCollection(archive: Archive): Promise<Collection> {
     pieces: list.map(pieceOf).filter((p) => p !== null).sort((a, b) => a.z - b.z || (a.id < b.id ? -1 : 1)),
     pictures: Object.fromEntries(pictures),
     outlines: Object.fromEntries(Object.entries(record(view.outlines)).map(([kind, value]) => [kind, numbers(value)])),
+    scraps: Object.fromEntries(Object.entries(record(view.scraps)).map(([key, value]) => [key, scrapOf(value)])),
   };
 }

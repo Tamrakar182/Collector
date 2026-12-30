@@ -28,6 +28,7 @@ import np.com.manjultamrakar.collector.model.NoteContent
 import np.com.manjultamrakar.collector.model.NoteType
 import np.com.manjultamrakar.collector.model.PhotoContent
 import np.com.manjultamrakar.collector.model.PhotoType
+import np.com.manjultamrakar.collector.model.ScrapType
 import np.com.manjultamrakar.collector.model.ShapeType
 import np.com.manjultamrakar.collector.model.StickerContent
 import np.com.manjultamrakar.collector.model.StickerType
@@ -57,19 +58,20 @@ interface ElementRenderer {
     fun ElementScope.draw(content: ElementContent)
 }
 
+private val waiting = Paint()
+
+private fun ElementScope.drawWaiting() {
+    waiting.color = placeholder
+    waiting.alpha = placeholder.alpha * alpha
+    canvas.drawRect(-width / 2, -height / 2, width / 2, height / 2, waiting)
+}
+
 class PhotoRenderer : ElementRenderer {
     private val paint = Paint().apply { filterQuality = FilterQuality.Medium; isAntiAlias = true }
-    private val empty = Paint()
 
     override fun ElementScope.draw(content: ElementContent) {
         content as PhotoContent
-        val image = images(content.assetId, max(width, height))
-        if (image == null) {
-            empty.color = placeholder
-            empty.alpha = placeholder.alpha * alpha
-            canvas.drawRect(-width / 2, -height / 2, width / 2, height / 2, empty)
-            return
-        }
+        val image = images(content.assetId, max(width, height)) ?: return drawWaiting()
         paint.alpha = alpha
         canvas.save()
         canvas.translate(-width / 2, -height / 2)
@@ -90,7 +92,7 @@ class StickerRenderer : ElementRenderer {
         val w = width + (i.left + i.right) * side
         val h = height + (i.top + i.bottom) * side
         val picture = images(content.pictureId, max(w, h))
-        val image = picture ?: images(content.cutId, side) ?: return
+        val image = picture ?: images(content.cutId, side) ?: return drawWaiting()
         paint.alpha = alpha
         canvas.save()
         if (picture != null) {
@@ -112,6 +114,7 @@ fun builtInRenderers(text: TextStage): Map<String, ElementRenderer> {
         PhotoType.name to PhotoRenderer(), StickerType.name to StickerRenderer(),
         TextType.name to writing, NoteType.name to writing, ShapeType.name to ShapeRenderer(),
         LinkType.name to writing, LineType.name to LineRenderer(), TapeType.name to TapeRenderer(), StrokeType.name to StrokeRenderer(),
+        ScrapType.name to ScrapRenderer(),
     )
 }
 

@@ -128,7 +128,7 @@ fun AppearanceSheet(editor: EditorState, onDismiss: () -> Unit) {
             SectionLabel("Colour theme")
             ThemePicker(look.theme, { editor.setAppearance(look.copy(theme = it)) })
             SectionLabel("Cover shape")
-            CoverShapePicker(look.cover, { editor.setAppearance(look.copy(cover = it)) })
+            CoverShapePicker(look.shownCover, { editor.setAppearance(look.withCover(it)) })
         }
     }
 }

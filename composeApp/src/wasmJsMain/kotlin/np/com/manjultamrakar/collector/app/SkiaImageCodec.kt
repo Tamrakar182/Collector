@@ -25,7 +25,7 @@ import org.jetbrains.skia.Rect
 import org.jetbrains.skia.impl.use
 
 internal class SkiaImageCodec(private val files: FileSystem) : ImageCodec {
-    private fun read(path: Path) = files.read(path) { readByteArray() }
+    private fun read(path: Path): ByteArray? = if (files.exists(path)) files.read(path) { readByteArray() } else null
 
     private fun image(bytes: ByteArray): Image? = try {
         Image.makeFromEncoded(bytes)
@@ -34,7 +34,7 @@ internal class SkiaImageCodec(private val files: FileSystem) : ImageCodec {
     }
 
     override fun inspect(path: Path): ImageInfo? {
-        val bytes = read(path)
+        val bytes = read(path) ?: return null
         val format = try {
             Data.makeFromBytes(bytes).use { data -> Codec.makeFromData(data).use { it.encodedImageFormat } }
         } catch (_: IllegalArgumentException) {
@@ -71,10 +71,10 @@ internal class SkiaImageCodec(private val files: FileSystem) : ImageCodec {
     private fun info(width: Int, height: Int, alpha: ColorAlphaType) =
         org.jetbrains.skia.ImageInfo(width, height, ColorType.BGRA_8888, alpha, ColorSpace.sRGB)
 
-    override fun decode(path: Path, maxSide: Int, drawable: Boolean): ImageBitmap? = load(read(path), maxSide)?.asComposeImageBitmap()
+    override fun decode(path: Path, maxSide: Int, drawable: Boolean): ImageBitmap? = read(path)?.let { load(it, maxSide) }?.asComposeImageBitmap()
 
     override fun pixels(path: Path, maxSide: Int): PixelImage? {
-        val bitmap = load(read(path), maxSide) ?: return null
+        val bitmap = read(path)?.let { load(it, maxSide) } ?: return null
         val b = checkNotNull(bitmap.readPixels(info(bitmap.width, bitmap.height, ColorAlphaType.UNPREMUL)))
         return PixelImage(bitmap.width, bitmap.height, IntArray(bitmap.width * bitmap.height) { i ->
             (b[i * 4 + 3].toInt() shl 24) or (b[i * 4 + 2].toInt() and 255 shl 16) or (b[i * 4 + 1].toInt() and 255 shl 8) or (b[i * 4].toInt() and 255)

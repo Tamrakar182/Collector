@@ -2,6 +2,17 @@
 
 The release workflow copies a version's section into its release notes.
 
+## Unreleased
+
+- 26 more shapes for the canvas, and 36 cover shapes to choose from.
+- Scraps: 30 scrapbook pieces such as torn paper, instant frames, paperclips, wax seals, bows and butterflies, in any colour.
+- Four more tape patterns: grid, zigzag, hearts and stars.
+- Covers and shapes keep their proportions instead of being stretched.
+- "Edit cutout" is in a sticker's Style sheet too, saves without going through the styles, and works on shared canvases. Where the
+  original photo isn't on your device, you can trim the cutout.
+- "Fit" works again when only the position has changed. It could leave an empty canvas.
+- Photos and stickers on shared canvases no longer stay blank in the browser, and load several at a time.
+
 ## 0.6.0
 
 - The web address opens Collector itself, and a shared link opens its canvas there and keeps it in your library.

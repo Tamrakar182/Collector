@@ -72,7 +72,20 @@ import np.com.manjultamrakar.collector.model.LineContent
 import np.com.manjultamrakar.collector.model.LinkContent
 import np.com.manjultamrakar.collector.model.NoteContent
 import np.com.manjultamrakar.collector.model.PenKind
+import np.com.manjultamrakar.collector.design.ShapeGrid
+import np.com.manjultamrakar.collector.design.spoken
+import np.com.manjultamrakar.collector.model.ScrapContent
 import np.com.manjultamrakar.collector.model.ShapeContent
+import np.com.manjultamrakar.collector.rendering.ScrapShelf
+import np.com.manjultamrakar.collector.rendering.drawScrap
+import np.com.manjultamrakar.collector.rendering.naturalRatio
+import np.com.manjultamrakar.collector.rendering.usualColor
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.rounded.Attachment
+import androidx.compose.ui.platform.LocalDensity
+import kotlin.math.max
+import kotlin.math.min
 import np.com.manjultamrakar.collector.model.ShapeKind
 import np.com.manjultamrakar.collector.model.StrokeContent
 import np.com.manjultamrakar.collector.model.TapeContent
@@ -106,6 +119,7 @@ fun CreateBar(editor: EditorState) {
         ToolButton(Icons.Rounded.Category, "Shapes", tools.tool == CanvasTool.SHAPE) { tools.use(if (it) CanvasTool.SHAPE else null) }
         ToolButton(Icons.Rounded.NorthEast, "Arrows and lines", tools.tool == CanvasTool.LINE) { tools.use(if (it) CanvasTool.LINE else null) }
         ToolButton(Icons.Rounded.Texture, "Tape", tools.tool == CanvasTool.TAPE) { tools.use(if (it) CanvasTool.TAPE else null) }
+        ToolButton(Icons.Rounded.Attachment, "Scraps", tools.tool == CanvasTool.SCRAP) { tools.use(if (it) CanvasTool.SCRAP else null) }
         MorphIconButton(Icons.Rounded.AddLink, "Link", { linking = true })
     }
         MorphIconButton(Icons.Rounded.Close, "Close tools", tools::close)
@@ -158,6 +172,7 @@ fun ToolOptions(editor: EditorState, modifier: Modifier = Modifier) {
                 }
                 CanvasTool.LINE -> LineStyle(tools.line, bending = false) { tools.line = it }
                 CanvasTool.TAPE -> TapeStyle(tools.tape) { tools.tape = it }
+                CanvasTool.SCRAP -> ScrapPicker(tools)
                 CanvasTool.SHAPE -> {
                     InkRow(tools.shape.color, Inks, automatic = true) { tools.shape = tools.shape.copy(color = it) }
                     ShapeRow(null, tools.shape.color) { tools.addShape(tools.shape.copy(kind = it)) }
@@ -168,19 +183,19 @@ fun ToolOptions(editor: EditorState, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun InkRow(chosen: Long?, inks: List<Long>, automatic: Boolean, onChoose: (Long?) -> Unit) =
+fun InkRow(chosen: Long?, inks: List<Long>, automatic: Boolean, automaticLabel: String = "Match the paper", onChoose: (Long?) -> Unit) =
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-        if (automatic) AutomaticInk(chosen == null) { onChoose(null) }
+        if (automatic) AutomaticInk(chosen == null, automaticLabel) { onChoose(null) }
         for (ink in inks) Ink(ink, ink == chosen) { onChoose(ink) }
     }
 
 @Composable
-private fun AutomaticInk(on: Boolean, onClick: () -> Unit) {
+private fun AutomaticInk(on: Boolean, label: String, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val shape = if (on) MaterialShapes.Cookie9Sided.toShape() else MaterialShapes.Circle.toShape()
     Box(
         Modifier.size(48.dp).clip(shape).background(colors.onSurface).border(if (on) 3.dp else 1.dp, if (on) colors.primary else colors.outlineVariant, shape)
-            .clickable(role = Role.RadioButton, onClick = onClick).semantics { contentDescription = "Match the paper"; selected = on },
+            .clickable(role = Role.RadioButton, onClick = onClick).semantics { contentDescription = label; selected = on },
         Alignment.Center,
     ) { if (on) Icon(Icons.Rounded.Check, null, tint = colors.surface) else Text("Auto", color = colors.surface, style = MaterialTheme.typography.labelSmall) }
 }
@@ -189,20 +204,44 @@ private fun AutomaticInk(on: Boolean, onClick: () -> Unit) {
 private fun ShapeRow(chosen: ShapeKind?, color: Long?, onChoose: (ShapeKind) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val fill = color?.let { Color(it) } ?: colors.onSurface
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-        for (kind in ShapeKind.entries) {
-            val on = kind == chosen
-            Box(
-                Modifier.size(56.dp).clip(RoundedCornerShape(if (on) 28.dp else 16.dp)).background(if (on) colors.primaryContainer else colors.surfaceContainerHighest)
-                    .clickable(role = if (chosen == null) Role.Button else Role.RadioButton) { onChoose(kind) }
-                    .semantics { contentDescription = kind.name.lowercase().replaceFirstChar(Char::uppercase); if (chosen != null) selected = on },
-                Alignment.Center,
-            ) {
-                Canvas(Modifier.size(30.dp)) { translate(size.width / 2, size.height / 2) { drawPath(shapePath(kind, size.width, size.height), fill) } }
+    ShapeGrid(ShapeKind.entries, chosen, rows = 2, cell = 56.dp) { kind ->
+        val on = kind == chosen
+        Box(
+            Modifier.size(56.dp).clip(RoundedCornerShape(if (on) 28.dp else 16.dp)).background(if (on) colors.primaryContainer else colors.surfaceContainerHighest)
+                .clickable(role = if (chosen == null) Role.Button else Role.RadioButton) { onChoose(kind) }
+                .semantics { contentDescription = kind.spoken(); if (chosen != null) selected = on },
+            Alignment.Center,
+        ) {
+            val path = with(LocalDensity.current) {
+                remember(kind, density) {
+                    val stretch = naturalRatio(kind).toFloat()
+                    val side = 32.dp.toPx()
+                    shapePath(kind, side * min(1f, stretch), side / max(1f, stretch))
+                }
             }
+            Canvas(Modifier.size(32.dp)) { translate(size.width / 2, size.height / 2) { drawPath(path, fill) } }
         }
     }
 }
+
+@Composable
+private fun ScrapPicker(tools: CreativeTools) {
+    val colors = MaterialTheme.colorScheme
+    Choice(ScrapShelf.entries, tools.shelf, { it.label }, { tools.shelf = it })
+    InkRow(tools.scrapColor, ScrapInks, automatic = true, automaticLabel = "Usual colours") { tools.scrapColor = it }
+    LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(tools.shelf.kinds, key = { it.name }) { kind ->
+            val art = remember(kind, tools.scrapColor) { drawScrap(kind, Color(tools.scrapColor ?: kind.usualColor)) }
+            Box(
+                Modifier.size(84.dp).clip(RoundedCornerShape(20.dp)).background(colors.surfaceDim)
+                    .clickable(role = Role.Button) { tools.addScrap(kind) }.semantics { contentDescription = kind.spoken() },
+                Alignment.Center,
+            ) { Canvas(Modifier.size(62.dp)) { drawScrap(art) } }
+        }
+    }
+}
+
+private val ScrapInks = (NoteColors + Inks).distinct()
 
 @Composable
 private fun StrokeStyle(stroke: StrokeContent, onChange: (StrokeContent) -> Unit) {
@@ -220,7 +259,7 @@ private fun LineStyle(line: LineContent, bending: Boolean, onChange: (LineConten
 
 @Composable
 private fun TapeStyle(tape: TapeContent, onChange: (TapeContent) -> Unit) {
-    Choice(TapePattern.entries, tape.pattern, { it.name.lowercase().replaceFirstChar(Char::uppercase) }, { onChange(tape.copy(pattern = it)) })
+    Choice(TapePattern.entries, tape.pattern, { it.spoken() }, { onChange(tape.copy(pattern = it)) })
     InkRow(tape.color, Inks, automatic = false) { onChange(tape.copy(color = it ?: tape.color)) }
     Toggle("See-through", tape.sheer) { onChange(tape.copy(sheer = it)) }
 }
@@ -285,6 +324,7 @@ private fun CreativeStyle(content: ElementContent, onDetach: () -> Unit, onChang
         }
         is TapeContent -> TapeStyle(content, onChange)
         is StrokeContent -> StrokeStyle(content, onChange)
+        is ScrapContent -> InkRow(content.color, ScrapInks, automatic = false) { onChange(content.copy(color = it ?: content.color)) }
         is LinkContent -> InkRow(content.color, NoteColors, automatic = false) { onChange(content.copy(color = it ?: content.color)) }
         else -> Unit
     }
@@ -298,5 +338,6 @@ internal fun carryStyle(from: ElementContent, to: ElementContent): ElementConten
     from is LineContent && to is LineContent -> from.copy(startId = to.startId, endId = to.endId)
     from is LinkContent && to is LinkContent -> to.copy(color = from.color)
     from is TapeContent && to is TapeContent -> from
+    from is ScrapContent && to is ScrapContent -> to.copy(color = from.color)
     else -> to
 }

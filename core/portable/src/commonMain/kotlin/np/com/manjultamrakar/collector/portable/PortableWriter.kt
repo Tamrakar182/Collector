@@ -1,13 +1,11 @@
 package np.com.manjultamrakar.collector.portable
 
-import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.Serializable
 import np.com.manjultamrakar.collector.model.CanvasElement
 import np.com.manjultamrakar.collector.model.CanvasOperation
 import np.com.manjultamrakar.collector.model.CollectorJson
-import np.com.manjultamrakar.collector.model.CropRect
 import np.com.manjultamrakar.collector.model.DocumentState
 import np.com.manjultamrakar.collector.model.ElementRegistry
-import np.com.manjultamrakar.collector.model.StickerContent
 import np.com.manjultamrakar.collector.model.StickerType
 import okio.BufferedSource
 import okio.FileSystem
@@ -21,7 +19,13 @@ class PortableHistory(val start: DocumentState, val forEach: ((CanvasOperation) 
 
 class PortablePicture(val path: Path, val insets: List<Float>)
 
-class PortableView(val pictures: Map<String, PortablePicture>, val outlines: Map<String, List<Float>>)
+@Serializable
+class PortableLayer(val path: String, val color: Long, val stroke: Float, val evenOdd: Boolean = false)
+
+@Serializable
+class PortableScrap(val width: Float, val height: Float, val layers: List<PortableLayer>)
+
+class PortableView(val pictures: Map<String, PortablePicture>, val outlines: Map<String, List<Float>>, val scraps: Map<String, PortableScrap> = emptyMap())
 
 class PortableSource(
     val state: DocumentState,
@@ -126,7 +130,7 @@ class PortableWriter(private val files: FileSystem, registry: ElementRegistry, p
             group.value.map { (id, picture) -> elements.getValue(id) to ViewPicture(file, picture.insets) }
         }
         zip.entry(PortableFormat.VIEW_INDEX, compress = true) {
-            it.writeUtf8(PortableFormat.Json.encodeToString(ViewIndex.serializer(), ViewIndex(pictures.toMap(), view.outlines)))
+            it.writeUtf8(PortableFormat.Json.encodeToString(ViewIndex.serializer(), ViewIndex(pictures.toMap(), view.outlines, view.scraps)))
         }
     }
 
@@ -154,15 +158,8 @@ class PortableWriter(private val files: FileSystem, registry: ElementRegistry, p
     private fun withoutOriginal(e: CanvasElement): CanvasElement {
         if (e.type != StickerType.name || !rules.knows(e.type, e.schemaVersion)) return e
         val sticker = StickerType.decode(e.content, e.schemaVersion) ?: fail(PortableProblem.DAMAGED, "content")
-        return e.copy(schemaVersion = StickerType.version, content = severed(sticker))
+        return e.copy(schemaVersion = StickerType.version, content = StickerType.encode(sticker.onItsOwn()))
     }
-
-    private fun severed(sticker: StickerContent): JsonObject = StickerType.encode(
-        sticker.copy(
-            sourceId = sticker.cutId, sourceWidth = sticker.cutWidth, sourceHeight = sticker.cutHeight,
-            maskId = sticker.cutId, crop = CropRect(0.0, 0.0, 1.0, 1.0), refined = false,
-        ),
-    )
 
     private fun ship(id: String, path: Path, work: Path, redraw: (Path) -> ByteArray?, isSmaller: Boolean): Shipped {
         val clean = work / id

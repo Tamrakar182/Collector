@@ -121,4 +121,4 @@ fun element(id: String, type: ElementType<*>, content: JsonObject, z: Double = 1
 )
 
 fun creative(id: String, content: ElementContent, z: Double = 1.0, group: String? = null) =
-    encodeCreative(content)!!.let { element(id, it.type, it.json, z, group) }
+    encodeCreative(content)!!.let { element(id, it.type, it.json, z, group).copy(schemaVersion = it.version) }

@@ -19,6 +19,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -150,7 +153,15 @@ fun StyleSheet(editor: EditorState, onDismiss: () -> Unit) {
     LaunchedEffect(content.cutId) { cut = withContext(Dispatchers.IO) { graph.services.codec.pixels(graph.assets.original(content.cutId), 200) } }
     ModalBottomSheet(onDismiss, scrimColor = Color.Transparent) {
         Column(Modifier.padding(bottom = 24.dp)) {
-            Text("Style", Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp), style = MaterialTheme.typography.headlineMedium)
+            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 16.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                Text("Style", style = MaterialTheme.typography.headlineMedium)
+                if (editor.selected.singleOrNull()?.let(editor::canCut) == true) {
+                    FilledTonalButton({ onDismiss(); editor.startCutout() }, ButtonDefaults.shapes()) {
+                        Icon(Icons.Rounded.Edit, null, Modifier.padding(end = 8.dp).size(18.dp))
+                        Text("Edit cutout")
+                    }
+                }
+            }
             StylePicker(cut, content.style, editor::setStyle)
         }
     }

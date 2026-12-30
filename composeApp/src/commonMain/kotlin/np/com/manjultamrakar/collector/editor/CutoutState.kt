@@ -48,7 +48,7 @@ enum class CutStep { SELECT, STYLE }
 
 class CutoutState(private val graph: AppGraph, private val editor: EditorState, private val source: CanvasElement) {
     private val scope = CoroutineScope(graph.scope.coroutineContext + SupervisorJob(graph.scope.coroutineContext[Job]))
-    private val previous = editor.sticker(source)
+    private val previous = editor.editableSticker(source)
     private val photoId = previous?.sourceId ?: (graph.registry.decode(source) as PhotoContent).assetId
 
     private val turn = Mutex()
@@ -77,7 +77,7 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
         private set
     var hint by mutableStateOf<String?>(null)
         private set
-    var tool by mutableStateOf(if (canPick) CutTool.PICK else CutTool.KEEP)
+    var tool by mutableStateOf(if (previous?.isOnItsOwn == true) CutTool.ERASE else if (canPick) CutTool.PICK else CutTool.KEEP)
     var brush by mutableFloatStateOf(22f)
     var separate by mutableStateOf(false)
     var keepPhoto by mutableStateOf(false)
@@ -100,6 +100,7 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
             if (previous != null) {
                 val saved = withContext(Dispatchers.IO) { graph.services.codec.pixels(graph.assets.original(previous.maskId), MAX_SIDE) }
                 if (saved != null) withContext(Dispatchers.Default) { mask!!.load(Mask.of(saved).resized(loaded.width, loaded.height)) }
+                if (previous.isOnItsOwn) hint = "The photo behind this isn't here, so you can only trim it"
                 show()
             } else {
                 show()
@@ -189,20 +190,24 @@ class CutoutState(private val graph: AppGraph, private val editor: EditorState, 
         veil = shade
     }
 
-    fun next() = run("cutout.cut") {
-        val photo = photo ?: return@run
-        val mask = mask ?: return@run
+    fun next() = run("cutout.cut") { if (cut()) step = CutStep.STYLE }
+
+    fun save() = run("cutout.cut") { if (cut()) place() }
+
+    private suspend fun cut(): Boolean {
+        val photo = photo ?: return false
+        val mask = mask ?: return false
         val split = separate && pieces > 1
         val made = withContext(Dispatchers.Default) {
             (if (split) mask.pieces() else listOf(mask.mask())).mapNotNull { m -> Cutter.cut(photo, m, refined)?.let { it to m } }
         }
         if (made.isEmpty()) {
             hint = "There is nothing selected yet"
-            return@run
+            return false
         }
         samples = withContext(Dispatchers.Default) { made.map { it.first.image.shrunk(SAMPLE_SIDE) } }
         cuts = made
-        step = CutStep.STYLE
+        return true
     }
 
     fun back() { step = CutStep.SELECT }

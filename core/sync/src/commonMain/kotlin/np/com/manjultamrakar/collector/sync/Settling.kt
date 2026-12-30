@@ -55,13 +55,15 @@ fun CanvasOperation.settledOn(state: DocumentState): CanvasOperation {
             c.copy(before = now, after = merge.field(now, c.before, c.after)).takeIf { it.before != it.after }
         })
         is AppearanceChanged -> state.appearance.let { now ->
+            val (cover, coverKind) = merge.field(now.cover to now.coverKind, p.before.cover to p.before.coverKind, p.after.cover to p.after.coverKind)
             AppearanceChanged(
                 now,
                 now.copy(
                     theme = merge.field(now.theme, p.before.theme, p.after.theme),
                     background = merge.field(now.background, p.before.background, p.after.background),
                     pattern = merge.field(now.pattern, p.before.pattern, p.after.pattern),
-                    cover = merge.field(now.cover, p.before.cover, p.after.cover),
+                    cover = cover,
+                    coverKind = coverKind,
                 ),
             )
         }

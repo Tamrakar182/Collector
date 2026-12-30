@@ -29,7 +29,14 @@ import np.com.manjultamrakar.collector.model.LinkContent
 import np.com.manjultamrakar.collector.model.NoteContent
 import np.com.manjultamrakar.collector.model.PenKind
 import np.com.manjultamrakar.collector.model.PhotoContent
+import np.com.manjultamrakar.collector.model.ScrapContent
+import np.com.manjultamrakar.collector.model.ScrapKind
 import np.com.manjultamrakar.collector.model.ShapeContent
+import np.com.manjultamrakar.collector.rendering.ScrapShelf
+import np.com.manjultamrakar.collector.rendering.drawScrap
+import np.com.manjultamrakar.collector.rendering.naturalRatio
+import np.com.manjultamrakar.collector.rendering.usualColor
+import androidx.compose.ui.graphics.Color
 import np.com.manjultamrakar.collector.model.StickerContent
 import np.com.manjultamrakar.collector.model.StrokeContent
 import np.com.manjultamrakar.collector.model.StrokeType
@@ -40,7 +47,7 @@ import np.com.manjultamrakar.collector.model.encodeCreative
 import np.com.manjultamrakar.collector.rendering.TextStage
 import np.com.manjultamrakar.collector.storage.newId
 
-enum class CanvasTool(val onSurface: Boolean) { DRAW(true), ERASE(true), LINE(true), TAPE(true), SHAPE(false) }
+enum class CanvasTool(val onSurface: Boolean) { DRAW(true), ERASE(true), LINE(true), TAPE(true), SHAPE(false), SCRAP(false) }
 
 class Writing(val element: CanvasElement?, content: ElementContent) {
     var content by mutableStateOf(content)
@@ -60,6 +67,9 @@ class CreativeTools(private val graph: AppGraph, private val editor: EditorState
     var line by mutableStateOf(LineContent())
     var tape by mutableStateOf(TapeContent())
     var shape by mutableStateOf(ShapeContent(np.com.manjultamrakar.collector.model.ShapeKind.ROUNDED, 0xFFFF8A3D))
+
+    var shelf by mutableStateOf(ScrapShelf.PAPER)
+    var scrapColor by mutableStateOf<Long?>(null)
 
     val stroke get() = if (highlighting) marker else pen
     val drawsOnSurface get() = tool?.onSurface == true
@@ -189,7 +199,7 @@ class CreativeTools(private val graph: AppGraph, private val editor: EditorState
         val encoded = checkNotNull(encodeCreative(content))
         val now = now()
         return CanvasElement(
-            id = id, type = encoded.type.name, schemaVersion = encoded.type.version, transform = transform,
+            id = id, type = encoded.type.name, schemaVersion = encoded.version, transform = transform,
             z = editor.document.topZ + 1, content = encoded.json, createdAt = now, modifiedAt = now,
         )
     }
@@ -211,7 +221,14 @@ class CreativeTools(private val graph: AppGraph, private val editor: EditorState
 
     fun addShape(content: ShapeContent) {
         shape = content
-        addAtCentre(content, SHAPE_SIDE, SHAPE_SIDE)
+        val stretch = sqrt(naturalRatio(content.kind))
+        addAtCentre(content, SHAPE_SIDE * stretch, SHAPE_SIDE / stretch)
+    }
+
+    fun addScrap(kind: ScrapKind) {
+        val content = ScrapContent(kind, scrapColor ?: kind.usualColor)
+        val art = drawScrap(kind, Color(content.color))
+        addAtCentre(content, art.width.toDouble(), art.height.toDouble())
     }
 
     private fun addAtCentre(content: ElementContent, width: Double, height: Double) {
@@ -261,7 +278,7 @@ class CreativeTools(private val graph: AppGraph, private val editor: EditorState
     }
 
     fun contentOf(e: CanvasElement): ElementContent? =
-        graph.registry.decode(e)?.takeIf { e.schemaVersion == graph.registry[e.type]?.version && it !is PhotoContent && it !is StickerContent }
+        graph.registry.decode(e)?.takeIf { it !is PhotoContent && it !is StickerContent }
 
     fun restyle(elements: List<CanvasElement>, change: (ElementContent) -> ElementContent) {
         val now = now()
@@ -269,13 +286,14 @@ class CreativeTools(private val graph: AppGraph, private val editor: EditorState
             val before = contentOf(e) ?: return@mapNotNull null
             val after = change(before)
             if (after == before) return@mapNotNull null
-            val size = sizeOf(after, e.transform)
+            val size = if (before is ShapeContent && after is ShapeContent) reshaped(before, after, e.transform) else sizeOf(after, e.transform)
             val transform = if (size == null) e.transform else e.transform.copy(width = size.first, height = size.second)
-            e to e.copy(content = checkNotNull(encodeCreative(after)).json, transform = transform, modifiedAt = now)
+            val encoded = checkNotNull(encodeCreative(after))
+            e to e.copy(content = encoded.json, schemaVersion = encoded.version, transform = transform, modifiedAt = now)
         }
         if (pairs.isEmpty()) return
         editor.commit(
-            if (pairs.all { (a, b) -> a.transform == b.transform }) ContentChanged(pairs.map { (a, b) -> ContentChange(a.id, a.content, b.content) })
+            if (pairs.all { (a, b) -> a.transform == b.transform && a.schemaVersion == b.schemaVersion }) ContentChanged(pairs.map { (a, b) -> ContentChange(a.id, a.content, b.content) })
             else ElementsReplaced(pairs.map { it.first }, pairs.map { it.second }),
         )
         track("creative.styled", pairs.first().first.type)
@@ -287,6 +305,12 @@ class CreativeTools(private val graph: AppGraph, private val editor: EditorState
         is LineContent -> current?.let { it.width to content.heightFor(it.width) }
         is StrokeContent -> current?.let { bounds(content) }
         else -> null
+    }
+
+    private fun reshaped(before: ShapeContent, after: ShapeContent, current: ElementTransform): Pair<Double, Double>? {
+        if (before.kind == after.kind) return null
+        val stretch = sqrt(naturalRatio(after.kind) / naturalRatio(before.kind))
+        return current.width * stretch to current.height / stretch
     }
 
     private fun bounds(stroke: StrokeContent): Pair<Double, Double> {

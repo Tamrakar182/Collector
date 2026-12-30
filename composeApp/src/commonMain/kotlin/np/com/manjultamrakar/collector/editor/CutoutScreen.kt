@@ -38,6 +38,7 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -120,7 +121,13 @@ private fun androidx.compose.foundation.layout.ColumnScope.SelectStep(editor: Ed
             Box(Modifier.weight(1f)) {
                 if (state.pieces > 1) Toggle("${state.pieces} separate stickers", state.separate) { state.separate = !state.separate }
             }
-            Button({ state.next() }, ButtonDefaults.shapes(), enabled = !state.isEmpty && state.working == 0) { Text("Next") }
+            val isReady = !state.isEmpty && state.working == 0 && !state.placing
+            if (state.isEditing) {
+                TextButton({ state.next() }, ButtonDefaults.shapes(), enabled = isReady) { Text("Style") }
+                Button({ state.save() }, ButtonDefaults.shapes(), enabled = isReady) { Text("Save") }
+            } else {
+                Button({ state.next() }, ButtonDefaults.shapes(), enabled = isReady) { Text("Next") }
+            }
         }
     }
 }

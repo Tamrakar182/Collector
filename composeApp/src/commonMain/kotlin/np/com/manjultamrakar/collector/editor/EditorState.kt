@@ -76,6 +76,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.exp
@@ -406,12 +407,13 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         stopMotion()
         if (reducedMotion) { camera = to; return rememberViewport() }
         val from = camera
+        val isLevel = abs(ln(to.zoom / from.zoom)) < SAME_ZOOM
         motion = scope.launch(motionContext) {
             try {
                 Animatable(0f).animateTo(1f, spring(dampingRatio = .9f, stiffness = 260f)) {
                     val t = value.toDouble()
                     val zoom = exp(ln(from.zoom) + (ln(to.zoom) - ln(from.zoom)) * t)
-                    val k = if (from.zoom == to.zoom) t else (1 / from.zoom - 1 / zoom) / (1 / from.zoom - 1 / to.zoom)
+                    val k = if (isLevel) t else (1 / from.zoom - 1 / zoom) / (1 / from.zoom - 1 / to.zoom)
                     camera = from.copy(x = from.x + (to.x - from.x) * k, y = from.y + (to.y - from.y) * k, zoom = zoom)
                 }
             } finally {
@@ -563,9 +565,11 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
 
     fun canCut(e: CanvasElement) = !e.locked && when (val content = graph.registry.decode(e)) {
         is PhotoContent -> hasPicture(content.assetId)
-        is StickerContent -> hasPicture(content.sourceId)
+        is StickerContent -> hasPicture(content.cutId)
         else -> false
     }
+
+    fun editableSticker(e: CanvasElement): StickerContent? = sticker(e)?.let { if (hasPicture(it.sourceId) && hasPicture(it.maskId)) it else it.onItsOwn() }
 
     private fun hasPicture(id: String) = shared == null || graph.services.files.exists(graph.assets.original(id))
     fun canStyle(e: CanvasElement) = !e.locked && (sticker(e) != null || tools.contentOf(e) != null)
@@ -780,6 +784,7 @@ class EditorState(private val graph: AppGraph, opened: OpenDocument) {
         const val ROTATE_OFFSET = 34.0
         const val SNAP = 6.0
         const val MIN_FLING = 120.0
+        const val SAME_ZOOM = 1e-4
         const val MAX_REACH = 80.0
         const val MAX_NEIGHBOURS = 60
         const val COVER_IDLE_MS = 2_500L

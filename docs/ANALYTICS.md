@@ -21,10 +21,10 @@ it as JSON lines, clear it or switch it off in Settings.
 | `operation.append`, `operation.saved`, `operation.lost`, `operation.unreadable` | Every edit and how long saving took                               |
 | `edit.undo`, `edit.redo`                                                        | Source and kind                                                   |
 | `canvas.interaction`                                                            | Frame interval and draw time percentiles for one pan or transform |
-| `photos.imported`, `asset.*`, `image.*`                                         | Import results, deduplication, slow decodes, evictions            |
+| `photos.imported`, `asset.*`, `image.*`                                         | Import results, deduplication, slow and failed decodes, evictions |
 | `cutout.*`, `segmentation.*`                                                    | Model load, time to find things, each pick, and what was placed   |
 | `sticker.styled`, `sticker.rendered`                                            | Finish chosen and how long drawing it took                        |
-| `creative.added`, `creative.styled`, `stroke.erased`                             | Type of text, note, shape, line, tape, stroke or link; how many strokes were erased |
+| `creative.added`, `creative.styled`, `stroke.erased`                             | Type of text, note, shape, line, tape, stroke, link or scrap; how many strokes were erased |
 | `selection.grouped`, `link.opened`                                              | Grouping on or off and its size; that a link was opened, never which |
 | `photo.captured`, `photos.received`                                             | Camera, and photos shared from other apps                         |
 | `export.opened`, `piece.export`, `piece.exported`                                | Size and time of an export; shape, background, saved or shared    |
@@ -33,7 +33,7 @@ it as JSON lines, clear it or switch it off in Settings.
 | `link.created`, `link.received`, `link.reopened`, `link.revoked`                 | Size, chosen days and time of sharing by link; never the address or key |
 | `link.refused`                                                                  | Why the server or a link was refused, as a fixed word            |
 | `room.opened`, `document.joined`, `document.left`, `room.restored`               | Editing together: pieces, photos and days; never the address, key or names |
-| `room.ended`, `room.failed`, `room.save_failed`, `room.unreadable_edit`, `room.photo_missing` | Why a shared canvas stopped or something was skipped, as a fixed word |
+| `room.ended`, `room.failed`, `room.save_failed`, `room.unreadable_edit`, `room.photo_missing`, `room.photo_failed` | Why a shared canvas stopped or something was skipped, as a fixed word |
 | `cover.render`, `checkpoint.written`                                            | Background work                                                   |
 
 `<name>.failed` is recorded automatically when a `span` throws. To send events elsewhere later,

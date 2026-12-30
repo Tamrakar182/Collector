@@ -50,7 +50,10 @@ data class ElementAttributes(val opacity: Float, val visible: Boolean, val locke
 enum class CanvasPattern { DOTS, GRID, LINES, NONE }
 
 @Serializable
-enum class CoverShape { COOKIE, CLOVER, FLOWER, SUNNY, SQUIRCLE, ARCH, PILL, GEM }
+enum class CoverShape(val kind: ShapeKind) {
+    COOKIE(ShapeKind.COOKIE), CLOVER(ShapeKind.CLOVER), FLOWER(ShapeKind.FLOWER), SUNNY(ShapeKind.SUNNY),
+    SQUIRCLE(ShapeKind.ROUNDED), ARCH(ShapeKind.ARCH), PILL(ShapeKind.PILL), GEM(ShapeKind.GEM),
+}
 
 @Serializable
 data class DocumentAppearance(
@@ -58,4 +61,12 @@ data class DocumentAppearance(
     val background: Long? = null,
     val pattern: CanvasPattern = CanvasPattern.DOTS,
     val cover: CoverShape = CoverShape.COOKIE,
-)
+    val coverKind: ShapeKind? = null,
+) {
+    val shownCover get() = coverKind ?: cover.kind
+
+    fun withCover(kind: ShapeKind): DocumentAppearance {
+        val original = CoverShape.entries.firstOrNull { it.kind == kind }
+        return if (original != null) copy(cover = original, coverKind = null) else copy(coverKind = kind)
+    }
+}

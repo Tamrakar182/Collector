@@ -34,7 +34,8 @@ Element contents are the ones the app stores (`StickerContent`, `Creative.kt` an
 - The file isn't encrypted. Whoever has it can read it.
 
 Files uploaded for a link also hold `view/index.json`, for the web page only: a ready-made picture and its margins for each styled
-sticker (`view/0`, `view/1` …), and the outlines of the shapes used, as cubic curves in a box from -0.5 to 0.5. Importing ignores them.
+sticker (`view/0`, `view/1` …), the outlines of the shapes used, as cubic curves in a box from -0.5 to 0.5, and the layers of the scraps used, as SVG paths. Importing ignores
+them.
 
 ## Opening one
 

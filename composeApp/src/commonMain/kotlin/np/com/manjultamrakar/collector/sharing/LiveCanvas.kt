@@ -15,6 +15,11 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -242,16 +247,28 @@ class LiveCanvas(
 
     private suspend fun fetchPhotos() {
         val wanted = editor.document.elements.values.flatMapTo(LinkedHashSet(), graph.registry::shownAssets) - unavailable
-        for (id in wanted) {
-            if (withContext(Dispatchers.IO) { files.exists(graph.assets.original(id)) }) continue
-            try {
-                fetch(id)
-            } catch (e: LinkException) {
-                if (e.problem in Passing) return client.state.collectUntilLive { fetches.trySend(Unit) }
-                unavailable += id
-                graph.analytics.track("room.photo_missing", Level.WARN, editor.document.id) { "problem" to e.problem }
-            }
+        val missing = withContext(Dispatchers.IO) { wanted.filterNot { files.exists(graph.assets.original(it)) } }
+        val turns = Semaphore(PHOTOS_AT_ONCE)
+        val arrived = coroutineScope {
+            missing.map { id -> async { turns.withPermit { fetchOrPostpone(id) } } }.awaitAll()
         }
+        if (false in arrived) client.state.collectUntilLive { fetches.trySend(Unit) }
+    }
+
+    private suspend fun fetchOrPostpone(id: String): Boolean {
+        try {
+            fetch(id)
+        } catch (e: LinkException) {
+            if (e.problem in Passing) return false
+            unavailable += id
+            graph.analytics.track("room.photo_missing", Level.WARN, editor.document.id) { "problem" to e.problem }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            graph.analytics.error("room.photo_failed", e, editor.document.id)
+            return false
+        }
+        return true
     }
 
     private suspend fun fetch(id: String) {
@@ -262,8 +279,8 @@ class LiveCanvas(
             val info = withContext(Dispatchers.IO) { if (photos.isSafe(file)) graph.services.codec.inspect(file) else null }
                 ?: throw LinkException(LinkProblem.UNEXPECTED)
             withContext(NonCancellable + graph.storage) { graph.assets.adopt(listOf(StagedAsset(id, file, info))) { } }
-            graph.importer.prepare(listOf(Asset(id, info.width, info.height, isNew = true)))
             graph.images.renew(id)
+            graph.scope.launch { graph.importer.prepare(listOf(Asset(id, info.width, info.height, isNew = true))) }
         } finally {
             withContext(NonCancellable + Dispatchers.IO) { files.delete(file, mustExist = false) }
         }
@@ -282,6 +299,7 @@ class LiveCanvas(
         const val MOST_SELECTED = 50
         const val LAST_CALL_MS = 5_000L
         const val PHOTO_AGAIN_MS = 5_000L
+        const val PHOTOS_AT_ONCE = 4
         val Passing = setOf(LinkProblem.OFFLINE, LinkProblem.BUSY)
     }
 }

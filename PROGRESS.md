@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-12-29. Phases follow the product brief and are listed in
+Last updated 2026-12-30. Phases follow the product brief and are listed in
 [docs/ROADMAP.md](docs/ROADMAP.md); this file separates what was tested from what was not.
 
 ## Done: Phase 0 and Phase 1 (Android)
@@ -126,6 +126,27 @@ Built: text, sticky notes, pen, highlighter, eraser, shapes, arrows and lines th
 ### Left in Phase 3
 - Photo adjustments: crop, flip, rounded corners, frames, captions, colour. Checklists in notes, lasso selection, labels on lines,
   bent-at-right-angles connectors, pressure, letter and line spacing.
+
+## Done: more shapes, scraps and editing cutouts
+
+38 shapes, 36 of them also as covers, 30 scraps, four more tape patterns, and "Edit cutout" for any sticker, also without its original photo.
+
+### Verified
+- Unit tests: newer kinds keep older apps working, covers fall back, scraps and new shapes in a `.collector` round trip.
+- Headless Chrome, local server: every scrap in its picker, a selection of scraps, shapes and all new tapes on the canvas, in a copy link
+  and in the viewer. Trimming a cutout on a shared canvas in a browser without the photo; the other browser showed it.
+- Two browsers: joining a canvas with 15 photos showed all in 2.9 s (before the fix, none in 38 s); photos added live arrived, and a stamp
+  sticker showed for someone joining afresh.
+- Android 17 emulator: pickers, a shape, cutting, then trimming and saving a cutout, the log check. Minified release: adding a scrap.
+- iOS: compiles.
+
+### Not verified
+- Any physical phone, and the new tools on iOS. Cutouts were not run again in the release build.
+- Many styled stickers on one canvas in the browser: a single stamp appeared within a second.
+- An older app opening a shared canvas with the new pieces.
+
+### Known gaps
+- Trimming a sticker without its original photo cuts its tie to that photo for everybody on the canvas. Undo restores it.
 
 ## Done: portable sharing (Phase 6)
 

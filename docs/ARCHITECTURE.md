@@ -57,6 +57,9 @@ suits the paper", so it follows the theme.
 - **Attached lines.** A line names the elements it starts and ends at. Moving one of those adds the line's new transform to the
   same operation, so one undo restores both. A missing element just leaves the line where it was.
 - **Text size** is measured once, at four times its size, and scaled while drawing, so zooming never changes line breaks.
+- **Scraps** are drawings in `ScrapArt`, made from one colour. A new kind needs its drawing, usual colour and shelf there.
+- **Newer kinds.** Shapes and tapes added after the first release are stored as version 2 of their type, older ones still as version 1, so
+  that an older app shows a placeholder only for what it doesn't know. `coverKind` holds covers that `CoverShape` lacks.
 - **Stamps.** Pieces under 128 px are drawn once into a small bitmap and reused, up to 48 MB and 64 new ones per frame. Drawing
   700 short strokes as paths took about 100 ms per frame on the emulator.
 

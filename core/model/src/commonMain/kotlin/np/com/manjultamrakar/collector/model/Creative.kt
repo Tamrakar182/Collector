@@ -35,7 +35,14 @@ data class NoteContent(
 }
 
 @Serializable
-enum class ShapeKind { RECTANGLE, ROUNDED, ELLIPSE, TRIANGLE, STAR, HEART, COOKIE, CLOVER, FLOWER, SUNNY, ARCH, GEM }
+enum class ShapeKind {
+    RECTANGLE, ROUNDED, ELLIPSE, TRIANGLE, STAR, HEART, COOKIE, CLOVER, FLOWER, SUNNY, ARCH, GEM,
+    PILL, OVAL, SEMICIRCLE, SLANTED, FAN, ARROW, SOFT_TRIANGLE, DIAMOND, CLAMSHELL, PENTAGON, VERY_SUNNY,
+    COOKIE_4, COOKIE_6, COOKIE_7, COOKIE_12, GHOST, CLOVER_8, BURST, SOFT_BURST, BOOM, SOFT_BOOM,
+    PUFFY, PUFFY_DIAMOND, PIXEL_CIRCLE, PIXEL_TRIANGLE, BUN;
+
+    val since get() = if (this <= GEM) 1 else 2
+}
 
 @Serializable
 data class ShapeContent(
@@ -68,7 +75,11 @@ data class LineContent(
 }
 
 @Serializable
-enum class TapePattern { PLAIN, STRIPES, DOTS, CHECKS }
+enum class TapePattern {
+    PLAIN, STRIPES, DOTS, CHECKS, GRID, ZIGZAG, HEARTS, STARS;
+
+    val since get() = if (this <= CHECKS) 1 else 2
+}
 
 @Serializable
 data class TapeContent(
@@ -76,6 +87,19 @@ data class TapeContent(
     val pattern: TapePattern = TapePattern.STRIPES,
     val sheer: Boolean = true,
 ) : ElementContent {
+    override val previewColor get() = color
+}
+
+@Serializable
+enum class ScrapKind {
+    TORN_PAPER, NOTEBOOK_PAGE, GRID_PAPER, TAG, TICKET, LABEL, ENVELOPE, SPEECH_BUBBLE,
+    INSTANT_FRAME, FILM_STRIP, POSTAGE, PHOTO_CORNER, DOILY, LACE,
+    PAPERCLIP, PUSHPIN, STAPLE, SAFETY_PIN, BUTTON, WAX_SEAL, POSTMARK,
+    BOW, BUNTING, SPARKLES, HEARTS, DAISY, SPRIG, BUTTERFLY, CLOUD, RAINBOW,
+}
+
+@Serializable
+data class ScrapContent(val kind: ScrapKind, val color: Long) : ElementContent {
     override val previewColor get() = color
 }
 
@@ -118,24 +142,27 @@ data class LinkContent(
 
 val TextType = ElementType("text", version = 1, serializer = TextContent.serializer())
 val NoteType = ElementType("note", version = 1, serializer = NoteContent.serializer())
-val ShapeType = ElementType("shape", version = 1, serializer = ShapeContent.serializer())
+val ShapeType = ElementType("shape", version = 2, serializer = ShapeContent.serializer())
 val LineType = ElementType("line", version = 1, serializer = LineContent.serializer())
-val TapeType = ElementType("tape", version = 1, serializer = TapeContent.serializer())
+val TapeType = ElementType("tape", version = 2, serializer = TapeContent.serializer())
 val StrokeType = ElementType("stroke", version = 1, serializer = StrokeContent.serializer())
 
 val LinkType = ElementType("link", version = 1, serializer = LinkContent.serializer())
 
-val CreativeTypes = listOf(TextType, NoteType, ShapeType, LineType, TapeType, StrokeType, LinkType)
+val ScrapType = ElementType("scrap", version = 1, serializer = ScrapContent.serializer())
 
-class EncodedContent(val type: ElementType<*>, val json: JsonObject)
+val CreativeTypes = listOf(TextType, NoteType, ShapeType, LineType, TapeType, StrokeType, LinkType, ScrapType)
+
+class EncodedContent(val type: ElementType<*>, val json: JsonObject, val version: Int = type.version)
 
 fun encodeCreative(content: ElementContent): EncodedContent? = when (content) {
     is TextContent -> EncodedContent(TextType, TextType.encode(content))
     is NoteContent -> EncodedContent(NoteType, NoteType.encode(content))
-    is ShapeContent -> EncodedContent(ShapeType, ShapeType.encode(content))
+    is ShapeContent -> EncodedContent(ShapeType, ShapeType.encode(content), content.kind.since)
     is LineContent -> EncodedContent(LineType, LineType.encode(content))
-    is TapeContent -> EncodedContent(TapeType, TapeType.encode(content))
+    is TapeContent -> EncodedContent(TapeType, TapeType.encode(content), content.pattern.since)
     is StrokeContent -> EncodedContent(StrokeType, StrokeType.encode(content))
     is LinkContent -> EncodedContent(LinkType, LinkType.encode(content))
+    is ScrapContent -> EncodedContent(ScrapType, ScrapType.encode(content))
     else -> null
 }

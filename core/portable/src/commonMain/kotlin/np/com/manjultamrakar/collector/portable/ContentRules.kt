@@ -28,6 +28,7 @@ import np.com.manjultamrakar.collector.model.NoteContent
 import np.com.manjultamrakar.collector.model.OperationReducer
 import np.com.manjultamrakar.collector.model.OperationRole
 import np.com.manjultamrakar.collector.model.PhotoContent
+import np.com.manjultamrakar.collector.model.ScrapContent
 import np.com.manjultamrakar.collector.model.ShapeContent
 import np.com.manjultamrakar.collector.model.StickerContent
 import np.com.manjultamrakar.collector.model.StrokeContent
@@ -111,6 +112,7 @@ internal class ContentRules(private val registry: ElementRegistry, private val l
         is ShapeContent -> isColor(content.color) && isWidth(content.strokeWidth)
         is LineContent -> isColor(content.color) && isWidth(content.width) && content.width > 0 && content.bend in -MAX_BEND..MAX_BEND
         is TapeContent -> isColor(content.color)
+        is ScrapContent -> isColor(content.color)
         is StrokeContent -> isColor(content.color) && isWidth(content.width) && content.points.size in 2..MAX_POINTS && content.points.size % 2 == 0 &&
             content.points.all { it.isFinite() && abs(it) <= MAX_POINT }
         is LinkContent -> content.title.length <= MAX_TEXT && isColor(content.color) && LinkContent.addressOf(content.url) == content.url

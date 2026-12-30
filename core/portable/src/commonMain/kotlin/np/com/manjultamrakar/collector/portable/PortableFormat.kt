@@ -83,7 +83,7 @@ internal data class PortableDocument(
 internal class ViewPicture(val file: String, val insets: List<Float>)
 
 @Serializable
-internal class ViewIndex(val pictures: Map<String, ViewPicture>, val outlines: Map<String, List<Float>>)
+internal class ViewIndex(val pictures: Map<String, ViewPicture>, val outlines: Map<String, List<Float>>, val scraps: Map<String, PortableScrap> = emptyMap())
 
 @Serializable
 internal data class PortableStart(val title: String, val appearance: DocumentAppearance = DocumentAppearance())

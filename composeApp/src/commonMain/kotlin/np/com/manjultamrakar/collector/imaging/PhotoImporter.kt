@@ -65,7 +65,9 @@ class PhotoImporter(
             val path = assets.thumbnail(asset.id, size)
             if (services.files.exists(path)) continue
             val bitmap = services.codec.decode(assets.original(asset.id), size) ?: return
-            services.codec.encode(bitmap, path)
+            val unfinished = path.parent!! / "${path.name}.part"
+            services.codec.encode(bitmap, unfinished)
+            services.files.atomicMove(unfinished, path)
         }
     }
 }

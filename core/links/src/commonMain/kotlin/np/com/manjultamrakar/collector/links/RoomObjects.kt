@@ -3,6 +3,8 @@ package np.com.manjultamrakar.collector.links
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -36,7 +38,8 @@ class RoomObjects(
     private val json = Json { ignoreUnknownKeys = true }
     private val root = "$server/api/shares/${address.id}"
     private val names = LinkSeal.derive(address.id, address.copySecret, "names")
-    private var lastCall = TimeSource.Monotonic.markNow() - PACE_MS.milliseconds
+    private val pacing = Mutex()
+    private var nextCall = TimeSource.Monotonic.markNow() - BURST_MS.milliseconds
 
     suspend fun storePhoto(id: String, file: Path) = store("asset/${nameOf(id)}", files.metadata(file).size ?: 0) { files.source(file) }
 
@@ -91,8 +94,7 @@ class RoomObjects(
 
     private suspend fun call(request: HttpRequest): ByteArray {
         for (attempt in 1..BUSY_ATTEMPTS) {
-            delay(PACE_MS.milliseconds - lastCall.elapsedNow())
-            lastCall = TimeSource.Monotonic.markNow()
+            pace()
             try {
                 return calls.send(request)
             } catch (e: LinkException) {
@@ -103,10 +105,19 @@ class RoomObjects(
         throw LinkException(LinkProblem.BUSY)
     }
 
+    private suspend fun pace() {
+        val turn = pacing.withLock {
+            val earliest = TimeSource.Monotonic.markNow() - BURST_MS.milliseconds
+            maxOf(nextCall, earliest).also { nextCall = it + PACE_MS.milliseconds }
+        }
+        delay(-turn.elapsedNow())
+    }
+
     private fun <T> decode(serializer: KSerializer<T>, body: ByteArray): T = calls.decode(serializer, body)
 
     private companion object {
         const val PACE_MS = 220L
+        const val BURST_MS = PACE_MS * 20
         const val BUSY_MS = 11_000L
         const val BUSY_ATTEMPTS = 6
         const val LARGEST = 256L shl 20

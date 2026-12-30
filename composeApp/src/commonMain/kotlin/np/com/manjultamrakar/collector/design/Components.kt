@@ -8,7 +8,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.Icons
@@ -38,7 +43,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import np.com.manjultamrakar.collector.model.CoverShape
+import np.com.manjultamrakar.collector.model.ShapeKind
 
 @Composable
 fun MorphIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, tonal: Boolean = false, enabled: Boolean = true) {
@@ -91,21 +96,31 @@ fun ThemePicker(chosen: String, onChoose: (String) -> Unit, modifier: Modifier =
 }
 
 @Composable
-fun CoverShapePicker(chosen: CoverShape, onChoose: (CoverShape) -> Unit, modifier: Modifier = Modifier, size: Dp = 52.dp) {
-    Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        for (shape in CoverShape.entries) {
-            val on = shape == chosen
-            val colors = MaterialTheme.colorScheme
-            Box(
-                Modifier.size(size).clip(shape.polygon.toShape())
-                    .background(if (on) colors.primary else colors.secondaryContainer)
-                    .clickable(role = Role.RadioButton) { onChoose(shape) }
-                    .semantics { contentDescription = shape.name.lowercase(); selected = on },
-                contentAlignment = Alignment.Center,
-            ) { if (on) Icon(Icons.Rounded.Check, null, tint = colors.onPrimary) }
-        }
+fun CoverShapePicker(chosen: ShapeKind, onChoose: (ShapeKind) -> Unit, modifier: Modifier = Modifier, size: Dp = 52.dp) {
+    ShapeGrid(CoverKinds, chosen, rows = 3, cell = size, modifier) { shape ->
+        val on = shape == chosen
+        val colors = MaterialTheme.colorScheme
+        Box(
+            Modifier.size(size).clip(shape.polygon.toShape())
+                .background(if (on) colors.primary else colors.secondaryContainer)
+                .clickable(role = Role.RadioButton) { onChoose(shape) }
+                .semantics { contentDescription = shape.spoken(); selected = on },
+            contentAlignment = Alignment.Center,
+        ) { if (on) Icon(Icons.Rounded.Check, null, tint = colors.onPrimary) }
     }
 }
+
+@Composable
+fun <T> ShapeGrid(options: List<T>, chosen: T?, rows: Int, cell: Dp, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
+    val at = options.indexOf(chosen).coerceAtLeast(0)
+    val grid = rememberLazyGridState(initialFirstVisibleItemIndex = (at / rows - 2).coerceAtLeast(0) * rows)
+    LazyHorizontalGrid(
+        GridCells.Fixed(rows), modifier.fillMaxWidth().height(cell * rows + GridGap * (rows - 1)), grid,
+        horizontalArrangement = Arrangement.spacedBy(GridGap), verticalArrangement = Arrangement.spacedBy(GridGap),
+    ) { items(options) { content(it) } }
+}
+
+private val GridGap = 8.dp
 
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) =

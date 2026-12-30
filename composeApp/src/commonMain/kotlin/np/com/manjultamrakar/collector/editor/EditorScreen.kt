@@ -273,7 +273,8 @@ private fun SelectionBar(editor: EditorState, onStyle: () -> Unit) {
     ) {
         if (editor.multiSelect) SpringWeightText("${items.size}", MaterialTheme.typography.titleLarge, 900, Modifier.padding(horizontal = 8.dp), from = 500)
         items.singleOrNull()?.takeIf(editor::canCut)?.let {
-            MorphIconButton(Icons.Rounded.ContentCut, if (editor.sticker(it) == null) "Cut out" else "Edit cutout", { editor.startCutout() })
+            val isSticker = editor.sticker(it) != null
+            MorphIconButton(if (isSticker) Icons.Rounded.Edit else Icons.Rounded.ContentCut, if (isSticker) "Edit cutout" else "Cut out", { editor.startCutout() })
         }
         items.singleOrNull()?.takeIf(editor.tools::canWrite)?.let { MorphIconButton(Icons.Rounded.Edit, "Edit text", { editor.tools.edit(it) }) }
         items.singleOrNull()?.let(editor.tools::linkOf)?.let { link ->
@@ -304,7 +305,7 @@ private fun ContextMenu(editor: EditorState, picker: (() -> Unit)?, onStyle: () 
                 val locked = editor.selected.all { it.locked }
                 editor.selected.singleOrNull()?.takeIf(editor::canCut)?.let {
                     val sticker = editor.sticker(it) != null
-                    Entry(if (sticker) "Edit cutout" else "Cut out", Icons.Rounded.ContentCut) { close(); editor.startCutout() }
+                    Entry(if (sticker) "Edit cutout" else "Cut out", if (sticker) Icons.Rounded.Edit else Icons.Rounded.ContentCut) { close(); editor.startCutout() }
                     if (sticker) Entry("Style", Icons.Rounded.AutoAwesome) { close(); onStyle() }
                 }
                 if (editor.selected.any(editor::canStyle) && editor.selected.none { editor.sticker(it) != null }) Entry("Style", Icons.Rounded.AutoAwesome) { close(); onStyle() }

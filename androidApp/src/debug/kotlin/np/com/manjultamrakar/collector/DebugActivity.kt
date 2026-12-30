@@ -69,7 +69,7 @@ class DebugActivity : Activity() {
                         }
                         val encoded = encodeCreative(content)!!
                         CanvasElement(
-                            newId(), encoded.type.name, encoded.type.version,
+                            newId(), encoded.type.name, encoded.version,
                             ElementTransform(random.nextDouble(-spread, spread), random.nextDouble(-spread, spread), 130.0, if (kind == 4) 30.0 else 90.0, random.nextDouble(-20.0, 20.0)),
                             z = i.toDouble(), content = encoded.json, createdAt = 0, modifiedAt = 0,
                         )
