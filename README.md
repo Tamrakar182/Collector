@@ -59,7 +59,7 @@ With a free Apple Account the app has to be renewed every 7 days. The [guide](do
 
 ## Features
 
-|                |                                                                                                                                                                                         |
+| Feature        | What it does                                                                                                                                                                            |
 |----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Canvas**     | Pan and zoom without edges. Move, scale, rotate, snap, layer, lock and hide.                                                                                                            |
 | **Stickers**   | Finds the subject of a photo on the device; tap, paint or erase to adjust it. Ten looks, including polaroid, stamp, holographic and halftone, all editable later.                       |
@@ -78,7 +78,7 @@ next.
 
 ## Requirements
 
-|         |                                                                                                  |
+| For     | You need                                                                                         |
 |---------|--------------------------------------------------------------------------------------------------|
 | Build   | JDK 21 or later (Gradle fetches the JDK 25 it runs on), Android SDK platform 37.1; Xcode for iOS |
 | Android | 10 (API 29) or later, arm64                                                                      |
