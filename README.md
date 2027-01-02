@@ -21,6 +21,31 @@ Everything stays on your device.
 
 </div>
 
+## Download
+
+### Android
+
+Android 10 or later, on an arm64 device.
+
+[![Download the APK](https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Tamrakar182/Collector/releases/latest)
+[![Get it on Obtainium](https://img.shields.io/badge/Obtainium-Get%20updates-5B4DF5?style=for-the-badge&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Tamrakar182/Collector/)
+
+- **APK:** download `collector-v<version>.apk` from the [latest release](https://github.com/Tamrakar182/Collector/releases/latest) and open it. Android asks you to allow
+  installs from your browser the first time.
+- **Obtainium:** installs Collector from GitHub and tells you about updates. Install
+  [Obtainium](https://github.com/ImranR98/Obtainium) first, then tap the button on your phone.
+
+### Web
+
+[![Open the web app](https://img.shields.io/badge/Open-Web%20app-FF5C35?style=for-the-badge)](https://collector.manjultamrakar.com.np/app/)
+
+Works in a recent Chrome, Edge, Firefox or Safari, and can be installed from the browser. There are no automatic cutouts
+and no camera on the web.
+
+### iOS
+
+Not in the App Store yet. You can [build it from source](#getting-started) with Xcode.
+
 ## Features
 
 |                |                                                                                                                                                                                         |

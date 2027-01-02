@@ -50,4 +50,8 @@ computer's files. People get the new version once they close Collector and open 
 - **Google Play:** upload the `.aab`. Google signs it again with its own key, so add the SHA-256 fingerprint under
   Test and release > App integrity to `backend/viewer/public/.well-known/assetlinks.json`, or links open the browser instead of the app. The privacy policy is `PRIVACY.md`; for Data safety, the app collects and shares
   nothing while `collector.server` is empty. With links on, answer again: people can upload encrypted copies.
+- **Obtainium:** nothing to do. It reads the GitHub releases, so keep exactly one `.apk` in each.
+- **OpenAPK:** submitted in January 2027 at https://www.openapk.net/submitapp/, not listed yet.
+- **IzzyOnDroid:** not listed. Its policy has a limit of about 30 MB per APK, and Collector is about 68 MB. It also rejects apps with
+  AI-generated code.
 - **App Store:** not set up. It needs an Apple Developer team in Xcode, and automatic cutouts tested on an iPhone.

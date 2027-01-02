@@ -1,0 +1,25 @@
+Drop pictures in, cut stickers out of them, and arrange them however you like on a canvas without edges. Everything stays on your device unless you share it.
+
+<b>Stickers</b>
+* Finds the subject of a photo on your device. Tap, paint or erase to adjust it.
+* Ten looks, including polaroid, stamp, holographic and halftone, all editable later.
+
+<b>Canvas</b>
+* Move, scale, rotate, snap, layer, group, lock and hide.
+* Text, sticky notes, pen, highlighter, shapes, arrows, tape and scrapbook pieces.
+* Undo and redo survive closing the app.
+
+<b>Library</b>
+* Search, favourites, archive and trash, with real previews.
+* Seven themes, in light, dark and AMOLED.
+
+<b>Sharing</b>
+* Save or share any photo or sticker, with or without a background.
+* Send a collection as a file, or as an end-to-end encrypted link that opens in the app or a browser.
+* Invite people to a canvas and edit it at the same time, end-to-end encrypted.
+
+<b>Private</b>
+* No account, no ads and no tracking. The network is used only for links and shared canvases.
+* Diagnostics stay on your device. You can view, export, clear or switch them off.
+
+Needs Android 10 or later on an arm64 device.

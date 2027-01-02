@@ -1,0 +1,6 @@
+- 26 more shapes for the canvas, and 36 cover shapes.
+- Scraps: 30 scrapbook pieces such as torn paper, paperclips and wax seals, in any colour.
+- Four more tape patterns.
+- Covers and shapes keep their proportions.
+- "Edit cutout" is in the Style sheet too and works on shared canvases.
+- "Fit" no longer leaves an empty canvas.
