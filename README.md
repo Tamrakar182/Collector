@@ -44,7 +44,18 @@ and no camera on the web.
 
 ### iOS
 
-Not in the App Store yet. You can [build it from source](#getting-started) with Xcode.
+iOS or iPadOS 17 or later. Collector isn't in the App Store, so you sign and install it with your own Apple Account.
+
+[![Download the IPA](https://img.shields.io/badge/Download-IPA-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Tamrakar182/Collector/releases/latest)
+[![How to install it](https://img.shields.io/badge/How%20to-Install-5B4DF5?style=for-the-badge)](docs/INSTALL_IOS.md)
+
+- **AltStore or SideStore:** add this source, which also brings updates:
+  ```
+  https://github.com/Tamrakar182/Collector/releases/latest/download/altstore.json
+  ```
+- **Sideloadly:** download `collector-v<version>.ipa` from the [latest release](https://github.com/Tamrakar182/Collector/releases/latest) and install it from a computer.
+
+With a free Apple Account the app has to be renewed every 7 days. The [guide](docs/INSTALL_IOS.md) has every step.
 
 ## Features
 
@@ -143,6 +154,7 @@ Collections stay in that browser. There are no automatic cutouts and no camera o
 - [Segmentation](docs/SEGMENTATION.md): how cutouts and stickers work
 - [Analytics](docs/ANALYTICS.md): what is recorded, and how to read it
 - [AGENTS.md](AGENTS.md): design rules for anyone changing the code, person or AI
+- [Installing on iPhone and iPad](docs/INSTALL_IOS.md): sideloading, renewing and updating
 - [Releasing](docs/RELEASING.md): signing, versions and the release workflow
 - [Roadmap](docs/ROADMAP.md), [progress](PROGRESS.md) and [changelog](CHANGELOG.md)
 

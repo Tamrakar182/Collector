@@ -83,6 +83,8 @@ builds, and an iOS build run by hand, with checks on permissions and the licence
 - The iOS workflow (`ios.yml`), which has never been started on GitHub.
 - The licence screen on iOS has not been opened; the app was only launched.
 - App Store submission. There is no Apple team.
+- The unsigned `.ipa` of 0.7.0 (`scripts/publish-ios.sh`): installing it with AltStore, SideStore or Sideloadly, and running it on a device. Its
+  release build launches and shows the library in the simulator.
 
 ## Done: exporting one piece
 

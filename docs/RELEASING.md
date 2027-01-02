@@ -39,6 +39,9 @@ Without it, release builds are signed with the debug key: fine for testing, neve
 5. When CI is green on `main`, tag that commit `v<version>` and push the tag.
 6. The Release workflow tests, builds, checks the signature and permissions, and publishes a GitHub release with an APK,
    an app bundle, the ProGuard mapping and checksums.
+7. Right after that, run `scripts/publish-ios.sh` on a Mac with Xcode. It builds the unsigned `.ipa` and adds it to the release with
+   `altstore.json`, the source for AltStore and SideStore. Until then that source's address leads nowhere, because it points to the latest
+   release. `scripts/build-ios.sh` only builds them, in `build/ios/release`.
 
 ## The web app
 
@@ -54,4 +57,6 @@ computer's files. People get the new version once they close Collector and open 
 - **OpenAPK:** submitted in January 2027 at https://www.openapk.net/submitapp/, not listed yet.
 - **IzzyOnDroid:** not listed. Its policy has a limit of about 30 MB per APK, and Collector is about 68 MB. It also rejects apps with
   AI-generated code.
+- **AltStore and SideStore:** people add the address of `altstore.json` themselves; see `INSTALL_IOS.md`. If the app gets a new permission text
+  in `Info.plist`, the script adds it. Entitlements have to be added in `scripts/altstore.py`.
 - **App Store:** not set up. It needs an Apple Developer team in Xcode, and automatic cutouts tested on an iPhone.
